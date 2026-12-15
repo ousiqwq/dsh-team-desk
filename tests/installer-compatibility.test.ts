@@ -37,8 +37,8 @@ test('a failed DSH package installation still fails on a different host', t => {
   assert.ok(existsSync(marker));
 });
 
-test('the reference host fails preflight before installation if its bundles are missing', t => {
-  const {cli, marker} = host(t, '0.2.3-alpha.2');
+for (const version of ['0.2.3-alpha.2', '0.3.0-rc.2']) test(version + ' fails preflight before installation if its bundles are missing', t => {
+  const {cli, marker} = host(t, version);
   assert.equal(cli('install').status, 1);
   assert.equal(existsSync(marker), false);
 });

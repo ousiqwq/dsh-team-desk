@@ -19,7 +19,7 @@ import {TeamFeedback} from './feedback.ts';
 import {BlockedRequestNotice} from './BlockedRequests.tsx';
 import * as attachmentDrop from '../host-support/attachment-drop.ts';
 import {workspaceView} from './workspace-view.ts';
-import type {SessionPanelToggleInjected} from '@deepseek-ai/dsh-client-ui-session-panel/client';
+import type {SessionPanelToggleInjected} from './panel-port.ts';
 import {TeamSessionSection} from './TeamSessionSection.tsx';
 import { Panel, Pane } from './Panel.tsx';
 import {TeamDialog} from './Settings.tsx';
@@ -54,6 +54,7 @@ export function apply(ctx:Context){
   const nativePanes=new NativePanes({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)},{getItem:key=>sessionStorage.getItem(key),setItem:(key,value)=>sessionStorage.setItem(key,value)});let bypassNative=false;setTimeout(()=>set({nativeTargets:nativePanes.snapshot()}),0);
   const feedback=new TeamFeedback();
   const hostView=workspaceView(window,localStorage);
+  let firstLoad:Promise<boolean>|undefined;
   let navigation=0,restorePending=true;
   let recoveryNavigation:AbortSignal|undefined;
   const teamPanelAvailable=()=>slots.entries('main').some(entry=>entry.options.key==='team-desk');
@@ -62,7 +63,8 @@ export function apply(ctx:Context){
   const removeUI=()=>{for(const stop of uiStops.reverse())stop();uiStops=[];};
   const set=(change:Partial<ViewData>)=>{if(disposed)return;const prior=state.getSnapshot();state.set({...prior,...change});if(change.error&&change.error!==prior.error)feedback.notify(messageText(change.error));if((change.dialog!==undefined&&change.dialog!==prior.dialog)||(prior.dialog&&((change.managementPage!==undefined&&change.managementPage!==prior.managementPage)||(change.settingsTeam!==undefined&&change.settingsTeam!==prior.settingsTeam))))queueMicrotask(()=>{if(!disposed)void refresh();});};
   ctx.effect(()=>{
-    const catalog=new TeamSessionCatalog(),release=reserveTeamDrafts(sessions.list,catalog,window,()=>hostView.get().expansion);
+    const catalog=new TeamSessionCatalog(),release=reserveTeamDrafts(sessions.list,catalog,window,()=>hostView.get().expansion,
+      ()=>state.getSnapshot().ready?undefined:firstLoad);
     let prevTeams:Team[]|undefined,prevHints:ViewData['titleHints'];
     const update=()=>{const {state:data,titleHints}=state.getSnapshot();if(data.teams===prevTeams&&titleHints===prevHints)return;
       prevTeams=data.teams;prevHints=titleHints;if(catalog.setTeams(data.teams,titleHints))void sessions.refresh().catch(error=>{if(!disposed)set({error:String(error)});});};
@@ -251,7 +253,8 @@ export function apply(ctx:Context){
   }
   ctx.effect(()=>{
     const resume=()=>{if(document.visibilityState==='visible')void refresh();};
-    const timer=setInterval(()=>void refresh(),1500);void refresh();
+    const timer=setInterval(()=>void refresh(),1500);
+    firstLoad=refresh().then(()=>disposed||state.getSnapshot().ready);
     document.addEventListener('visibilitychange',resume);window.addEventListener('pageshow',resume);window.addEventListener('online',resume);
     return()=>{disposed=true;abort.abort();clearInterval(timer);document.removeEventListener('visibilitychange',resume);window.removeEventListener('pageshow',resume);window.removeEventListener('online',resume);removeUI();};
   });

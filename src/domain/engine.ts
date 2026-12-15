@@ -146,7 +146,11 @@ export class TeamEngine {
         // Keep the saved activation state. Incomplete operations still require recovery.
         if(legacy||team.pending||team.start?.state==='starting'||team.start?.state==='uncertain'||next.hostOperations?.some(o=>o.teamId===team.id&&o.state==='uncertain')||next.messages.some(m=>m.teamId===team.id&&m.native!=='discarded'&&['dispatching','uncertain'].includes(m.state)))team.paused=true;
         team.epoch??=randomUUID();
-        for(const [member,run] of Object.entries(team.runs??{}))if(run.epoch===team.epoch&&run.phase==='working'){
+        for(const [member,run] of Object.entries(team.runs??{}))if(run.epoch===team.epoch&&(
+          run.phase==='working'||(run.phase==='interrupted'&&run.openIssue?.issue.stage==='retrying')
+        )){
+          // The continuation timer belonged to the previous process. Never revive an old turn.
+          if(this.refreshDelivery(next,team,member,run,{checkQueue:true}))continue;
           run.phase='interrupted';run.error='HOST_RESTARTED';
           const issue:RunIssue={stage:'stopped',code:'HOST_RESTARTED'};
           if(run.trackedLive)run.openIssue={input:run.input,requests:[...run.requests],issue};
@@ -221,6 +225,20 @@ export class TeamEngine {
   }
   private async change(edit: (next: State) => void): Promise<void> {
     const next = structuredClone(this.state); edit(next);
+    // Pausing ends team tracking, not the native task. Do not leave orphaned
+    // timers or live badges when a turn ends while communication is paused.
+    for(const team of next.teams){
+      if(!team.paused||!this.state.teams.some(t=>t.id===team.id&&!t.paused&&t.epoch===team.epoch))continue;
+      for(const [id,run] of Object.entries(team.runs??{})){
+        if(run.epoch!==team.epoch||!run.trackedLive)continue;
+        if(run.phase!=='working' && !(run.phase==='interrupted'&&run.openIssue?.issue.stage==='retrying'))continue;
+        if(this.refreshDelivery(next,team,id,run,{checkQueue:true}))continue;
+        run.phase='stopped';run.error='TEAM_PAUSED';
+        const issue:RunIssue={stage:'stopped',code:run.error};
+        run.openIssue={input:run.input,requests:[...run.requests],issue};
+        recordRunIssue(next,team,id,run.input,run.requests,issue,false);
+      }
+    }
     for(const t of next.teams){const ids=new Set(t.members.map(m=>m.sessionId));if(t.coordination?.routes)t.coordination.routes=t.coordination.routes.filter(r=>ids.has(r.from)&&ids.has(r.to));if(t.dock!==undefined)t.dock=pruneDock(t.dock,new Set(t.members.filter(m=>!t.hidden.includes(m.sessionId)).map(m=>m.sessionId)));if(t.sidebarOrder)t.sidebarOrder=[...t.sidebarOrder.filter(id=>ids.has(id)),...t.members.map(m=>m.sessionId).filter(id=>!t.sidebarOrder!.includes(id))];if(t.graph)t.graph=Object.fromEntries(Object.entries(t.graph).filter(([id])=>ids.has(id)));}
     for(const t of next.teams){const before=this.state.teams.find(x=>x.id===t.id);if(before?.configuration&&t.configuration&&before.configuration.contextRevision===t.configuration.contextRevision&&JSON.stringify(before.members)!==JSON.stringify(t.members)){t.configuration.modified=true;t.configuration.contextRevision++;delete t.start;this.event(next,t.id,'configuration-edit','当前团队配置已修改');}}
     reconcileMemberships(this.state,next);
@@ -263,6 +281,26 @@ export class TeamEngine {
       const done=new Set(ready.map(r=>r.intent.id));s.archiveIntents=s.archiveIntents!.filter(i=>!done.has(i.id));
     });
   }
+  async withArchiveBatch<T>(workspace:readonly string[],candidates:readonly string[],run:()=>Promise<T>):Promise<T>{
+    const members=new Set(workspace);
+    const anchors=new Set(candidates.map(id=>this.membership(id)?.anchor??id));
+    const groups=[...anchors].filter(id=>this.membership(id));
+    const checked=new Set<string>();
+    const lock=async(index:number):Promise<T>=>{
+      if(index===groups.length){
+        if(candidates.some(id=>this.membership(id)&&!checked.has(id)))throw Error('团队绑定已更改，请刷新后重试');
+        return run();
+      }
+      const anchor=groups[index]!;
+      return this.withArchiveGroup(anchor,async ids=>{
+        if(ids.some(id=>!members.has(id)))throw Error('团队跨工作区，请先通过主会话归档整个团队');
+        for(const id of ids)checked.add(id);
+        return lock(index+1);
+      });
+    };
+    return lock(0);
+  }
+
   async withArchiveGroup<T>(id:string,run:(ids:string[])=>Promise<T>):Promise<T>{
     const expected=this.archiveExpectation.getStore();
     const {ids,intent}=await this.serial(async()=>{
@@ -678,12 +716,12 @@ export class TeamEngine {
           if(previous.openIssue && (previous.input===run.input || previous.openIssue.requests.some(key=>run.requests.includes(key))))current.openIssue=previous.openIssue;
         }
         (team.runs??={})[id]=current;
-        this.refreshDelivery(s,team,id);
+        this.refreshDelivery(s,team,id,current,{checkQueue:issue?.stage==='retrying'||current.phase==='awaiting-reply'});
         for(const observation of observed){
           if(current.phase!=='delivered' && issue?.code===observation.code && issue.tool===observation.tool)continue;
           recordRunIssue(s,team,id,run.input,current.requests,observation,false);
         }
-        if(issue && current.phase!=='delivered'){
+        if(issue && current.phase!=='delivered' && current.phase!=='reply-pending'){
           current.openIssue={input:run.input,requests:[...current.requests],issue};
           recordRunIssue(s,team,id,run.input,current.requests,issue);
         }
@@ -696,15 +734,25 @@ export class TeamEngine {
     recordRunIssue(s,team,id,open.input,open.requests,{stage:'recovered',code:open.issue.code,detail:run.phase==='delivered'?'关联回复已进入请求者会话':'本轮已正常结束'});
     delete run.openIssue;
   }
-  private refreshDelivery(s:State,team:Team,id:string,run=team.runs?.[id],record=true){
-    if(!run||run.epoch!==team.epoch||!run.requests.length)return;
-    const pending=new Set(run.requests);
+  private refreshDelivery(s:State,team:Team,id:string,run=team.runs?.[id],{record=true,checkQueue=false}={}):boolean{
+    if(!run||run.epoch!==team.epoch||!run.requests.length)return false;
+    const pending=new Set(run.requests),queued=new Set<string>();
     for(const m of s.messages){
-      if(m.teamId!==team.id||m.epoch!==run.epoch||m.sender!==id||m.kind!=='reply'||m.native!=='admitted'||!m.replyTo||!pending.delete(m.replyTo))continue;
+      if(m.teamId!==team.id||m.epoch!==run.epoch||m.sender!==id||m.kind!=='reply'||!m.replyTo||!pending.has(m.replyTo))continue;
+      if(m.native!=='admitted'){
+        if(checkQueue && m.native==='queued' && m.state==='accepted' && !m.cancellation && sameBinding(team,m))queued.add(m.replyTo);
+        continue;
+      }
+      pending.delete(m.replyTo);
       run.lastDelivery={requestId:m.replyTo,replyId:m.id,recipient:m.target};
     }
     run.requests=[...pending];
+    // The target may still be busy. Only a native admission receipt proves delivery.
+    if(checkQueue && pending.size && run.requests.every(key=>queued.has(key))){
+      run.phase='reply-pending';delete run.error;delete run.reviewBlock;
+    }
     if(!pending.size){run.phase='delivered';delete run.error;delete run.reviewBlock;if(record)this.closeRunIssue(s,team,id,run);}
+    return !pending.size || run.phase==='reply-pending';
   }
   seatRun(id:string){
     const team=this.membership(id),run=team?.runs?.[id];
@@ -712,7 +760,7 @@ export class TeamEngine {
     const block=this.historicalBlocks.get(id);
     if(block?.epoch===run.epoch&&block.input===run.input&&run.phase==='awaiting-reply'){
       const display:SeatRun={...run,phase:'blocked',reviewBlock:block.failure};
-      this.refreshDelivery(this.state,team!,id,display,false);
+      this.refreshDelivery(this.state,team!,id,display,{record:false});
       return display;
     }
     return run;

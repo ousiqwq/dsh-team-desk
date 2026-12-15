@@ -33,10 +33,9 @@ export function internalMail(ctx: Context, engine: TeamEngine) {
   const owners = new WeakMap<ToolDefinition, Agent | 'scoped'>();
 
   function isInternal(exec: ToolExecution): boolean {
-    const {agent, toolSet, name} = exec;
-    if (!agent || !toolSet || exec.signal.aborted) return false;
-    const definition = toolSet.view(agent).get(name);
-    if (!definition) return false;
+    const {agent, definition, name} = exec;
+    if (!agent || exec.signal.aborted) return false;
+    if (!definition || definition.name !== name) return false;
     const owner = owners.get(definition);
     if (owner !== agent && owner !== 'scoped') return false;
     const caller = owner === 'scoped' ? resolveNativeActor(ctx, engine, agent)?.memberSessionId : agent.id;

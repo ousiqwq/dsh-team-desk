@@ -1,5 +1,6 @@
 import type {Context} from '@deepseek-ai/cordis';
-import {SessionId,pluginRecordOf} from '@deepseek-ai/dsh-session';
+import {SessionId} from '@deepseek-ai/dsh-session';
+import {pluginRecordOf} from '@deepseek-ai/dsh-session-store';
 import type{SessionEvent}from'@deepseek-ai/dsh-session/types';
 import type {} from '@deepseek-ai/dsh-session-persistence';
 import {record} from '../domain/storage.ts';

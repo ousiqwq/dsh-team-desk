@@ -4,6 +4,7 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { delimiter, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import {adapt} from '../scripts/adapt-host.mjs';
 import {unsupportedHostStatus} from '../scripts/host-compatibility.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -37,7 +38,7 @@ function run(script, args, env = process.env, allowUnsupported = false) {
   return true;
 }
 
-function main() {
+async function main() {
   const {values, positionals} = parseArgs({allowPositionals: true, options: {
     profile: {type: 'string', default: 'web'}, host: {type: 'string'}, tarball: {type: 'string'},
     help: {type: 'boolean', short: 'h'}
@@ -48,38 +49,50 @@ function main() {
   const host = locateHost(values.host);
   const dsh = join(host, 'node_modules', '@deepseek-ai', 'dsh');
   const hostVersion = JSON.parse(readFileSync(join(dsh, 'package.json'), 'utf8')).version;
-  const otherVersion = hostVersion !== '0.2.3-alpha.2';
-  if (otherVersion) console.warn('当前 DSH ' + hostVersion + '，适配基准为 0.2.3-alpha.2，将检查本机组件。');
-  const adapters = [
-    ['界面与会话布局', 'alpha-shared-header.mjs'],
-    ['团队审核集成', 'team-mail-review.mjs'],
-    ['会话标题', 'alpha-legacy-titles.mjs'],
-  ];
+  const current = hostVersion === '0.3.0-rc.2';
+  const otherVersion = !current && hostVersion !== '0.2.3-alpha.2';
+  if (otherVersion) console.warn('当前 DSH ' + hostVersion + '，适配基准为 0.3.0-rc.2，将检查本机组件。');
   const ready = [];
-  for (const [label, filename] of adapters) {
-    const script = join(root, 'scripts', filename);
-    const args = mode => filename === 'alpha-shared-header.mjs' ? [host, mode] : [mode, host];
-    if (run(script, args('--check'), process.env, otherVersion)) {
-      ready.push([script, args('--apply')]);
-    } else {
-      console.warn('跳过不兼容的宿主适配：' + label);
+  if (current) {
+    const rows = await adapt(host, '--check');
+    for (const row of rows) console.log(row.status, row.name);
+    if (action === 'check') return;
+  } else {
+    const adapters = [
+      ['界面与会话布局', 'alpha-shared-header.mjs'],
+      ['团队审核集成', 'team-mail-review.mjs'],
+      ['会话标题', 'alpha-legacy-titles.mjs'],
+    ];
+    for (const [label, filename] of adapters) {
+      const script = join(root, 'scripts', filename);
+      const args = mode => filename === 'alpha-shared-header.mjs' ? [host, mode] : [mode, host];
+      if (run(script, args('--check'), process.env, otherVersion)) {
+        ready.push([script, args('--apply')]);
+      } else {
+        console.warn('跳过不兼容的宿主适配：' + label);
+      }
     }
-  }
-  if (action === 'check') {
-    if (ready.length < adapters.length) process.exitCode = unsupportedHostStatus;
-    return;
+    if (action === 'check') {
+      if (ready.length < adapters.length) process.exitCode = unsupportedHostStatus;
+      return;
+    }
   }
   if (action === 'install') {
     const filename = pkg.name + '-' + pkg.version + '.tgz';
     const archive = values.tarball || (existsSync(filename) ? filename : undefined);
     if (archive && !existsSync(resolve(archive))) throw new Error('安装包不存在：' + archive);
-    const source = archive ? resolve(archive) : pkg.name + '@' + pkg.version;
+    const source = archive ? 'file:' + resolve(archive) : 'github:ousiqwq/dsh-team-desk';
     const bin = join(dirname(host), 'pm', 'node_modules', '.bin');
     const env = existsSync(bin) ? {...process.env, PATH: bin + delimiter + process.env.PATH} : process.env;
     run(join(dsh, 'lib', 'bin.js'), ['plugin', '--profile', values.profile, 'add', source], env);
   }
+  if (current) {
+    const rows = await adapt(host, '--apply');
+    console.log('宿主适配已就绪 ' + rows.length + '/9，更新 ' + rows.filter(row => row.changed).length + ' 个文件。请重启 DSH。');
+    return;
+  }
   for (const [script, args] of ready) run(script, args);
-  console.log('已应用宿主适配 ' + ready.length + '/' + adapters.length + '。请重启 DSH。');
+  console.log('已应用宿主适配 ' + ready.length + '/3。请重启 DSH。');
 }
 
-try { main(); } catch (error) { console.error(error.message); process.exitCode = 1; }
+try { await main(); } catch (error) { console.error(error.stderr?.toString().trim() || error.message); process.exitCode = 1; }

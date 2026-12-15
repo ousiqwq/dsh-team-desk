@@ -61,3 +61,19 @@ export const lifecycleBundles=[
   [previousLifecycleBundles[0][0],previousLifecycleBundles[0][1],registryEdits],
   [previousLifecycleBundles[1][0],previousLifecycleBundles[1][1],[]],
 ];
+
+// rc.2 owns follow-up admission for each archived session. Preserve the
+// native batch preflight and single durable write inside the team lease.
+export const rcRegistryEdits=registryEdits.map(edit=>edit[0].includes('archive follow-up admission failed')
+  ? ['await this.admitArchiveFollowUp(sessionId);\n\t\t});','await this.admitArchiveFollowUp(sessionId);\n\t\t\t}\n\t\t}));']
+  : edit).concat([
+ ['if (candidates.length === 0) return [];\n\t\t\tconst active = [];',
+  `if (candidates.length === 0) return [];
+   const service=this.ctx.get("teamDeskLifecycle");
+   const archive=async()=>{
+   const active = [];`],
+ ['return candidates;\n\t\t});',`return candidates;
+   };
+   return service ? service.withBatch(entity.sessionIds,candidates,archive) : archive();
+  });`],
+]);

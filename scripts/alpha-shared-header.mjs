@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { rename, stat, writeFile, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { lifecycleBundles,previousLifecycleBundles } from './alpha-archive.mjs';
+import { rcRegistryEdits,lifecycleBundles,previousLifecycleBundles } from './alpha-archive.mjs';
 
 const originalHash = '1cfde2ff0c0ab9e6be7f6194a39143466fa3ac29313d42886195f2818b63c8a1';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -136,42 +136,96 @@ const archiveUI=[
  ['const canUnarchive=useSessionAccess(result.id,`workspace/unarchiveSession`)','const canUnarchive=useSessionAccess(result.id,`workspace/unarchiveSession`)&&canArchiveTeamRow(result.id)'],
  ['archiveSession:sessionId=>{uiWorkspace.archiveSession','archiveSession:sessionId=>{if(!canArchiveTeamRow(sessionId))return;uiWorkspace.archiveSession'],
 ];
-async function adapt() {
-  const updates=[];
-  for (const [name,digest,changes] of bundles) {
-    const pkg=join(root,'node_modules/@deepseek-ai',name);
-    const file=join(pkg,'lib/client.js'),current=await readHostFile(file),extra=additions[name];
-    const layoutEdits=name==='dsh-client-ui-workspace'?treeLayout:[];
-    const latest=name==="dsh-client-ui-workspace"?rowSemantics:name==="dsh-client-ui-sidebar-right"?readySelection:[];
-    const guard=name==='dsh-client-ui-workspace'?guardedRowDrop:[];
-    const archive=name==='dsh-client-ui-workspace'?archiveUI:[];
-    const prior=undo(undo(current,archive),guard);
-    const original=[undo(undo(undo(undo(prior,latest),layoutEdits),extra),changes),prior,undo(prior,changes),undo(undo(undo(prior,layoutEdits),extra),changes)].find(bytes=>hash(bytes)===digest);
-    if(original===undefined)throw new UnsupportedHostBuild('Unexpected '+name+' checksum');
-    const previous=applyEdits(original,changes,name),base=applyEdits(previous,extra,name),layoutVersion=applyEdits(base,layoutEdits,name),rowVersion=applyEdits(layoutVersion,latest,name),guardVersion=applyEdits(rowVersion,guard,name),patched=applyEdits(guardVersion,archive,name);
-    if(![original,previous,base,layoutVersion,rowVersion,guardVersion,patched].includes(current))throw Error('Unexpected partial '+name+' installation');
-    const desired=mode==='--restore'?original:patched;
-    updates.push({name,file,current,desired,status:current===original?'official':current===patched?'active':'legacy',permissions:(await stat(file)).mode});
-  }
-  for(const [name,digest,edits] of lifecycleBundles){
-    const file=join(root,'node_modules/@deepseek-ai',name,'lib/index.js'),current=await readHostFile(file);
-    const legacy=previousLifecycleBundles.find(bundle=>bundle[0]===name)[2];
-    const original=[current,undo(current,edits),undo(current,legacy)].find(bytes=>hash(bytes)===digest);
-    if(original===undefined)throw new UnsupportedHostBuild('Unexpected '+name+' checksum');
-    const patched=applyEdits(original,edits,name);
-    if(current!==original&&current!==patched&&current!==applyEdits(original,legacy,name))throw Error('Partial '+name+' installation');
-    updates.push({name,file,current,desired:mode==='--restore'?original:patched,status:current===original?'official':current===patched?'active':'legacy',permissions:(await stat(file)).mode});
-  }
-  async function replace(update,contents){
-   const temp=update.file+'.'+randomUUID()+'.tmp';
-   try{await writeFile(temp,contents,{flag:'wx',mode:update.permissions});await rename(temp,update.file);}
-   finally{await unlink(temp).catch(e=>{if(e.code!=='ENOENT')throw e;});}
-  }
-  const applied=[];
-  try{
-   if(mode!=='--check')for(const update of updates)if(update.current!==update.desired){await replace(update,update.desired);applied.push(update);}
-  }catch(error){for(const update of applied.reverse())await replace(update,update.current);throw error;}
-  console.log(mode==='--check' ? updates.map(u=>u.name+' '+u.status).join('\n') : mode==='--apply'?'native UI adapters active':'official bundles restored');
+// The rc.2 workspace uses currentRowSessionId (which also resolves side
+// sessions), and renders the attachment overlay through the native Portal.
+const rc = JSON.parse(await readHostFile(join(root,'node_modules/@deepseek-ai/dsh/package.json'))).version==='0.3.0-rc.2';
+const rcDigests={
+  "dsh-client-ui-attachment": "f072696c683aada819d2864a0be2b3dd7c24cbeb2ae1566e0650271c522f81e4",
+  "dsh-client-ui-conversation": "6bc8a50d7032c42eca5ba2b16b73777a5cf3624fb1586ee1b98f0df95b623d53",
+  "dsh-client-ui-sidebar-right": "b4baf455b355797c03b7dd9a42c29d6515500f27f1541e2ad3dd97eaf401de01",
+  "dsh-client-ui-agent-preset": "9093a3ade9be610c1fb59fa3707877528dd91b23a2e2027aab539cef05879788",
+  "dsh-client-ui-workspace": "72586b2d0f3f15abe8565846eea854ba69efc78662b6bbc2f05e1b385b3340ce",
+  "dsh-workspace": "cfdcbf33f6b672a99d07447db36b7bb6a6eb18848813ba4854f4ed9a5b11cda5",
+  "dsh-agent-loop": "0fd3fdba8bc06c1b88e364495b93ee19809f6ea55eb9d00ab52268b2dc3c14d0"
+};
+function portPairs(edits, convert) {
+ return edits.map(([before, after,...rest])=>[convert(before),convert(after),...rest]);
 }
-
+if(rc){
+ const convert = code=>code.replaceAll(oldSelection,'panelActive?void 0:currentRowSessionId(list)')
+   .replaceAll('(0,_deepseek_ai_dsh_client_ui_primitives.isMobileDevice)()', 'mobile')
+   .replace('DropOverlay,{disabled:', 'DropOverlay,{Portal,disabled:')
+   .replace('DropOverlay,{owner:owner.current,disabled:', 'DropOverlay,{Portal,owner:owner.current,disabled:')
+   .replace('DropOverlay({disabled,labels', 'DropOverlay({disabled,labels,Portal');
+ for(const name of Object.keys(additions))additions[name]=portPairs(additions[name],convert);
+ const slot=treeLayout.findIndex(([from])=>from.startsWith('const dropWatermarks='));
+ treeLayout[slot]=['const dropWatermarks=(0,react.useCallback)(drop=>','const dropWatermarks=(0,react.useCallback)((drop,animate=false)=>'];
+}
+// rc.2 can reuse the mounted chip when a main binding becomes a pane. Follow
+// retention at read time. Keep pending choices local to each pane, even when
+// the same binding is held by mainView and teamDesk during the transition.
+const presetRetention=[
+ ['const teamPane=inPane();const key=teamPane?binding.session:binding;', 'const key=binding;'],
+ ['const existing=seats.get(key);if(existing!==void 0)return existing;const seat=new AgentPresetSeatController',
+  'const existing=seats.get(key);if(existing!==void 0)return existing;const local={id:void 0,introduce:false};const stage=()=>inPane()?local:staged;const seat=new AgentPresetSeatController'],
+ ['(teamPane?inPane()&&summary.origin!=="subagent":!inPane()&&', '(inPane()?summary.origin!=="subagent":'],
+ ['},teamPane?{id:void 0,introduce:false}:staged);seats.set(key,seat);',
+  '},{get id(){return stage().id},set id(value){stage().id=value},get introduce(){return stage().introduce},set introduce(value){stage().introduce=value}});seats.set(key,seat);'],
+ ['const stop=ctx.sessions.list.subscribe(()=>{seat.apply()});return()=>{stop();seats.delete(key);',
+  'const stop=ctx.sessions.list.subscribe(()=>{seat.apply()});const onRetention=ctx.sessions.retainInfo(binding.sessionId).subscribe(()=>{seat.apply()});return()=>{onRetention();stop();seats.delete(key);'],
+];
+// Do not hand a reserved blank to session/create while initial membership
+// is still loading. A failed load can mint a blank but cannot reuse one.
+const draftStartup=[
+ // Restoring a named blank is a separate path from choosing a reusable draft.
+ // A team should reattach to its member, never recreate it under the default.
+ ['async restoreBlank(workspaceId,sessionId){await this.sessions.refreshProjections(sessionId);',
+  'async restoreBlank(workspaceId,sessionId){const gate={};window.dispatchEvent(new CustomEvent("dsh:team-drafts-loading",{detail:gate}));if(gate.ready&&!await gate.ready||!window.dispatchEvent(new CustomEvent("dsh:session-reuse-candidate",{detail:{sessionId},cancelable:true})))return sessionId;await this.sessions.refreshProjections(sessionId);'],
+ ['createInWorkspace(workspace,options){const archived=',
+  'async createInWorkspace(workspace,options){const gate={};window.dispatchEvent(new CustomEvent("dsh:team-drafts-loading",{detail:gate}));const reusable=!gate.ready||await gate.ready;const archived='],
+ ['const blank=sessions.ids.find(id=>{const summary=sessions.byId[id];',
+  'const blank=!reusable?void 0:sessions.ids.find(id=>{const summary=sessions.byId[id];'],
+];
+async function adapt(){
+const updates=[];
+for (const [name,oldDigest,changes] of bundles) {
+  const digest=rc?rcDigests[name]:oldDigest;
+  const pkg=join(root,'node_modules/@deepseek-ai',name);
+  if(JSON.parse(await readHostFile(join(pkg,'package.json'))).version!==(rc?'0.3.0-rc.2':'0.2.3-alpha.2'))throw new UnsupportedHostBuild('Unsupported '+name+' version');
+  const file=join(pkg,'lib/client.js'),current=await readHostFile(file),extra=additions[name];
+  const layoutEdits=name==='dsh-client-ui-workspace'?treeLayout:[];
+  const latest=name==="dsh-client-ui-workspace"?rowSemantics:name==="dsh-client-ui-sidebar-right"?readySelection:[];
+  const guard=name==='dsh-client-ui-workspace'?guardedRowDrop:[];
+  const archive=name==='dsh-client-ui-workspace'?archiveUI:[];
+  const finalEdits=!rc?[]:name==='dsh-client-ui-workspace'?draftStartup:name==='dsh-client-ui-agent-preset'?presetRetention:[];
+  const prior=undo(undo(undo(current,finalEdits),archive),guard);
+  const original=[undo(undo(undo(undo(prior,latest),layoutEdits),extra),changes),prior,undo(prior,changes),undo(undo(undo(prior,layoutEdits),extra),changes)].find(bytes=>hash(bytes)===digest);
+  if(original===undefined)throw new UnsupportedHostBuild('Unexpected '+name+' checksum');
+  const previous=applyEdits(original,changes,name),base=applyEdits(previous,extra,name),layoutVersion=applyEdits(base,layoutEdits,name),rowVersion=applyEdits(layoutVersion,latest,name),guardVersion=applyEdits(rowVersion,guard,name),archiveVersion=applyEdits(guardVersion,archive,name),patched=applyEdits(archiveVersion,finalEdits,name);
+  if(![original,previous,base,layoutVersion,rowVersion,guardVersion,archiveVersion,patched].includes(current))throw Error('Unexpected partial '+name+' installation');
+  const desired=mode==='--restore'?original:patched;
+  updates.push({name,file,current,desired,status:current===original?'official':current===patched?'active':'legacy',permissions:(await stat(file)).mode});
+}
+for(const [name,oldDigest,oldEdits] of lifecycleBundles){
+  const digest=rc?rcDigests[name]:oldDigest;
+  const edits=rc&&name==='dsh-workspace'?rcRegistryEdits:oldEdits;
+  const file=join(root,'node_modules/@deepseek-ai',name,'lib/index.js'),current=await readHostFile(file);
+  const legacy=previousLifecycleBundles.find(bundle=>bundle[0]===name)[2];
+  const original=[current,undo(current,edits),undo(current,legacy)].find(bytes=>hash(bytes)===digest);
+  if(original===undefined)throw new UnsupportedHostBuild('Unexpected '+name+' checksum');
+  const patched=applyEdits(original,edits,name);
+  if(current!==original&&current!==patched&&current!==applyEdits(original,legacy,name))throw Error('Partial '+name+' installation');
+  updates.push({name,file,current,desired:mode==='--restore'?original:patched,status:current===original?'official':current===patched?'active':'legacy',permissions:(await stat(file)).mode});
+}
+async function replace(update,contents){
+ const temp=update.file+'.'+randomUUID()+'.tmp';
+ try{await writeFile(temp,contents,{flag:'wx',mode:update.permissions});await rename(temp,update.file);}
+ finally{await unlink(temp).catch(e=>{if(e.code!=='ENOENT')throw e;});}
+}
+const applied=[];
+try{
+ if(mode!=='--check')for(const update of updates)if(update.current!==update.desired){await replace(update,update.desired);applied.push(update);}
+}catch(error){for(const update of applied.reverse())await replace(update,update.current);throw error;}
+console.log(mode==='--check' ? updates.map(u=>u.name+' '+u.status).join('\n') : mode==='--apply'?'native UI adapters active':'official bundles restored');
+}
 await adapt().catch(reportHostError);

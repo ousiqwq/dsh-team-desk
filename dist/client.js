@@ -94,6 +94,8 @@ var zh = {
   "\u6210\u5458\u4E0E\u5B50\u4EE3\u7406": "\u6210\u5458\u4E0E\u5B50\u4EE3\u7406",
   "\u5DF2\u4E2D\u65AD": "\u5DF2\u4E2D\u65AD",
   "\u5DF2\u4EA4\u4ED8": "\u5DF2\u4EA4\u4ED8",
+  "\u7B49\u5F85\u63A5\u6536": "\u7B49\u5F85\u63A5\u6536",
+  "\u5DF2\u505C\u6B62\u8DDF\u8E2A": "\u5DF2\u505C\u6B62\u8DDF\u8E2A",
   "\u7B49\u5F85\u56DE\u4F20": "\u7B49\u5F85\u56DE\u4F20",
   "\u5DF2\u505C\u6B62": "\u5DF2\u505C\u6B62",
   "\u677E\u5F00\u4EE5\u66FF\u6362\u6B64\u7A97\u683C": "\u677E\u5F00\u4EE5\u66FF\u6362\u6B64\u7A97\u683C",
@@ -1040,6 +1042,8 @@ var en = {
   "\u6210\u5458\u4E0E\u5B50\u4EE3\u7406": "Members and subagents",
   "\u5DF2\u4E2D\u65AD": "Interrupted",
   "\u5DF2\u4EA4\u4ED8": "Delivered",
+  "\u7B49\u5F85\u63A5\u6536": "Awaiting receipt",
+  "\u5DF2\u505C\u6B62\u8DDF\u8E2A": "Tracking stopped",
   "\u7B49\u5F85\u56DE\u4F20": "Awaiting reply",
   "\u5DF2\u505C\u6B62": "Stopped",
   "\u677E\u5F00\u4EE5\u66FF\u6362\u6B64\u7A97\u683C": "Release to replace this pane",
@@ -5787,7 +5791,7 @@ function NativeOverview({ team, state }) {
     /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "td-native-sessions", children: view?.sessions.map((s) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("article", { className: "td-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "td-row", children: [
         /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("strong", { children: s.mode === "root" ? s.name : [name(s.member), ...s.parent && s.parent !== s.member ? [name(s.parent)] : [], s.name].join(" \u203A ") }),
-        s.mode === "root" && team.runs?.[s.id]?.epoch === team.epoch && team.runs?.[s.id] && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Tag, { children: tr({ working: "\u6267\u884C\u4E2D", "awaiting-reply": "\u7B49\u5F85\u56DE\u4F20", blocked: "\u6D3E\u5355\u53D7\u963B", interrupted: "\u5DF2\u4E2D\u65AD", delivered: "\u5DF2\u4EA4\u4ED8", completed: "\u5DF2\u5B8C\u6210", stopped: "\u5DF2\u505C\u6B62" }[team.runs[s.id].phase]) }),
+        s.mode === "root" && team.runs?.[s.id]?.epoch === team.epoch && team.runs?.[s.id] && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Tag, { children: team.runs[s.id].error === "TEAM_PAUSED" ? tr("\u5DF2\u505C\u6B62\u8DDF\u8E2A") : tr({ working: "\u6267\u884C\u4E2D", "awaiting-reply": "\u7B49\u5F85\u56DE\u4F20", "reply-pending": "\u7B49\u5F85\u63A5\u6536", blocked: "\u6D3E\u5355\u53D7\u963B", interrupted: "\u5DF2\u4E2D\u65AD", delivered: "\u5DF2\u4EA4\u4ED8", completed: "\u5DF2\u5B8C\u6210", stopped: "\u5DF2\u505C\u6B62" }[team.runs[s.id].phase]) }),
         s.mode === "root" && team.runs?.[s.id]?.epoch === team.epoch && team.runs?.[s.id]?.lastDelivery && team.runs[s.id].phase !== "delivered" && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Tag, { children: tr("\u4E0A\u6B21\u4EA4\u4ED8\u7ED9 {p0}", { p0: name(team.runs[s.id].lastDelivery.recipient) }) }),
         /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Tag, { children: s.mode === "root" ? tr("\u5916\u5C42\u6210\u5458") : s.mode === "external" ? tr("\u5916\u90E8\u4EFB\u52A1") : tr("\u539F\u751F\u5B50\u4EE3\u7406") }),
         s.unavailableReason && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Tag, { children: tr({ inactive: "\u5E2D\u4F4D\u672A\u53C2\u4E0E", historical: "\u8FC7\u5F80\u7ED1\u5B9A", unknown: "\u65E0\u6CD5\u786E\u8BA4\u5B50\u4EE3\u7406\u5F52\u5C5E" }[s.unavailableReason]) }),
@@ -7911,7 +7915,7 @@ var TeamSessionCatalog = class {
     return this.nativeProjected = byId === source.byId ? source : { ...source, byId };
   }
 };
-function reserveTeamDrafts(source, catalog, events, expansion = () => ({})) {
+function reserveTeamDrafts(source, catalog, events, expansion = () => ({}), loading) {
   const descriptor = Object.getOwnPropertyDescriptor(source, "getSnapshot"), original = source.getSnapshot;
   let active = true;
   const getSnapshot = () => {
@@ -7919,6 +7923,10 @@ function reserveTeamDrafts(source, catalog, events, expansion = () => ({})) {
     return active ? catalog.nativeSnapshot(snapshot) : snapshot;
   };
   source.getSnapshot = getSnapshot;
+  const gate = (event) => {
+    const ready = loading?.();
+    if (ready) event.detail.ready = ready;
+  };
   const reuse = (event) => {
     const id = event.detail?.sessionId;
     if (typeof id === "string" && catalog.reserved(id)) event.preventDefault();
@@ -7938,12 +7946,14 @@ function reserveTeamDrafts(source, catalog, events, expansion = () => ({})) {
     const info = event.detail;
     info.workspaces = catalog.archivedWorkspaces(info.workspaces, info.archived);
   };
+  events.addEventListener("dsh:team-drafts-loading", gate);
   events.addEventListener("dsh:archived-team-workspaces", workspaces);
   events.addEventListener("dsh:team-member-archive", archive);
   events.addEventListener("dsh:sidebar-seat-order", ordered);
   events.addEventListener("dsh:session-reuse-candidate", reuse);
   events.addEventListener("dsh:session-catalog-project", project);
   return () => {
+    events.removeEventListener("dsh:team-drafts-loading", gate);
     events.removeEventListener("dsh:archived-team-workspaces", workspaces);
     events.removeEventListener("dsh:team-member-archive", archive);
     active = false;
@@ -9038,6 +9048,7 @@ function apply(ctx) {
   setTimeout(() => set({ nativeTargets: nativePanes.snapshot() }), 0);
   const feedback = new TeamFeedback();
   const hostView = workspaceView(window, localStorage);
+  let firstLoad;
   let navigation = 0, restorePending = true;
   let recoveryNavigation;
   const teamPanelAvailable = () => slots.entries("main").some((entry) => entry.options.key === "team-desk");
@@ -9058,7 +9069,13 @@ function apply(ctx) {
     });
   };
   ctx.effect(() => {
-    const catalog = new TeamSessionCatalog(), release = reserveTeamDrafts(sessions.list, catalog, window, () => hostView.get().expansion);
+    const catalog = new TeamSessionCatalog(), release = reserveTeamDrafts(
+      sessions.list,
+      catalog,
+      window,
+      () => hostView.get().expansion,
+      () => state.getSnapshot().ready ? void 0 : firstLoad
+    );
     let prevTeams, prevHints;
     const update = () => {
       const { state: data, titleHints } = state.getSnapshot();
@@ -9419,7 +9436,7 @@ function apply(ctx) {
       if (document.visibilityState === "visible") void refresh();
     };
     const timer = setInterval(() => void refresh(), 1500);
-    void refresh();
+    firstLoad = refresh().then(() => disposed || state.getSnapshot().ready);
     document.addEventListener("visibilitychange", resume);
     window.addEventListener("pageshow", resume);
     window.addEventListener("online", resume);

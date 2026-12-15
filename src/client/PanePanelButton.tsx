@@ -1,6 +1,6 @@
 import {useSyncExternalStore} from 'react';
 import type {SessionId} from '@deepseek-ai/dsh-session/types';
-import type {SessionPanelToggleInjected} from '@deepseek-ai/dsh-client-ui-session-panel/client';
+import type {SessionPanelToggleInjected} from './panel-port.ts';
 import {Button,IconFlatListOutlineRegular} from '@deepseek-ai/dsh-client-ui-primitives';
 import {tr} from './locale.ts';
 

@@ -86,7 +86,7 @@ async function host() {
     let original=current,desired,entries=[];
     if(name==='dsh-session-title'){
       if(original.startsWith(helper))original=reverse(original.slice(helper.length),titleEdits);
-      if(digest(original)!==generatorHash)throw new UnsupportedHostBuild('Unexpected title service checksum');
+      if(![generatorHash,'ce9aa7dbadd91cae0fc8c348d228951f2cf8b768ef724e973db03f8b2f3c8446'].includes(digest(original)))throw new UnsupportedHostBuild('Unexpected title service checksum');
       desired=mode==='--restore'||mode==='--read-only'?original:helper+edit(original,titleEdits);
     }else{
       if(original.startsWith(helper))original=original.slice(helper.length);
@@ -98,7 +98,7 @@ async function host() {
         else original=original.slice(stop+end.length);
         original=reverse(original,specs);
       }
-      if(digest(original)!==originalHash)throw new UnsupportedHostBuild('Unexpected session format package checksum');
+      if(![originalHash,'9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817'].includes(digest(original)))throw new UnsupportedHostBuild('Unexpected session format package checksum');
       if(manifest){const data=JSON.parse(await readFile(manifest,'utf8'));if(data.version!==1||!Array.isArray(data.entries))throw Error('Invalid historical title manifest');entries=[...new Set([...entries,...data.entries])];}
       if(!Array.isArray(entries)||!entries.every(x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)))throw Error('Invalid historical title fingerprint');
       const prefix=start+'\nimport {createHash as tdHash} from "node:crypto";\nconst tdFrozen=new Set('+JSON.stringify(entries)+');\n'

@@ -1,3 +1,4 @@
+import type {} from '@deepseek-ai/dsh-api-settings-controller';
 import {SessionId} from '@deepseek-ai/dsh-session';
 import {installSessionHistory} from './adapter/session-timeline.ts';
 import type {} from './adapter/member-lifecycle.ts';
@@ -42,7 +43,7 @@ import { record, string } from './domain/storage.ts';
 import type { Layout, Operation } from './domain/types.ts';
 
 export const name = 'team-desk';
-export const inject = ['connection', 'agents', 'sessions', 'sessionController', 'tools', 'systemPrompt', 'sessionPersistence'];
+export const inject = ['connection', 'agents', 'sessions', 'sessionController', 'modelController', 'tools', 'systemPrompt', 'sessionPersistence'];
 
 function installTools(agent:Agent, engine:TeamEngine,mail:ReturnType<typeof internalMail>,git?:GitEngine,bridge?:NativeConnections):()=>void {
   const teamTool=(definition:Parameters<typeof toolContract>[0])=>mail.bind(toolContract(definition),agent);
@@ -101,7 +102,7 @@ export async function apply(ctx:Context):Promise<void>{
   const engine=new TeamEngine(join(process.env.DSH_HOME??join(homedir(),'.dsh'),'team-desk','state.v1.json'),host);
   try {await engine.load();} catch(error){await host.stopOwned();throw error;}
   installSessionHistory(ctx,engine);
-  const releaseLifecycle=ctx.reflect.provide('teamDeskLifecycle',{withGroup:engine.withArchiveGroup.bind(engine)});
+  const releaseLifecycle=ctx.reflect.provide('teamDeskLifecycle',{withGroup:engine.withArchiveGroup.bind(engine),withBatch:engine.withArchiveBatch.bind(engine)});
   ctx.effect(()=>()=>releaseLifecycle());
   let git:GitEngine|undefined,gitError='';
   const candidate=new GitEngine(join(process.env.DSH_HOME??join(homedir(),'.dsh'),'team-desk','git.v1.json'),nativeGitHost(ctx),fact=>engine.gitFact(fact));
@@ -146,7 +147,7 @@ export async function apply(ctx:Context):Promise<void>{
     modes:(await ctx.get('agentPresets')?.list()??[]).filter(p=>!p.broken).map(p=>({id:p.id,name:p.name??p.id})),
     permissions:ctx.get('permissionPresets')?.catalog().options.map(p=>({id:p.value,name:p.name}))??[],
   })});
-  ctx.connection.fetch.register({path:'/api/team-desk.native-options',methods:['GET'],requestBody:'buffered',fetch:async()=>{try{return Response.json({catalog:await ctx.sessionController.modelCatalog(),presets:await ctx.get('agentPresets')?.list()??[]});}catch(e){return Response.json(errorResult(e),{status:400});}}});
+  ctx.connection.fetch.register({path:'/api/team-desk.native-options',methods:['GET'],requestBody:'buffered',fetch:async()=>{try{return Response.json({catalog:await ctx.modelController.catalog(),presets:await ctx.get('agentPresets')?.list()??[]});}catch(e){return Response.json(errorResult(e),{status:400});}}});
   ctx.connection.fetch.register({path:'/api/team-desk.native-action',methods:['POST'],requestBody:'streaming',fetch:async request=>{try{if(connectionsError)throw Error(connectionsError);const text=await request.text();if(text.length>50000)throw Error('Request too large');const p=JSON.parse(text);if(!record(p)||!record(p.options??{}))throw Error('Invalid request');const caller=string(p.sessionId,'sessionId'),actor=typeof p.actorSessionId==='string'?p.actorSessionId:caller;const actorMember=await bridge.target(caller,actor);const options=record(p.options)?p.options:{};
    if(p.action==='session-option')return Response.json(await bridge.select(caller,actor,options));
    if(p.action==='lease')return Response.json(await bridge.lease(actorMember,actor,string(options.action,'lease action'),string(options.resource,'resource'),options));
@@ -254,14 +255,17 @@ export async function apply(ctx:Context):Promise<void>{
         case 'create':{
           const sessionId=string(data.sessionId,'sessionId');
           const nativeId=sessionId as Agent['id'];
-          const header=ctx.sessions.get(nativeId)?.header??(await ctx.sessionPersistence.stat(nativeId))?.header;
-          const cwd=string(header?.cwd,'working directory');
+          const directory=async(id:Agent['id'])=>{
+            const session=ctx.sessions.get(id);
+            if(session)return ctx.get('workingDirectory')?.get(session)??session.header.cwd;
+            return (await ctx.sessionPersistence.stat(id))?.header.cwd;
+          };
+          const cwd=string(await directory(nativeId),'working directory');
           let drop:Parameters<TeamEngine['create']>[4];
           if(data.drop!==undefined){
             if(!record(data.drop))throw Error('Invalid dock request');
             const item=data.drop,source=string(item.sessionId,'sessionId') as Agent['id'];
-            const sourceHeader=ctx.sessions.get(source)?.header??(await ctx.sessionPersistence.stat(source))?.header;
-            if(sourceHeader?.cwd!==cwd)throw Error('只能拖入同一工作目录中的会话。');
+            if(await directory(source)!==cwd)throw Error('只能拖入同一工作目录中的会话。');
             drop={sessionId:source,label:string(item.label,'label',120),layout:item.layout as import('./domain/types.ts').Layout,zone:item.zone as import('./domain/docking.ts').DockZone,...(item.target!==undefined&&{target:string(item.target,'target')})};
           }
           result=await engine.create(sessionId,cwd,string(data.title,'title',120),data.autoLink!==false,drop);break;

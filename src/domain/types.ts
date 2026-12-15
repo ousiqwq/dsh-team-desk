@@ -45,7 +45,7 @@ export interface SeatRun {
   reviewBlock?:ReviewBlock;
   epoch:string; input:string; requests:string[]; attempts:number;
   lastDelivery?:{requestId:string;replyId:string;recipient:string};
-  phase:'working'|'awaiting-reply'|'blocked'|'interrupted'|'delivered'|'completed'|'stopped';
+  phase:'working'|'awaiting-reply'|'reply-pending'|'blocked'|'interrupted'|'delivered'|'completed'|'stopped';
   error?:string;
 }
 export interface Team {

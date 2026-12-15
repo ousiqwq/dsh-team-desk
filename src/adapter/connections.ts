@@ -1,4 +1,4 @@
-import {nativeDelegationTools} from './native-delegation.ts';
+import {nativeDelegationTools,childDefinition} from './native-delegation.ts';
 import type {Context} from '@deepseek-ai/cordis';
 import {SessionId} from '@deepseek-ai/dsh-session';
 import {ReasoningEffortId} from '@deepseek-ai/dsh-llm';
@@ -53,7 +53,7 @@ export class NativeConnections {
    base.preset=values?.agentPreset??null;base.presetLocked=cut.events.some(e=>e.type==='turn/start');if(values?.agentTeam)base.team=values.agentTeam;
    const selection = this.ctx.get('subagentModelSelection');
    if (selection?.allowedRoutes) base.allowedModels = selection.allowedRoutes();
-   if(live){base.childTools=nativeDelegationTools(this.ctx,live);const definition=live.ctx.tools.get('subagent',live),schema=definition?.parameters;const properties=record(schema)&&record(schema.properties)?schema.properties:{};base.childModelSelection=!!properties.provider&&!!properties.model;const preset=properties.agent_preset;base.childPresets=record(preset)&&Array.isArray(preset.enum)?preset.enum.filter((v):v is string=>typeof v==='string'):[];}
+   if(live){base.childTools=nativeDelegationTools(this.ctx,live);const definition=childDefinition(this.ctx,live,'subagent'),schema=definition?.parameters;const properties=record(schema)&&record(schema.properties)?schema.properties:{};base.childModelSelection=!!properties.provider&&!!properties.model;const preset=properties.agent_preset;base.childPresets=record(preset)&&Array.isArray(preset.enum)?preset.enum.filter((v):v is string=>typeof v==='string'):[];}
    const cached=this.cache.get(id);if(cached?.cursor===cut.cursor)base.usage=cached.usage;
    else {base.usage=ownUsage(cut.events,cut.inheritedEventCount);const native=values?.sessionStats;if(cut.inheritedEventCount===0&&native)for(const key of ['steps','turns','llmMs','toolMs','ttftMs','ttftSteps','decodeMs','decodeTokens'] as const)base.usage[key]=native[key];this.cache.delete(id);this.cache.set(id,{cursor:cut.cursor,usage:base.usage});if(this.cache.size>1024)this.cache.delete(this.cache.keys().next().value!);}
    return base;

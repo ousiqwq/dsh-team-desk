@@ -117,11 +117,15 @@ export class TeamSessionCatalog {
 }
 
 /** Reserve drafts at the workspace reuse boundary; project blank=false only for sidebar rows. */
-export function reserveTeamDrafts(source:Pick<{getSnapshot():SessionListState},'getSnapshot'>,catalog:TeamSessionCatalog,events:EventTarget,expansion:()=>Readonly<Record<string,boolean>>=()=>({})):()=>void {
+export function reserveTeamDrafts(source:Pick<{getSnapshot():SessionListState},'getSnapshot'>,catalog:TeamSessionCatalog,events:EventTarget,expansion:()=>Readonly<Record<string,boolean>>=()=>({}),loading?:()=>Promise<boolean>|undefined):()=>void {
   const descriptor=Object.getOwnPropertyDescriptor(source,'getSnapshot'),original=source.getSnapshot;
   let active=true;
   const getSnapshot=()=>{const snapshot=original.call(source);return active?catalog.nativeSnapshot(snapshot):snapshot;};
   source.getSnapshot=getSnapshot;
+  const gate=(event:Event)=>{
+    const ready=loading?.();
+    if(ready)(event as CustomEvent<{ready?:Promise<boolean>}>).detail.ready=ready;
+  };
   const reuse=(event:Event)=>{const id=(event as CustomEvent<{sessionId?:unknown}>).detail?.sessionId;if(typeof id==='string'&&catalog.reserved(id))event.preventDefault();};
   const project=(event:Event)=>{const detail=(event as CustomEvent<{list:SessionListState;result:SessionListState}>).detail;if(detail?.result)detail.result=catalog.snapshot(detail.result);};
   const ordered=(event:Event)=>{const detail=(event as CustomEvent<{rows:{id:string}[]}>).detail;detail.rows=catalog.ordered(detail.rows,expansion());};
@@ -130,11 +134,13 @@ export function reserveTeamDrafts(source:Pick<{getSnapshot():SessionListState},'
     const info=(event as CustomEvent<{workspaces:readonly {sessionIds:readonly string[]}[];archived:Set<string>}>).detail;
     info.workspaces=catalog.archivedWorkspaces(info.workspaces,info.archived);
   };
+  events.addEventListener('dsh:team-drafts-loading',gate);
   events.addEventListener('dsh:archived-team-workspaces',workspaces);
   events.addEventListener('dsh:team-member-archive',archive);
   events.addEventListener('dsh:sidebar-seat-order',ordered);
   events.addEventListener('dsh:session-reuse-candidate',reuse);events.addEventListener('dsh:session-catalog-project',project);
   return()=>{
+    events.removeEventListener('dsh:team-drafts-loading',gate);
     events.removeEventListener('dsh:archived-team-workspaces',workspaces);
     events.removeEventListener('dsh:team-member-archive',archive);
     active=false;events.removeEventListener('dsh:sidebar-seat-order',ordered);

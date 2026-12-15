@@ -1,5 +1,5 @@
 import type {SessionEvent} from '@deepseek-ai/dsh-session/types';
-import type {} from '@deepseek-ai/dsh-tool-executor-ptc/types';
+import type {} from '@deepseek-ai/dsh-tool-registry-ptc/types';
 import {record} from '../domain/storage.ts';
 import type {ReviewBlock,RunIssue} from '../domain/types.ts';
 

@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {project} from '../src/host-support/projection.ts';import type {SessionListState} from '@deepseek-ai/dsh-api-session-controller/client';
+const owner={sessionId:'child',parent:'main',provider:'team',label:'Member',available:false};
+function list(ids:string[]):SessionListState{return {ids,byId:Object.fromEntries(ids.map(id=>[id,{sessionId:id,title:'',blank:true}]))} as unknown as SessionListState;}
+test('owned members are nested without mutating native session summaries',()=>{const original=list(['main','child','ordinary']);const result=project(original,{owners:[owner],error:''});assert.deepEqual(result.ids,['main','ordinary']);assert.equal((result.byId as any).main.managedChildren[0].sessionId,'child');assert.equal((original.byId as any).main.blank,true);});
+test('deleting the parent never hides the remaining member history',()=>{const result=project(list(['child','ordinary']),{owners:[owner],error:''});assert.deepEqual(result.ids,['child','ordinary']);assert.equal((result.byId as any).child.managedAvailable,false);assert.equal((result.byId as any).child.blank,false);});

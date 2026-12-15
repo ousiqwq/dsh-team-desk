@@ -8,7 +8,7 @@ import type {GitEngine} from '../domain/git/engine.ts';
 import type {SyncJournal} from './sync-journal.ts';
 import {resolveNativeActor} from './lineage.ts';
 import {nativeMutations,mutationDetails,mutationTools} from './native-mutations.ts';
-import {appendPluginRecord} from '@deepseek-ai/dsh-session';
+import {appendPluginRecord} from '@deepseek-ai/dsh-session-store';
 import {mutationRecord,intentRecord,batchRecord} from './native-recovery.ts';
 
 /** Preserve every native file effect and its original actor, even for a partial patch. */

@@ -1,34 +1,42 @@
 <h1 align="center">
-  <img src="https://cdn.jsdelivr.net/npm/dsh-plugin-team-desk@0.15.5/assets/avatar.png" width="124" height="124" align="center" alt="月兔少女头像">
+  <img src="assets/avatar.png" width="124" height="124" align="center" alt="月兔少女头像">
   &nbsp;
-  <img src="https://cdn.jsdelivr.net/npm/dsh-plugin-team-desk@0.15.5/assets/wordmark.svg" width="330" align="center" alt="Team Desk · Multi-session collaboration for DeepSeek Harness">
+  <img src="assets/wordmark.svg" width="330" align="center" alt="Team Desk · Multi-session collaboration for DeepSeek Harness">
 </h1>
 
 在 DeepSeek Harness 的同一个工作区并排打开团队会话。每个成员有独立的对话、职责和权限，可以接单、交流，并把结果交回派单人。
 
 ## 安装
 
-使用 **Node.js 26.13.1 或以上**。已在 **DSH 0.2.3-alpha.2** 验证完整适配，其他 DSH 版本也可以直接尝试安装。安装器会列出当前宿主可用的适配和跳过的项目（dsh版本不对就试试嘛，试试嘛~）。三种安装方式任选其一。
+GitHub 版 **0.15.9** 已在 **DSH Web 0.3.0-rc.2** 和 **Node.js 26.13.1** 上验证。三种方式均从 GitHub 安装。先等正在执行的会话结束，备份 DSH 程序与配置。
 
-**npm 一键安装（推荐）**
+**npm 一键安装**
 
 ```sh
-npm exec --yes --package=dsh-plugin-team-desk@latest -- dsh-team-desk install --profile web
+npm exec --yes --package=github:ousiqwq/dsh-team-desk -- dsh-team-desk install --profile web
 ```
 
 **npx 一键安装**
 
 ```sh
-npx --yes dsh-plugin-team-desk@latest install --profile web
+npx --yes --package=github:ousiqwq/dsh-team-desk dsh-team-desk install --profile web
 ```
 
-**DSH CLI 一键安装**
+**DSH CLI 安装并适配**
 
 ```sh
-dsh plugin --profile web add dsh-plugin-team-desk@latest && npx --yes dsh-plugin-team-desk@latest adapt
+dsh plugin --profile web add github:ousiqwq/dsh-team-desk && npx --yes --package=github:ousiqwq/dsh-team-desk dsh-team-desk adapt
 ```
 
-安装后重启 DSH。自定义宿主目录可在 `install` 或 `adapt` 命令末尾添加 `--host /path/to/host`。宿主适配作用于使用同一套 DSH 程序文件的所有配置。
+安装后重启 DSH。使用其他配置时替换 `web`。若无法自动定位宿主，在 `install`、`check` 或 `adapt` 后加 `--host /path/to/host`，指向包含 `node_modules/@deepseek-ai/dsh` 的目录。
+
+### 检查宿主适配
+
+```sh
+npx --yes --package=github:ousiqwq/dsh-team-desk dsh-team-desk check
+```
+
+在 0.3.0-rc.2 上，安装器先核对九个宿主文件，涉及会话与窗格、工作区、历史标题和团队通信。检查结果中 `active` 表示已就绪，`pending` 表示还需执行 `adapt`。使用同一份 DSH 程序的配置会共用这些改动。升级宿主后请重新检查。其他版本也可尝试安装，缺少可用接入点时部分功能可能不可用。
 
 ## 打开团队，启用四窗
 
@@ -39,7 +47,7 @@ dsh plugin --profile web add dsh-plugin-team-desk@latest && npx --yes dsh-plugin
 
 首次组队时，在设置中点「创建团队」并确认，当前会话就成为主会话。在「切换预设」选择 **逆向工作流（四人）**，打开「同时应用预设排布」，再点 **应用到当前团队**。配置生效后点「查看窗口」，就能在四个窗格里分别对话。
 
-![四个会话正在排查日历订阅异常。工作席发出两条派单，静态席收件后核对字段，动态席运行复现用例。标注分别指向右上角双人图标和左侧会话右键菜单，菜单摘图显示「创建团队」和「编辑此团队」。](https://cdn.jsdelivr.net/npm/dsh-plugin-team-desk@0.15.5/assets/previews/four-panes.png)
+![四个会话正在排查日历订阅异常。工作席发出两条派单，静态席收件后核对字段，动态席运行复现用例。标注分别指向右上角双人图标和左侧会话右键菜单，菜单摘图显示「创建团队」和「编辑此团队」。](assets/previews/four-panes.png)
 
 ## 拖拽排布
 
@@ -48,7 +56,9 @@ dsh plugin --profile web add dsh-plugin-team-desk@latest && npx --yes dsh-plugin
 - **替换窗格**　四窗已满时，从左侧拖入尚未显示的会话，会替换鼠标所在的窗格。被替换的会话仍在左侧列表。
 - **放进右侧栏**　先展开右侧栏，再把会话拖进栏内。拖到对话区的最右边缘会调整分屏。
 
-![从左侧会话树按住「复现订阅异常」，拖入「核对日历字段」下方的蓝色区域后松开。](https://cdn.jsdelivr.net/npm/dsh-plugin-team-desk@0.15.5/assets/previews/drag-to-split.png)
+![从左侧会话树按住「复现订阅异常」，拖入「核对日历字段」下方的蓝色区域后松开。](assets/previews/drag-to-split.png)
+
+在多窗中，将鼠标移到窗格标题栏可打开该会话的原生面板。右侧信息随选中的会话切换。
 
 ## 自建团队与预设
 
@@ -67,9 +77,10 @@ dsh plugin --profile web add dsh-plugin-team-desk@latest && npx --yes dsh-plugin
 
 ## 会话与协作
 
-- 成员沿用各自的 DSH 对话模式与文件操作权限。
-- 按成员间的连接派单、跟进和回传。在团队内查看任务状态、文件变更和异常记录。
-- 归档主会话时，已绑定成员随团队归档；解除绑定后，成员可以作为独立会话继续使用。
+- **派单和回复**　成员各自保留标准或 PTC 模式和文件操作权限。双向连接可以继续跟进，单向连接允许接收方对该派单回复一次。
+- **中断和交付**　符合条件的连接中断最多自动续跑两次。回复已进入接收队列时显示「等待接收」，接收方确认后显示「已交付」。暂停团队通信会停止跟踪，不会取消成员正在执行的原生任务。
+- **同步详情**　展开原生处理步骤后，点击单条「团队同步」直达详情。合并的多条变更可以逐项查看差异、来源和原始消息。
+- **归档和恢复**　归档或恢复主会话时，仍绑定的成员一起处理。解除绑定后，原成员可作为独立会话继续使用。工作树留存开关由原生代码评审组件提供。
 
 ## 灵魂插件联动
 

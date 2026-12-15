@@ -40,7 +40,7 @@ const userProjection = ` } else {
 export function teamMailReviewer(source, restore = false) {
   const original = source.replace(anchor + teamGate, anchor).replace(anchor + mailGate, anchor)
     .replace(helper+'\n','').replace(initAnchor+init,initAnchor).replace(userProjection,userAnchor);
-  if (![originalHash,'5e2ccc5495defb9b533fdc5888e5a9487396a9dedd298125874e203679785464'].includes(hash(original)) || [anchor,initAnchor,userAnchor].some(key=>original.split(key).length!==2))
+  if (![originalHash,'1fd0a1ac1a9d38bd8bc9320c5ad4b3cfc51ce4e2762bdc562b2703c3a833622a','5e2ccc5495defb9b533fdc5888e5a9487396a9dedd298125874e203679785464'].includes(hash(original)) || [anchor,initAnchor,userAnchor].some(key=>original.split(key).length!==2))
     throw new UnsupportedHostBuild('Unrecognized DSH Auto reviewer build. Its review policy has been left intact.');
   const mailOnly = original.replace(anchor, anchor + mailGate);
   const withHistory = (source) => helper+'\n'+source

@@ -9,7 +9,7 @@ const descriptions: Record<string,string> = {
   shell_sandbox_denied:'终端沙箱拒绝了命令请求的操作',
   file_sandbox_denied:'会话的文件权限拒绝了这次文件操作',
   approval_cancelled:'工具审批已取消', approval_unavailable:'工具审批渠道不可用',
-  AUTH:'模型认证失败', INVALID_CREDENTIAL:'模型凭据无效', QUOTA:'模型额度不足',
+  TEAM_PAUSED:'团队通信暂停，已停止本轮跟踪', INVALID_REQUEST:'模型请求参数无效', AUTH:'模型认证失败', INVALID_CREDENTIAL:'模型凭据无效', QUOTA:'模型额度不足',
   ACCOUNT_QUOTA:'账户额度不足', RATE_LIMIT:'上游限流', CONTEXT_WINDOW_EXCEEDED:'模型上下文超限',
   TRANSPORT:'模型连接中断', TIMEOUT:'模型请求超时', STREAM_CLOSED:'上游响应流中断',
   CONTENT_REFUSED:'模型提供方拒绝了请求', MALFORMED_RESPONSE:'模型提供方返回了无效响应',
@@ -67,6 +67,11 @@ export function recordDeliveryIssue(state:State, msg:Message, code:string, notif
   if (!team) return;
   msg.deliveryIssue=code;
   const request = msg.replyTo ?? msg.id;
+  const run=team.runs?.[msg.sender];
+  if(msg.kind==='reply'&&run?.epoch===team.epoch&&run?.phase==='reply-pending'&&run.requests.includes(request)){
+    run.phase='interrupted';run.error=code;
+    run.openIssue={input:run.input,requests:[request],issue:{stage:'attention',code}};
+  }
   recordRunIssue(state,team,msg.kind==='reply'?msg.sender:msg.target,msg.id,[request],{stage:'attention',code},notify);
 }
 

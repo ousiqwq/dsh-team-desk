@@ -31,6 +31,8 @@
   "成员与子代理": "Members and subagents",
   "已中断": "Interrupted",
   "已交付": "Delivered",
+  "等待接收": "Awaiting receipt",
+  "已停止跟踪": "Tracking stopped",
   "等待回传": "Awaiting reply",
   "已停止": "Stopped",
   "松开以替换此窗格": "Release to replace this pane",

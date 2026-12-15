@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {newId} from '../src/client/id.ts';
+test('LAN HTTP without randomUUID still creates distinct RFC 4122 version 4 IDs',()=>{const source:Pick<Crypto,'getRandomValues'>={getRandomValues:array=>crypto.getRandomValues(array)},ids=Array.from({length:1000},()=>newId(source));assert.equal(new Set(ids).size,1000);for(const id of ids)assert.match(id,/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);});
+test('secure origins can retain the native UUID implementation',()=>{const id=crypto.randomUUID();assert.equal(newId({getRandomValues:array=>crypto.getRandomValues(array),randomUUID:()=>id}),id);});

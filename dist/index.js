@@ -1380,10 +1380,9 @@ var actions = /* @__PURE__ */ new Map([
 function internalMail(ctx, engine) {
   const owners = /* @__PURE__ */ new WeakMap();
   function isInternal(exec) {
-    const { agent, toolSet, name: name2 } = exec;
-    if (!agent || !toolSet || exec.signal.aborted) return false;
-    const definition = toolSet.view(agent).get(name2);
-    if (!definition) return false;
+    const { agent, definition, name: name2 } = exec;
+    if (!agent || exec.signal.aborted) return false;
+    if (!definition || definition.name !== name2) return false;
     const owner = owners.get(definition);
     if (owner !== agent && owner !== "scoped") return false;
     const caller = owner === "scoped" ? resolveNativeActor(ctx, engine, agent)?.memberSessionId : agent.id;
@@ -1769,8 +1768,71 @@ function sumUsage(rows) {
 }
 
 // src/adapter/native-delegation.ts
+import { symbols } from "@deepseek-ai/cordis";
+import { ToolRegistryUnavailableError } from "@deepseek-ai/dsh-tools";
+import { ToolExecutionPipeline } from "@deepseek-ai/dsh-tools/pipeline";
+import { ToolCallId } from "@deepseek-ai/dsh-llm";
+function program(ctx, agent, step) {
+  let entry = ctx.tools.get("run_code", agent);
+  if (!entry) return;
+  const service = Reflect.get(ctx.tools, symbols.original);
+  const root = service?.selectBaseRoot?.(agent);
+  if (!root?.bindings || !root.get || !root.declaredBy) return;
+  while (entry.origin) entry = entry.origin;
+  if (entry !== root.get("run_code") || step && !root.declaredBy(step)) return;
+  return root;
+}
+function childDefinition(ctx, agent, name2, step) {
+  if (!["subagent", "subagent_fork"].includes(name2) || typeof ctx.tools.execute !== "function") return;
+  const direct = ctx.tools.get(name2, agent);
+  if (direct) return !step || step.declares(direct) ? direct : void 0;
+  const root = program(ctx, agent, step);
+  if (!root) return;
+  const entry = root.bindings(agent).find((tool) => tool.name === name2);
+  return entry && (!step || root.bindings(agent, step).includes(entry)) ? entry : void 0;
+}
 function nativeDelegationTools(ctx, agent) {
-  return agent && typeof ctx.tools.resolve === "function" ? ["subagent", "subagent_fork"].filter((name2) => !!ctx.tools.get(name2, agent)) : [];
+  if (!agent) return [];
+  try {
+    return ["subagent", "subagent_fork"].filter((name2) => !!childDefinition(ctx, agent, name2));
+  } catch (error2) {
+    if (error2 instanceof ToolRegistryUnavailableError) return [];
+    throw error2;
+  }
+}
+async function delegateChild(ctx, exec, name2, args) {
+  const { agent, toolStep, signal } = exec;
+  if (!agent) throw Error("Missing delegation owner");
+  const expected = childDefinition(ctx, agent, name2, toolStep);
+  if (!expected) throw Error("Native delegation unavailable for this step");
+  const callId = ToolCallId("team-delegate-" + crypto.randomUUID());
+  if (!exec.parent) {
+    const result = await ctx.tools.execute({
+      calls: [{ type: "tool-call", name: name2, id: callId, arguments: JSON.stringify(args) }],
+      agent,
+      signal,
+      maxParallelToolCalls: 1,
+      ...toolStep ? { toolStep } : {}
+    });
+    for (const context of result.additionalContexts) exec.deferContext(context);
+    if (result.concluded) exec.concludeTurn();
+    return result.results[0]?.result;
+  }
+  const pipeline = new ToolExecutionPipeline(ctx, { get: (key, owner, step) => owner === agent && key === name2 && step === toolStep && childDefinition(ctx, agent, key, step) === expected ? expected : void 0 });
+  const ready = await pipeline.prepare({
+    callId,
+    rootCallId: exec.rootCallId,
+    agent,
+    name: name2,
+    arguments: args,
+    signal,
+    parent: { token: exec.token, host: exec.host },
+    ...toolStep ? { toolStep } : {}
+  });
+  const row = await pipeline.complete(ready.exec, ready.kind === "dispatch" ? await pipeline.dispatch(ready.exec) : ready);
+  for (const context of row.additionalContexts ?? []) exec.deferContext(context);
+  if (row.concludesTurn) exec.concludeTurn();
+  return row;
 }
 
 // src/adapter/connections.ts
@@ -1829,7 +1891,7 @@ var NativeConnections = class {
       if (selection?.allowedRoutes) base.allowedModels = selection.allowedRoutes();
       if (live) {
         base.childTools = nativeDelegationTools(this.ctx, live);
-        const definition = live.ctx.tools.get("subagent", live), schema = definition?.parameters;
+        const definition = childDefinition(this.ctx, live, "subagent"), schema = definition?.parameters;
         const properties = record(schema) && record(schema.properties) ? schema.properties : {};
         base.childModelSelection = !!properties.provider && !!properties.model;
         const preset = properties.agent_preset;
@@ -1997,10 +2059,42 @@ var NativeConnections = class {
 };
 
 // src/adapter/connection-tools.ts
+import { AgentToolRegistry } from "@deepseek-ai/dsh-tools/pipeline";
+
+// src/adapter/agent-registry.ts
+function mountRegistry(ctx, engine, registry, select) {
+  const sync = () => {
+    for (const agent of ctx.agents.list()) registry.set(agent, select(agent));
+  };
+  const stop = ctx.tools.include(registry);
+  try {
+    sync();
+  } catch (error2) {
+    stop();
+    throw error2;
+  }
+  const remove = engine.subscribe(sync);
+  const created = ctx.on("agent/created", ({ agent }) => {
+    registry.set(agent, select(agent));
+  });
+  const step = ctx.on("agent/pre-step", ({ agent }, next) => {
+    registry.set(agent, select(agent));
+    return next();
+  });
+  const tools = ctx.on("tools/change", sync);
+  return () => {
+    tools();
+    step();
+    created();
+    remove();
+    stop();
+  };
+}
+
+// src/adapter/connection-tools.ts
 import { defineTool } from "@deepseek-ai/dsh-tools";
-import { ToolCallId } from "@deepseek-ai/dsh-llm";
 function connectionTools(ctx, engine, bridge, scopedTool = toolContract) {
-  if (typeof ctx.tools.resolve !== "function") return () => {
+  if (typeof ctx.tools.include !== "function") return () => {
   };
   const identity = (agent) => {
     const a = resolveNativeActor(ctx, engine, agent);
@@ -2013,18 +2107,18 @@ function connectionTools(ctx, engine, bridge, scopedTool = toolContract) {
     if (!record(v)) throw Error("Options must be an object");
     return v;
   };
-  const when = ({ agent }) => !!resolveNativeActor(ctx, engine, agent);
+  const registry = new AgentToolRegistry();
   const stops = [
-    ctx.tools.register(scopedTool(defineTool({ name: "team_native", description: "Read native tasks, actual execution state and deduplicated own-session usage, or explicitly link a native task to a pinned Git proposal. action status,tasks,usage,defaults,link-task. options JSON; link-task requires key,member,taskId,taskRevision,expected and optional projectId,proposalId,evidence. Task completion never implies independent acceptance. Native team_task_* remains authoritative for internal tasks.", parameters: { action: { type: "string", required: true }, options: { type: "string" } }, output, async execute(args, exec) {
+    registry.register(scopedTool(defineTool({ name: "team_native", description: "Read native tasks, actual execution state and deduplicated own-session usage, or explicitly link a native task to a pinned Git proposal. action status,tasks,usage,defaults,link-task. options JSON; link-task requires key,member,taskId,taskRevision,expected and optional projectId,proposalId,evidence. Task completion never implies independent acceptance. Native team_task_* remains authoritative for internal tasks.", parameters: { action: { type: "string", required: true }, options: { type: "string" } }, output, async execute(args, exec) {
       const a = identity(exec.agent);
       if (args.action === "save-defaults") throw Error("Child defaults are user-managed");
       return JSON.stringify(await bridge.action(a.memberSessionId, a.actorSessionId, args.action, options(args.options)));
-    } })), { when }),
-    ctx.tools.register(toolContract(defineTool({ name: "team_delegate", description: "Start a native child using this actual session\u2019s optional saved child defaults. Without overrides native subagent inherits this conversation\u2019s model. Explicit call options take priority; native model authorization, allowed presets, limits, approval and tool restrictions remain enforced. tool is subagent (fresh) or subagent_fork (completed history); name is unique and stable to avoid duplicate retries. Read team_reference for scope. Existing native tools remain available.", parameters: { tool: { type: "string" }, name: { type: "string", required: true }, description: { type: "string", required: true }, prompt: { type: "string", required: true }, options: { type: "string" } }, output, async execute(args, exec) {
+    } }))),
+    registry.register(toolContract(defineTool({ name: "team_delegate", description: "Start a native child using this actual session\u2019s optional saved child defaults. Without overrides native subagent inherits this conversation\u2019s model. Explicit call options take priority; native model authorization, allowed presets, limits, approval and tool restrictions remain enforced. tool is subagent (fresh) or subagent_fork (completed history); name must match ^[a-z][a-z0-9-]{0,31}$ (except lead), unique and stable to avoid duplicate retries. Read team_reference for scope. Existing native tools remain available.", parameters: { tool: { type: "string" }, name: { type: "string", required: true }, description: { type: "string", required: true }, prompt: { type: "string", required: true }, options: { type: "string" } }, output, async execute(args, exec) {
       const a = identity(exec.agent), tool = args.tool ?? "subagent";
       if (!["subagent", "subagent_fork"].includes(tool)) throw Error("Unsupported native delegation tool");
       const defaults2 = bridge.defaultsFor(a.actorSessionId, a.memberSessionId), overrides = options(args.options);
-      const schema = exec.agent?.ctx.tools.get(tool, exec.agent)?.parameters;
+      const schema = exec.agent ? childDefinition(ctx, exec.agent, tool, exec.toolStep)?.parameters : void 0;
       const properties = record(schema) && record(schema.properties) ? schema.properties : {};
       if (Object.keys(overrides).some((k) => !["provider", "model", "reasoning_effort", "agent_preset", "cwd"].includes(k) || !Object.hasOwn(properties, k))) throw Error("Unsupported native delegation option");
       const nativeArgs = { name: string(args.name, "name", 120), description: string(args.description, "description", 1e3), prompt: string(args.prompt, "prompt", 3e4) };
@@ -2038,15 +2132,16 @@ function connectionTools(ctx, engine, bridge, scopedTool = toolContract) {
       }
       if (overrides.provider !== void 0 || overrides.model !== void 0) delete nativeArgs.reasoning_effort;
       Object.assign(nativeArgs, overrides);
-      const { ToolExecutionPipeline, executeToolBatch } = await import("@deepseek-ai/dsh-tools/pipeline");
-      const result = await executeToolBatch({ calls: [{ type: "tool-call", id: ToolCallId("team-delegate-" + crypto.randomUUID()), name: tool, arguments: JSON.stringify(nativeArgs) }], agent: exec.agent, signal: exec.signal, ...exec.toolSet ? { toolSet: exec.toolSet } : {} }, new ToolExecutionPipeline(ctx), () => 1);
-      for (const context of result.additionalContexts) exec.deferContext(context);
-      const row = result.results[0]?.result;
+      const row = await delegateChild(ctx, exec, tool, nativeArgs);
       if (!row) throw Error("Native delegation result unavailable");
       if (row.isError) throw new CoordinationError(row.error?.info?.code ?? "NATIVE_DELEGATION_FAILED", row.content.filter((c) => c.type === "text").map((c) => c.text).join("\n"));
       return JSON.stringify({ nativeTool: tool, result: row.value, memberSessionId: a.memberSessionId, actorSessionId: a.actorSessionId });
-    } })), { when: (context) => when(context) && nativeDelegationTools(ctx, context.agent).length > 0 })
+    } })))
   ];
+  stops.push(mountRegistry(ctx, engine, registry, (agent) => {
+    if (!resolveNativeActor(ctx, engine, agent)) return [];
+    return nativeDelegationTools(ctx, agent).length ? ["team_native", "team_delegate"] : ["team_native"];
+  }));
   return () => {
     for (const stop of stops.reverse()) stop();
   };
@@ -2590,10 +2685,11 @@ function mutationDetails(change) {
 }
 
 // src/adapter/changes.ts
-import { appendPluginRecord } from "@deepseek-ai/dsh-session";
+import { appendPluginRecord } from "@deepseek-ai/dsh-session-store";
 
 // src/adapter/native-recovery.ts
-import { SessionId as SessionId7, pluginRecordOf } from "@deepseek-ai/dsh-session";
+import { SessionId as SessionId7 } from "@deepseek-ai/dsh-session";
+import { pluginRecordOf } from "@deepseek-ai/dsh-session-store";
 var mutationRecord = "plugin:team-desk/native-mutation";
 var intentRecord = "plugin:team-desk/native-intent";
 var batchRecord = "plugin:team-desk/native-mutation-batch";
@@ -3524,6 +3620,7 @@ var GitEngine = class {
 };
 
 // src/adapter/native-context.ts
+import { AgentToolRegistry as AgentToolRegistry2 } from "@deepseek-ai/dsh-tools/pipeline";
 import { defineTool as defineTool2 } from "@deepseek-ai/dsh-tools";
 
 // src/adapter/git-actions.ts
@@ -3575,7 +3672,7 @@ async function gitAction(git, engine, memberId, actorId, projectId, action, inpu
 
 // src/adapter/native-context.ts
 function nativeContext(ctx, engine, reference, git, bridge, scopedTool = toolContract) {
-  if (!ctx.get("subagents") || typeof ctx.tools.resolve !== "function") return () => {
+  if (!ctx.get("subagents") || typeof ctx.tools.include !== "function") return () => {
   };
   const child = (agent) => {
     const a = resolveNativeActor(ctx, engine, agent);
@@ -3587,12 +3684,12 @@ function nativeContext(ctx, engine, reference, git, bridge, scopedTool = toolCon
     return a;
   };
   const output = { schema: { type: "string" }, render: (_args, value) => [{ type: "text", text: value }] };
-  const when = ({ agent }) => !!child(agent), stops = [];
-  if (git) stops.push(ctx.tools.register(scopedTool(defineTool2({ name: "team_git", description: "Git for YOUR actual native session under the verified outer member project scope. action status,state,init,worktree,commit,propose,review,integrate,reconcile. project_id is explicit, options JSON follows team_reference. Worktree changes YOUR cwd only. Preserve exact SHA baselines; outer members, not sibling children, determine independent review.", parameters: { action: { type: "string", required: true }, project_id: { type: "string", required: true }, options: { type: "string" } }, output, async execute(args, exec) {
+  const registry = new AgentToolRegistry2(), stops = [];
+  if (git) stops.push(registry.register(scopedTool(defineTool2({ name: "team_git", description: "Git for YOUR actual native session under the verified outer member project scope. action status,state,init,worktree,commit,propose,review,integrate,reconcile. project_id is explicit, options JSON follows team_reference. Worktree changes YOUR cwd only. Preserve exact SHA baselines; outer members, not sibling children, determine independent review.", parameters: { action: { type: "string", required: true }, project_id: { type: "string", required: true }, options: { type: "string" } }, output, async execute(args, exec) {
     const a = requireChild(exec.agent);
     return JSON.stringify(await gitAction(git, engine, a.memberSessionId, a.actorSessionId, args.project_id, args.action, args.options ? JSON.parse(args.options) : {}, exec.signal));
-  } })), { when }));
-  stops.push(ctx.tools.register(scopedTool(defineTool2({ name: "team_shared", description: "Shared project context of your verified outer Team Desk member. Does not expose parent private messages, local values or persona. action read, projects, changes, history, set. set writes a TEAM-level value with expected CAS revision and records YOUR actual native identity; no parent-local inheritance. Other cross-root communication goes through your native parent using native send_message.", parameters: { action: { type: "string", required: true }, key: { type: "string" }, value: { type: "string" }, expected: { type: "number" }, reason: { type: "string" }, kind: { type: "string" }, options: { type: "string" } }, output, async execute(args, exec) {
+  } }))));
+  stops.push(registry.register(scopedTool(defineTool2({ name: "team_shared", description: "Shared project context of your verified outer Team Desk member. Does not expose parent private messages, local values or persona. action read, projects, changes, history, set. set writes a TEAM-level value with expected CAS revision and records YOUR actual native identity; no parent-local inheritance. Other cross-root communication goes through your native parent using native send_message.", parameters: { action: { type: "string", required: true }, key: { type: "string" }, value: { type: "string" }, expected: { type: "number" }, reason: { type: "string" }, kind: { type: "string" }, options: { type: "string" } }, output, async execute(args, exec) {
     const a = requireChild(exec.agent), options = args.options ? JSON.parse(args.options) : {};
     if (!record(options)) throw Error("Invalid options");
     const scope = options.projectId === void 0 ? {} : { projectId: string(options.projectId, "projectId") };
@@ -3606,15 +3703,17 @@ function nativeContext(ctx, engine, reference, git, bridge, scopedTool = toolCon
     } else if (args.action === "set") value = await engine.updateNativeShared(a.memberSessionId, a.actorSessionId, string(args.key, "key"), JSON.parse(string(args.value, "value", 12e3)), Number(args.expected), string(args.reason, "reason", 2e3), args.kind === "decision" ? "decision" : "value", scope);
     else throw new CoordinationError("NATIVE_CHILD_SCOPE", "Use the documented shared context actions; parent private state is not available");
     return JSON.stringify(Array.isArray(value) ? value : { ...value, memberSessionId: a.memberSessionId, actorSessionId: a.actorSessionId });
-  } })), { when }));
-  stops.push(ctx.tools.register(scopedTool(defineTool2({ name: "team_reference", description: "Read the installed Team Desk architecture and preset/API contracts. Native inner-tree collaboration uses native tools; outer member addresses are separate.", parameters: { section: { type: "string" } }, output, async execute(args, exec) {
+  } }))));
+  stops.push(registry.register(scopedTool(defineTool2({ name: "team_reference", description: "Read the installed Team Desk architecture and preset/API contracts. Native inner-tree collaboration uses native tools; outer member addresses are separate.", parameters: { section: { type: "string" } }, output, async execute(args, exec) {
     requireChild(exec.agent);
     return reference(args.section);
-  } })), { when }));
-  stops.push(ctx.tools.register(scopedTool(defineTool2({ name: "team_resource", description: "Manage YOUR own lease for a configured shared tool instance. Parent leases are never inherited. action status, acquire, renew, release, delegate, revoke-delegation, return-delegation; options JSON mode,ttlMs,token,target,delegationId. No force release; unknown running effects need user reconciliation.", parameters: { action: { type: "string", required: true }, resource: { type: "string" }, options: { type: "string" } }, output, async execute(args, exec) {
+  } }))));
+  stops.push(registry.register(scopedTool(defineTool2({ name: "team_resource", description: "Manage YOUR own lease for a configured shared tool instance. Parent leases are never inherited. action status, acquire, renew, release, delegate, revoke-delegation, return-delegation; options JSON mode,ttlMs,token,target,delegationId. No force release; unknown running effects need user reconciliation.", parameters: { action: { type: "string", required: true }, resource: { type: "string" }, options: { type: "string" } }, output, async execute(args, exec) {
     const a = requireChild(exec.agent);
     return JSON.stringify(args.action === "status" ? engine.resourceStatus(a.memberSessionId, a.actorSessionId) : await (bridge ? bridge.lease(a.memberSessionId, a.actorSessionId, args.action, string(args.resource, "resource"), args.options ? JSON.parse(args.options) : {}) : engine.resourceLease(a.memberSessionId, string(args.resource, "resource"), args.action, args.options ? JSON.parse(args.options) : {}, a.actorSessionId)));
-  } })), { when }));
+  } }))));
+  const names = registry.getAll().map((def) => def.name);
+  stops.push(mountRegistry(ctx, engine, registry, (agent) => child(agent) ? names : []));
   const contexts = /* @__PURE__ */ new Map();
   const sync = () => {
     for (const agent of ctx.agents.list()) {
@@ -3779,6 +3878,8 @@ var descriptions = {
   file_sandbox_denied: "\u4F1A\u8BDD\u7684\u6587\u4EF6\u6743\u9650\u62D2\u7EDD\u4E86\u8FD9\u6B21\u6587\u4EF6\u64CD\u4F5C",
   approval_cancelled: "\u5DE5\u5177\u5BA1\u6279\u5DF2\u53D6\u6D88",
   approval_unavailable: "\u5DE5\u5177\u5BA1\u6279\u6E20\u9053\u4E0D\u53EF\u7528",
+  TEAM_PAUSED: "\u56E2\u961F\u901A\u4FE1\u6682\u505C\uFF0C\u5DF2\u505C\u6B62\u672C\u8F6E\u8DDF\u8E2A",
+  INVALID_REQUEST: "\u6A21\u578B\u8BF7\u6C42\u53C2\u6570\u65E0\u6548",
   AUTH: "\u6A21\u578B\u8BA4\u8BC1\u5931\u8D25",
   INVALID_CREDENTIAL: "\u6A21\u578B\u51ED\u636E\u65E0\u6548",
   QUOTA: "\u6A21\u578B\u989D\u5EA6\u4E0D\u8DB3",
@@ -3888,6 +3989,12 @@ function recordDeliveryIssue(state, msg, code, notify2 = true) {
   if (!team) return;
   msg.deliveryIssue = code;
   const request = msg.replyTo ?? msg.id;
+  const run = team.runs?.[msg.sender];
+  if (msg.kind === "reply" && run?.epoch === team.epoch && run?.phase === "reply-pending" && run.requests.includes(request)) {
+    run.phase = "interrupted";
+    run.error = code;
+    run.openIssue = { input: run.input, requests: [request], issue: { stage: "attention", code } };
+  }
   recordRunIssue(state, team, msg.kind === "reply" ? msg.sender : msg.target, msg.id, [request], { stage: "attention", code }, notify2);
 }
 function recordDeliveryRecovery(state, msg) {
@@ -4640,7 +4747,8 @@ var TeamEngine = class {
         for (const team of next.teams) {
           if (legacy || team.pending || team.start?.state === "starting" || team.start?.state === "uncertain" || next.hostOperations?.some((o) => o.teamId === team.id && o.state === "uncertain") || next.messages.some((m) => m.teamId === team.id && m.native !== "discarded" && ["dispatching", "uncertain"].includes(m.state))) team.paused = true;
           team.epoch ??= randomUUID14();
-          for (const [member, run] of Object.entries(team.runs ?? {})) if (run.epoch === team.epoch && run.phase === "working") {
+          for (const [member, run] of Object.entries(team.runs ?? {})) if (run.epoch === team.epoch && (run.phase === "working" || run.phase === "interrupted" && run.openIssue?.issue.stage === "retrying")) {
+            if (this.refreshDelivery(next, team, member, run, { checkQueue: true })) continue;
             run.phase = "interrupted";
             run.error = "HOST_RESTARTED";
             const issue = { stage: "stopped", code: "HOST_RESTARTED" };
@@ -4765,6 +4873,19 @@ var TeamEngine = class {
   async change(edit) {
     const next = structuredClone(this.state);
     edit(next);
+    for (const team of next.teams) {
+      if (!team.paused || !this.state.teams.some((t) => t.id === team.id && !t.paused && t.epoch === team.epoch)) continue;
+      for (const [id, run] of Object.entries(team.runs ?? {})) {
+        if (run.epoch !== team.epoch || !run.trackedLive) continue;
+        if (run.phase !== "working" && !(run.phase === "interrupted" && run.openIssue?.issue.stage === "retrying")) continue;
+        if (this.refreshDelivery(next, team, id, run, { checkQueue: true })) continue;
+        run.phase = "stopped";
+        run.error = "TEAM_PAUSED";
+        const issue = { stage: "stopped", code: run.error };
+        run.openIssue = { input: run.input, requests: [...run.requests], issue };
+        recordRunIssue(next, team, id, run.input, run.requests, issue, false);
+      }
+    }
     for (const t of next.teams) {
       const ids = new Set(t.members.map((m) => m.sessionId));
       if (t.coordination?.routes) t.coordination.routes = t.coordination.routes.filter((r) => ids.has(r.from) && ids.has(r.to));
@@ -4841,6 +4962,25 @@ var TeamEngine = class {
       const done = new Set(ready.map((r) => r.intent.id));
       s.archiveIntents = s.archiveIntents.filter((i) => !done.has(i.id));
     });
+  }
+  async withArchiveBatch(workspace, candidates, run) {
+    const members = new Set(workspace);
+    const anchors = new Set(candidates.map((id) => this.membership(id)?.anchor ?? id));
+    const groups = [...anchors].filter((id) => this.membership(id));
+    const checked = /* @__PURE__ */ new Set();
+    const lock = async (index) => {
+      if (index === groups.length) {
+        if (candidates.some((id) => this.membership(id) && !checked.has(id))) throw Error("\u56E2\u961F\u7ED1\u5B9A\u5DF2\u66F4\u6539\uFF0C\u8BF7\u5237\u65B0\u540E\u91CD\u8BD5");
+        return run();
+      }
+      const anchor = groups[index];
+      return this.withArchiveGroup(anchor, async (ids) => {
+        if (ids.some((id) => !members.has(id))) throw Error("\u56E2\u961F\u8DE8\u5DE5\u4F5C\u533A\uFF0C\u8BF7\u5148\u901A\u8FC7\u4E3B\u4F1A\u8BDD\u5F52\u6863\u6574\u4E2A\u56E2\u961F");
+        for (const id of ids) checked.add(id);
+        return lock(index + 1);
+      });
+    };
+    return lock(0);
   }
   async withArchiveGroup(id, run) {
     const expected = this.archiveExpectation.getStore();
@@ -5583,12 +5723,12 @@ var TeamEngine = class {
           if (previous.openIssue && (previous.input === run.input || previous.openIssue.requests.some((key) => run.requests.includes(key)))) current.openIssue = previous.openIssue;
         }
         (team.runs ??= {})[id] = current;
-        this.refreshDelivery(s, team, id);
+        this.refreshDelivery(s, team, id, current, { checkQueue: issue?.stage === "retrying" || current.phase === "awaiting-reply" });
         for (const observation of observed) {
           if (current.phase !== "delivered" && issue?.code === observation.code && issue.tool === observation.tool) continue;
           recordRunIssue(s, team, id, run.input, current.requests, observation, false);
         }
-        if (issue && current.phase !== "delivered") {
+        if (issue && current.phase !== "delivered" && current.phase !== "reply-pending") {
           current.openIssue = { input: run.input, requests: [...current.requests], issue };
           recordRunIssue(s, team, id, run.input, current.requests, issue);
         }
@@ -5602,20 +5742,31 @@ var TeamEngine = class {
     recordRunIssue(s, team, id, open3.input, open3.requests, { stage: "recovered", code: open3.issue.code, detail: run.phase === "delivered" ? "\u5173\u8054\u56DE\u590D\u5DF2\u8FDB\u5165\u8BF7\u6C42\u8005\u4F1A\u8BDD" : "\u672C\u8F6E\u5DF2\u6B63\u5E38\u7ED3\u675F" });
     delete run.openIssue;
   }
-  refreshDelivery(s, team, id, run = team.runs?.[id], record5 = true) {
-    if (!run || run.epoch !== team.epoch || !run.requests.length) return;
-    const pending = new Set(run.requests);
+  refreshDelivery(s, team, id, run = team.runs?.[id], { record: record5 = true, checkQueue = false } = {}) {
+    if (!run || run.epoch !== team.epoch || !run.requests.length) return false;
+    const pending = new Set(run.requests), queued = /* @__PURE__ */ new Set();
     for (const m of s.messages) {
-      if (m.teamId !== team.id || m.epoch !== run.epoch || m.sender !== id || m.kind !== "reply" || m.native !== "admitted" || !m.replyTo || !pending.delete(m.replyTo)) continue;
+      if (m.teamId !== team.id || m.epoch !== run.epoch || m.sender !== id || m.kind !== "reply" || !m.replyTo || !pending.has(m.replyTo)) continue;
+      if (m.native !== "admitted") {
+        if (checkQueue && m.native === "queued" && m.state === "accepted" && !m.cancellation && sameBinding(team, m)) queued.add(m.replyTo);
+        continue;
+      }
+      pending.delete(m.replyTo);
       run.lastDelivery = { requestId: m.replyTo, replyId: m.id, recipient: m.target };
     }
     run.requests = [...pending];
+    if (checkQueue && pending.size && run.requests.every((key) => queued.has(key))) {
+      run.phase = "reply-pending";
+      delete run.error;
+      delete run.reviewBlock;
+    }
     if (!pending.size) {
       run.phase = "delivered";
       delete run.error;
       delete run.reviewBlock;
       if (record5) this.closeRunIssue(s, team, id, run);
     }
+    return !pending.size || run.phase === "reply-pending";
   }
   seatRun(id) {
     const team = this.membership(id), run = team?.runs?.[id];
@@ -5623,7 +5774,7 @@ var TeamEngine = class {
     const block = this.historicalBlocks.get(id);
     if (block?.epoch === run.epoch && block.input === run.input && run.phase === "awaiting-reply") {
       const display = { ...run, phase: "blocked", reviewBlock: block.failure };
-      this.refreshDelivery(this.state, team, id, display, false);
+      this.refreshDelivery(this.state, team, id, display, { record: false });
       return display;
     }
     return run;
@@ -6949,7 +7100,7 @@ function nativeHost(ctx) {
 
 // src/index.ts
 var name = "team-desk";
-var inject = ["connection", "agents", "sessions", "sessionController", "tools", "systemPrompt", "sessionPersistence"];
+var inject = ["connection", "agents", "sessions", "sessionController", "modelController", "tools", "systemPrompt", "sessionPersistence"];
 function installTools(agent, engine, mail, git, bridge) {
   const teamTool = (definition) => mail.bind(toolContract(definition), agent);
   const dispose = [];
@@ -7123,7 +7274,7 @@ async function apply(ctx) {
     throw error2;
   }
   installSessionHistory(ctx, engine);
-  const releaseLifecycle = ctx.reflect.provide("teamDeskLifecycle", { withGroup: engine.withArchiveGroup.bind(engine) });
+  const releaseLifecycle = ctx.reflect.provide("teamDeskLifecycle", { withGroup: engine.withArchiveGroup.bind(engine), withBatch: engine.withArchiveBatch.bind(engine) });
   ctx.effect(() => () => releaseLifecycle());
   let git, gitError = "";
   const candidate = new GitEngine(join6(process.env.DSH_HOME ?? join6(homedir(), ".dsh"), "team-desk", "git.v1.json"), nativeGitHost(ctx), (fact) => engine.gitFact(fact));
@@ -7237,7 +7388,7 @@ async function apply(ctx) {
   }) });
   ctx.connection.fetch.register({ path: "/api/team-desk.native-options", methods: ["GET"], requestBody: "buffered", fetch: async () => {
     try {
-      return Response.json({ catalog: await ctx.sessionController.modelCatalog(), presets: await ctx.get("agentPresets")?.list() ?? [] });
+      return Response.json({ catalog: await ctx.modelController.catalog(), presets: await ctx.get("agentPresets")?.list() ?? [] });
     } catch (e) {
       return Response.json(errorResult(e), { status: 400 });
     }
@@ -7480,14 +7631,17 @@ async function apply(ctx) {
         case "create": {
           const sessionId = string(data.sessionId, "sessionId");
           const nativeId = sessionId;
-          const header = ctx.sessions.get(nativeId)?.header ?? (await ctx.sessionPersistence.stat(nativeId))?.header;
-          const cwd = string(header?.cwd, "working directory");
+          const directory = async (id2) => {
+            const session = ctx.sessions.get(id2);
+            if (session) return ctx.get("workingDirectory")?.get(session) ?? session.header.cwd;
+            return (await ctx.sessionPersistence.stat(id2))?.header.cwd;
+          };
+          const cwd = string(await directory(nativeId), "working directory");
           let drop;
           if (data.drop !== void 0) {
             if (!record(data.drop)) throw Error("Invalid dock request");
             const item = data.drop, source = string(item.sessionId, "sessionId");
-            const sourceHeader = ctx.sessions.get(source)?.header ?? (await ctx.sessionPersistence.stat(source))?.header;
-            if (sourceHeader?.cwd !== cwd) throw Error("\u53EA\u80FD\u62D6\u5165\u540C\u4E00\u5DE5\u4F5C\u76EE\u5F55\u4E2D\u7684\u4F1A\u8BDD\u3002");
+            if (await directory(source) !== cwd) throw Error("\u53EA\u80FD\u62D6\u5165\u540C\u4E00\u5DE5\u4F5C\u76EE\u5F55\u4E2D\u7684\u4F1A\u8BDD\u3002");
             drop = { sessionId: source, label: string(item.label, "label", 120), layout: item.layout, zone: item.zone, ...item.target !== void 0 && { target: string(item.target, "target") } };
           }
           result = await engine.create(sessionId, cwd, string(data.title, "title", 120), data.autoLink !== false, drop);
