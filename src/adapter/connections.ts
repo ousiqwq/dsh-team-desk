@@ -28,8 +28,8 @@ export interface NativeSessionView {canOperate?:boolean;unavailableReason?:'inac
 export class NativeConnections {
  private cache=new Map<string,{cursor:number;usage:UsageTotals}>();private closing=false;
  constructor(private ctx:Context,private engine:TeamEngine,readonly store:ConnectionsStore,private git?:GitEngine){}
- private team(id:string){const t=this.engine.snapshot().teams.find(t=>t.id===id);if(!t)throw new CoordinationError('TEAM_NOT_FOUND','Team not found');return t;}
- private matchesBinding(row:{bindingId?:string},member:import('../domain/types.ts').Member|undefined){
+ private team(id:string){const t=this.engine.nativeRoster(id);if(!t)throw new CoordinationError('TEAM_NOT_FOUND','Team not found');return t;}
+ private matchesBinding(row:{bindingId?:string},member:Pick<import('../domain/types.ts').Member,'active'|'bindingId'|'boundSince'>|undefined){
   return !!member&&member.active!==false&&(row.bindingId?row.bindingId===member.bindingId:member.boundSince===undefined);
  }
  defaultsFor(actor:string,root=actor){
@@ -50,9 +50,9 @@ export class NativeConnections {
    base.cwd=values?.workingDirectory??cut.header.cwd??'';base.ordinaryControls=cut.header.origin!=='subagent';
    const model=live?.model?.current()??values?.modelSelection?.next??values?.modelSelection?.lastUsed;
    if(model)base.model={provider:model.provider,model:model.model,...(model.reasoningEffort?{reasoningEffort:String(model.reasoningEffort)}:{})};
-   base.preset=values?.agentPreset??null;base.presetLocked=cut.events.some(e=>e.type==='turn/start');if(values?.agentTeam)base.team=values.agentTeam;
+   base.preset=values?.agentPreset??null;base.presetLocked=values?.agentPresetSelectable===false||live!==undefined&&this.ctx.agents.turnBoundaryOf(live.session).openTurnStartSeq!==null;if(values?.agentTeam)base.team=values.agentTeam;
    const selection = this.ctx.get('subagentModelSelection');
-   if (selection?.allowedRoutes) base.allowedModels = selection.allowedRoutes();
+   if (selection?.allowedRoutes) base.allowedModels = selection.allowedRoutes(model);
    if(live){base.childTools=nativeDelegationTools(this.ctx,live);const definition=childDefinition(this.ctx,live,'subagent'),schema=definition?.parameters;const properties=record(schema)&&record(schema.properties)?schema.properties:{};base.childModelSelection=!!properties.provider&&!!properties.model;const preset=properties.agent_preset;base.childPresets=record(preset)&&Array.isArray(preset.enum)?preset.enum.filter((v):v is string=>typeof v==='string'):[];}
    const cached=this.cache.get(id);if(cached?.cursor===cut.cursor)base.usage=cached.usage;
    else {base.usage=ownUsage(cut.events,cut.inheritedEventCount);const native=values?.sessionStats;if(cut.inheritedEventCount===0&&native)for(const key of ['steps','turns','llmMs','toolMs','ttftMs','ttftSteps','decodeMs','decodeTokens'] as const)base.usage[key]=native[key];this.cache.delete(id);this.cache.set(id,{cursor:cut.cursor,usage:base.usage});if(this.cache.size>1024)this.cache.delete(this.cache.keys().next().value!);}
@@ -75,7 +75,8 @@ export class NativeConnections {
   }
   const records=this.store.snapshot(teamId,rows.map(r=>r.id));
   for(const d of records.defaults)if(!this.matchesBinding(d,team.members.find(m=>m.sessionId===rows.find(r=>r.id===d.member)?.member)))d.options={};
-  const git=this.git?.snapshot(teamId),tasks=rows.filter(r=>r.mode==='root').flatMap(root=>(root.team?.tasks??[]).map(task=>({root:root.id,cwd:rows.find(r=>r.id===task.ownerId)?.cwd||root.cwd,task})));
+  const git=records.links.some(link=>link.proposalId)?this.git?.snapshot(teamId):undefined;
+  const tasks=rows.filter(r=>r.mode==='root').flatMap(root=>(root.team?.tasks??[]).map(task=>({root:root.id,cwd:rows.find(r=>r.id===task.ownerId)?.cwd||root.cwd,task})));
   const scopes=tasks.filter(t=>t.task.status==='in_progress').flatMap(t=>t.task.writeScopes.map(path=>({member:t.root,taskId:t.task.id,path,cwd:t.cwd})));
   const links=records.links.map(link=>{const task=tasks.find(t=>t.root===link.member&&t.task.id===link.taskId),proposal=git?.proposals.find(p=>p.id===link.proposalId);return {...link,task:task?.task,taskChanged:!!task&&task.task.revision!==link.taskRevision,proposal,proposalChanged:!!link.proposalId&&(!proposal||proposal.sourceSha!==link.sourceSha||proposal.targetSha!==link.targetSha),memberActive:this.matchesBinding(link,team.members.find(m=>m.sessionId===link.member))};});
   return {teamId,paused:team.paused,sessions:rows,tasks,records:{...records,links},overlaps:scopeOverlaps(scopes),usage:{total:sumUsage(rows.flatMap(r=>r.usage?[r.usage]:[])),byMember:team.members.map(m=>({member:m.sessionId,...sumUsage(rows.filter(r=>r.member===m.sessionId&&r.usage).map(r=>r.usage!))})),complete:!truncated&&!diagnostics.length&&!rows.some(r=>r.diagnostic),unavailable:rows.filter(r=>r.diagnostic).length},diagnostics,truncated};
@@ -114,7 +115,7 @@ export class NativeConnections {
    const task=root.team?.tasks.find(t=>t.id===input.taskId);if(!task)throw Error('Native task not found');if(task.revision!==input.taskRevision)throw new CoordinationError('REVISION_CONFLICT','Native task changed; refresh its revision');
    const link:Omit<TaskReference,'revision'|'history'>={bindingId:team.members.find(m=>m.sessionId===member)!.bindingId!,key:string(input.key,'key',200),teamId:team.id,member,taskId:task.id,taskRevision:task.revision,evidence:[],active:input.active!==false};
    if(input.taskKey!==undefined){const key=string(input.taskKey,'taskKey',200);if(!team.tasks?.some(t=>t.key===key)&&!team.taskHeads?.some(t=>t.key===key))throw Error('Outer task claim not found');link.taskKey=key;}
-   if(input.projectId!==undefined){const project=string(input.projectId,'projectId');if(!this.engine.snapshot().projects?.some(p=>p.id===project&&p.teamIds.includes(team.id)))throw Error('Project outside team');link.projectId=project;}
+   if(input.projectId!==undefined){const project=string(input.projectId,'projectId');if(this.engine.projectRoot(team.id,project)===undefined)throw Error('Project outside team');link.projectId=project;}
    if(input.proposalId){const git=this.git?.snapshot(team.id),proposal=git?.proposals.find(p=>p.id===input.proposalId),repo=git?.repositories.find(r=>r.id===proposal?.repositoryId);if(!proposal||!repo||link.projectId&&repo.projectId!==link.projectId)throw Error('Git proposal outside task project');link.projectId=repo.projectId;link.proposalId=proposal.id;link.sourceSha=proposal.sourceSha;link.targetSha=proposal.targetSha;}
    if(input.evidence!==undefined){if(!Array.isArray(input.evidence)||input.evidence.length>30)throw Error('Invalid evidence');link.evidence=input.evidence.map(x=>string(x,'evidence',2000));}
    return this.store.link(actor,link,Number(input.expected));
@@ -126,7 +127,14 @@ export class NativeConnections {
   if(view.diagnostic)throw Error(view.diagnostic);
   if(!view.ordinaryControls)throw new CoordinationError('NATIVE_SUBAGENT_OPTIONS','Native subagent routing owns this session; choose its model, reasoning and preset when creating the child.');
   if(input.action==='model')return this.ctx.sessionController.selectModel({sessionId:SessionId(target),provider:string(input.provider,'provider'),model:string(input.model,'model'),...(typeof input.reasoningEffort==='string'&&input.reasoningEffort?{reasoningEffort:input.reasoningEffort}:{})});
-  if(input.action==='preset'){const result=await this.ctx.sessionController.resolveAgent(SessionId(target));if('error'in result)throw result.error;return this.ctx.get('agentPresets')!.select(result.agent,string(input.preset,'preset'));}
+  if(input.action==='preset'){
+   const id=string(input.preset,'preset'),modes=this.ctx.get('agentPresets');
+   if(!modes||!(await modes.remoteExportList()).presets.some(p=>p.id===id&&!p.broken))
+    throw new CoordinationError('NATIVE_PRESET_SCOPE','Preset unavailable for this profile');
+   const result=await this.ctx.sessionController.resolveAgent(SessionId(target));
+   if('error'in result)throw result.error;
+   return modes.select(result.agent,id);
+  }
   throw Error('Unknown native option');
  }
  delegationContext(actor:string,root=actor){

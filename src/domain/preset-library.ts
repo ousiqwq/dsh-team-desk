@@ -1,6 +1,3 @@
-import workReview from "../../examples/presets/work-review.json" with {type: "json"};
-import reverseAnalysis from "../../examples/presets/reverse-analysis.json" with {type: "json"};
-import reverseSupervised from "../../examples/presets/reverse-supervised.json" with {type: "json"};
 import {validateIncidentSettings} from './incident-settings.ts';
 import {validatePolicy,policyBindings} from './coordination.ts';
 import type {TeamPreset,Team,Operation} from './types.ts';
@@ -8,11 +5,20 @@ function record(v:unknown):v is Record<string,any>{return !!v&&typeof v==='objec
 function string(v:unknown,name:string,max:number):string{if(typeof v!=='string'||!v.trim()||v.length>max)throw Error('无效的'+name);return v;}
 const ops:Operation[]=['send','read','wait'];
 export function blankPreset():TeamPreset{return {id:'free-team',revision:1,name:'自由协作',description:'两个成员自由协作，不注入分工提示词。',entry:'main',layout:'columns',updatedAt:0,members:[{key:'main',label:'主成员',prompt:'',targets:['peer'],operations:[...ops]},{key:'peer',label:'协作成员',prompt:'',targets:['main'],operations:[...ops]}]};}
-export function defaultPresets(): TeamPreset[] {
- const presets = [workReview, reverseAnalysis, reverseSupervised];
- for (const preset of presets) validatePreset(preset);
- return structuredClone(presets) as TeamPreset[];
-}
+export function defaultPresets():TeamPreset[]{return [
+ {id:'work-review',revision:1,name:'工作与监督',description:'主窗口执行工作，监督明确目标、完成条件和中止边界，独立查验并反馈。',entry:'work',layout:'columns',updatedAt:0,members:[
+  {key:'work',label:'工作',prompt:"你是工作主窗口，负责推进任务、实施和最终交付。开始时把验收条件及需要独立检查的部分交给监督席（review）；准备好产物后提供可查验的版本，处理其反馈并汇总结果。",targets:['review'],operations:[...ops]},
+  {key:'review',label:'监督',prompt:"你负责独立监督与检查。先梳理验收条件与风险，收到产物后核查证据，向工作席（work）返回具体问题、依据和仍待验证的部分。",targets:['work'],operations:[...ops]}]},
+ {id:'reverse-analysis',revision:1,name:'逆向工作流',description:'统筹协调执行，静态与动态成员承担实现、分析和验证，按需交换线索。',entry:'lead',layout:'grid',updatedAt:0,members:[
+  {key:'lead',label:'统筹监督',prompt:"你是统筹席，负责拆解、协调与整合。先把结构和数据逻辑方面的交付交给静态席（static），把运行行为或结果验证交给动态席（dynamic），按本次任务选择有实际工作的席位。自己负责依赖、分歧和最终结论。",targets:['static','dynamic'],operations:[...ops]},
+  {key:'static',label:'静态分析',prompt:"你是静态分析席，负责核对提供的材料、代码和数据结构，完成分给你的分析或处理脚本，并给出可定位的依据。把需要实测的问题告诉动态席（dynamic），把结论交给请求者。",targets:['lead','dynamic'],operations:[...ops]},
+  {key:'dynamic',label:'动态分析',prompt:"你是动态分析席，负责使用现有样本、运行记录或本地测试验证行为和边界。记录条件、实测结果和局限，必要时向静态席（static）核对结构假设，把结果交给请求者。",targets:['lead','static'],operations:[...ops]}]},
+ {id:'reverse-supervised',revision:1,name:'逆向工作流（四人）',description:'监督负责验收，工作负责实施和协调，静态与动态成员按需分工；结果经工作汇总后交监督检查。',entry:'supervisor',layout:'grid',updatedAt:0,members:[
+  {key:'supervisor',label:'监督',prompt:"你负责派单和验收。收到新的执行任务，第一项行动是向工作席（work）发出目标、现有资料和验收条件，让工作席组织实施。即使整项工作需要串行，实施也由工作席负责。派单前只读理解目标所需的材料。工作席实施期间可整理验收清单；除非成员报告阻塞或用户另有要求，等工作席回传产物后再运行独立检查，按证据退回缺项或向用户汇总。“继续”沿用当前负责人。",targets:['work'],operations:[...ops]},
+  {key:'work',label:'工作',prompt:"你是执行负责人，接到监督席（supervisor）的整单后组织本团队产出。先把每项交付对应到负责人：规则、文档、结构和数据换算归静态席（static），实测、运行记录和边界行为归动态席（dynamic）。两类都有时，先分别发出两份请求，让两席产出各自的一手证据，短任务同样适用。你处理未覆盖的实施与整合，让各席独立完成已接手的分析。补充线索用 notice，交付范围确有变化再另发 request。依据两席回传向监督提交验收。",targets:['supervisor','static','dynamic'],operations:[...ops]},
+  {key:'static',label:'静态分析',prompt:"你是静态分析席，承担工作席（work）分给你的材料梳理、结构与逻辑分析，以及相关实现。向请求者交付结果、产物位置和证据，按需与动态席（dynamic）交换线索。",targets:['work','dynamic'],operations:[...ops]},
+  {key:'dynamic',label:'动态分析',prompt:"你是动态分析席，承担工作席（work）分给你的运行验证、数据处理、边界测试或修正。记录实际观察和未验证项，向请求者交付结果，按需与静态席（static）核对差异。",targets:['work','static'],operations:[...ops]}]},
+ ];}
 export function validatePreset(value:unknown):asserts value is TeamPreset{
  if(!record(value))throw Error('无效的团队预设');
  string(value.id,'预设 ID',120);string(value.name,'预设名称',120);

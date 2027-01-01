@@ -7,7 +7,11 @@ import type {TeamEngine} from '../domain/engine.ts';
 import {deliveryPrefix,deliveryText} from './delivery.ts';
 import {record} from '../domain/storage.ts';
 
+type CallCandidate=Pick<ToolExecution,'agent'|'definition'|'name'|'arguments'|'signal'>;
 interface InternalMail {
+  /** Narrow call classifier for the 0.4.1 native safeCalls policy. */
+  isSafeRead(candidate:CallCandidate):boolean;
+  /** Historical routing diagnostic only. Never enough to authorize a tool. */
   isInternal(execution: ToolExecution): boolean;
   reviewNotices(sessionId:string): ((id:string,sender:string,text:string)=>unknown[]|undefined)|undefined;
 }
@@ -32,7 +36,7 @@ const actions = new Map<string, ReadonlySet<string>>([
 export function internalMail(ctx: Context, engine: TeamEngine) {
   const owners = new WeakMap<ToolDefinition, Agent | 'scoped'>();
 
-  function isInternal(exec: ToolExecution): boolean {
+  function isInternal(exec: CallCandidate): boolean {
     const {agent, definition, name} = exec;
     if (!agent || exec.signal.aborted) return false;
     if (!definition || definition.name !== name) return false;
@@ -61,6 +65,24 @@ export function internalMail(ctx: Context, engine: TeamEngine) {
   }
 
   const service: InternalMail = Object.freeze({
+    isSafeRead(call:CallCandidate){
+      try{
+        const {agent,definition,name,arguments:args}=call;
+        if(!agent||!definition||!record(args)||!isInternal(call))return false;
+        // Only the current direct member's exact registration. Neither a
+        // scoped child, a wrapper nor an entry available only via run_code.
+        if(owners.get(definition)!==agent||definition.resolveHost!==undefined||
+          ctx.agents.get(agent.id)!==agent||ctx.sessions.get(agent.id)!==agent.session||
+          ctx.tools.getRegistration(name,agent)!==definition||ctx.tools.get(name,agent)!==definition)return false;
+        const team=engine.membership(agent.id);
+        if(!team||team.pending||!team.members.find(m=>m.sessionId===agent.id)?.operations.includes('read'))return false;
+        const keys=Reflect.ownKeys(args);
+        if(name==='team_members')return keys.length===0;
+        if(name!=='team_read_messages')return false;
+        return keys.length===0||keys.length===1&&keys[0]==='after'&&
+          typeof args.after==='number'&&Number.isSafeInteger(args.after)&&args.after>=0;
+      }catch{return false;}
+    },
     reviewNotices(sessionId: string) {
       if (!engine.membership(sessionId)) return;
       let records: ReturnType<TeamEngine['reviewNotices']> | undefined;

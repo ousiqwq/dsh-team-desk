@@ -18,12 +18,7 @@
         "send",
         "read",
         "wait"
-      ],
-      "incidents": {
-        "viewAll": false,
-        "notifyAll": false,
-        "notifyOwn": true
-      }
+      ]
     },
     {
       "key": "review",
@@ -36,12 +31,7 @@
         "send",
         "read",
         "wait"
-      ],
-      "incidents": {
-        "viewAll": true,
-        "notifyAll": true,
-        "notifyOwn": true
-      }
+      ]
     }
   ]
 }

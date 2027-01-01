@@ -1,0 +1,13 @@
+{
+  "id": "parallel-git",
+  "revision": 1,
+  "name": "并行 Git 协作",
+  "description": "独立会话用原生工作树提交成果，以固定 SHA 查验和整合。",
+  "updatedAt": 0,
+  "entry": "a",
+  "layout": "columns",
+  "members": [
+    {"key":"a","label":"A","prompt":"先结合当前对话确认目标、完成条件和明确的项目目录，缺少时询问用户。读取 team_reference 第15节，使用已注册项目 ID。需要并行修改时可用 team_git worktree，从确定的 HEAD 创建自己的任务检出；也可继续使用现有共享检出。阶段完成后明确选择文件提交，保留无关暂存和用户修改。将固定 sourceSha、targetSha 的提案及检查证据通知 B；收到具体问题后继续处理，不复用已经失效的查验。整合前核对真实 Git 状态，冲突交给原生工具解决或中止。提示词不授予中断同伴的权限。","targets":["b"],"operations":["send","read","wait"]},
+    {"key":"b","label":"B","prompt":"与 A 确认互补的任务范围；需要并行修改时使用自己的原生 worktree，避免改写同一个检出。读取 team_reference 第15节。查验对方成果时核对提案完整 SHA、实际差异和可执行证据，用 team_git review 留下结论；源或目标变化后重新核对。自己的成果同样明确选择文件提交并发送固定提案。整合使用原生 Git 或 team_git，保留冲突和未决操作供核对；不要把通知当成强制改派，不用同根子代理替代独立查验。","targets":["a"],"operations":["send","read","wait"]}
+  ]
+}

@@ -25,7 +25,10 @@ __export(index_exports, {
   inject: () => inject
 });
 module.exports = __toCommonJS(index_exports);
-var import_dsh_client_ui_primitives30 = require("@deepseek-ai/dsh-client-ui-primitives");
+
+// src/client/ui.tsx
+var import_react = require("react");
+var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // src/client/messages.ts
 var zh = {
@@ -115,8 +118,9 @@ var zh = {
   "\u786E\u8BA4\u6210\u5458\u6743\u9650": "\u786E\u8BA4\u6210\u5458\u6743\u9650",
   "\u81EA\u52A8\u5BA1\u67E5\u7531\u6A21\u578B\u5BA1\u6838\u5DE5\u5177\u8C03\u7528\uFF0C\u5B8C\u5168\u6743\u9650\u53EF\u76F4\u63A5\u6267\u884C\u654F\u611F\u64CD\u4F5C\u3002\u8FD9\u4E24\u79CD\u6743\u9650\u5747\u4E0D\u4F7F\u7528\u6C99\u7BB1\u3002": "\u81EA\u52A8\u5BA1\u67E5\u7531\u6A21\u578B\u5BA1\u6838\u5DE5\u5177\u8C03\u7528\uFF0C\u5B8C\u5168\u6743\u9650\u53EF\u76F4\u63A5\u6267\u884C\u654F\u611F\u64CD\u4F5C\u3002\u8FD9\u4E24\u79CD\u6743\u9650\u5747\u4E0D\u4F7F\u7528\u6C99\u7BB1\u3002",
   "\u6211\u5DF2\u4E86\u89E3\u98CE\u9669\uFF0C\u5E76\u613F\u610F\u7EE7\u7EED": "\u6211\u5DF2\u4E86\u89E3\u98CE\u9669\uFF0C\u5E76\u613F\u610F\u7EE7\u7EED",
-  "\u6807\u51C6\u6A21\u5F0F": "\u6807\u51C6\u6A21\u5F0F",
-  "PTC \u6A21\u5F0F": "PTC \u6A21\u5F0F",
+  "\u4F20\u7EDF\u6A21\u5F0F": "\u4F20\u7EDF\u6A21\u5F0F",
+  "\u804A\u5929\u6A21\u5F0F": "\u804A\u5929\u6A21\u5F0F",
+  "\u667A\u80FD\u4F53\u6A21\u5F0F": "\u667A\u80FD\u4F53\u6A21\u5F0F",
   "\u521B\u9020\u6A21\u5F0F": "\u521B\u9020\u6A21\u5F0F",
   "\u6781\u7B80\u6A21\u5F0F": "\u6781\u7B80\u6A21\u5F0F",
   "\u4EC5\u53EF\u67E5\u770B": "\u4EC5\u53EF\u67E5\u770B",
@@ -865,7 +869,7 @@ var zh = {
   "Archive is outside this team and project": "\u5F52\u6863\u4E0D\u5C5E\u4E8E\u6B64\u56E2\u961F\u53CA\u9879\u76EE",
   "\u5B50\u4F1A\u8BDD\u5DF2\u4E0D\u53EF\u7528\uFF0C\u5DF2\u8FD4\u56DE\u6240\u5C5E\u4E3B\u4F1A\u8BDD\u3002": "\u5B50\u4F1A\u8BDD\u5DF2\u4E0D\u53EF\u7528\uFF0C\u5DF2\u8FD4\u56DE\u6240\u5C5E\u4E3B\u4F1A\u8BDD\u3002",
   "\u5386\u53F2\u67E5\u9A8C\uFF0C\u9700\u91CD\u65B0\u786E\u8BA4": "\u5386\u53F2\u67E5\u9A8C\uFF0C\u9700\u91CD\u65B0\u786E\u8BA4",
-  "\u8DDF\u968F\u672C\u5BF9\u8BDD": "\u8DDF\u968F\u672C\u5BF9\u8BDD",
+  "\u4F7F\u7528\u539F\u751F\u9ED8\u8BA4\u503C": "\u4F7F\u7528\u539F\u751F\u9ED8\u8BA4\u503C",
   "\u65E0\u6548\u503C": "\u65E0\u6548\u503C",
   "\u4EFB\u52A1\u4E0E\u8FD0\u884C": "\u4EFB\u52A1\u4E0E\u8FD0\u884C",
   "\u5916\u5C42\u901A\u4FE1\u6682\u505C": "\u5916\u5C42\u901A\u4FE1\u6682\u505C",
@@ -916,30 +920,32 @@ var zh = {
   "\u83B7\u53D6\u5199\u79DF\u7EA6": "\u83B7\u53D6\u5199\u79DF\u7EA6",
   "\u64A4\u56DE\u4E0E\u5230\u671F\u4E0D\u4F1A\u7EC8\u6B62\u540E\u7AEF\u64CD\u4F5C\u3002\u4ECD\u5728\u8FD0\u884C\u6216\u7ED3\u679C\u672A\u77E5\u65F6\u7EE7\u7EED\u4FDD\u7559\u5360\u7528\u3002": "\u64A4\u56DE\u4E0E\u5230\u671F\u4E0D\u4F1A\u7EC8\u6B62\u540E\u7AEF\u64CD\u4F5C\u3002\u4ECD\u5728\u8FD0\u884C\u6216\u7ED3\u679C\u672A\u77E5\u65F6\u7EE7\u7EED\u4FDD\u7559\u5360\u7528\u3002",
   "\u6A21\u578B\u4E0E\u539F\u751F\u9884\u8BBE": "\u6A21\u578B\u4E0E\u539F\u751F\u9884\u8BBE",
-  "\u9ED8\u8BA4\u6CBF\u7528\u672C\u5BF9\u8BDD\u6A21\u578B\u3002\u4F1A\u8BDD\u6A21\u578B\u4E0E\u9884\u8BBE\u5199\u5165 DSH \u539F\u751F\u72B6\u6001\uFF0C\u4E24\u5904\u754C\u9762\u4FDD\u6301\u540C\u6B65\uFF1B\u5DF2\u5F00\u59CB\u4F1A\u8BDD\u7684\u9884\u8BBE\u9650\u5236\u4ECD\u7531\u539F\u751F\u6267\u884C\u3002": "\u9ED8\u8BA4\u6CBF\u7528\u672C\u5BF9\u8BDD\u6A21\u578B\u3002\u4F1A\u8BDD\u6A21\u578B\u4E0E\u9884\u8BBE\u5199\u5165 DSH \u539F\u751F\u72B6\u6001\uFF0C\u4E24\u5904\u754C\u9762\u4FDD\u6301\u540C\u6B65\uFF1B\u5DF2\u5F00\u59CB\u4F1A\u8BDD\u7684\u9884\u8BBE\u9650\u5236\u4ECD\u7531\u539F\u751F\u6267\u884C\u3002",
+  "\u4F1A\u8BDD\u6A21\u578B\u4E0E\u9884\u8BBE\u7531 DSH \u7BA1\u7406\u3002\u66F4\u6539\u4F1A\u8BDD\u6A21\u578B\u65F6\uFF0CDSH \u4E5F\u4F1A\u5C1D\u8BD5\u5C06\u5B83\u4FDD\u5B58\u4E3A\u5168\u5C40\u9ED8\u8BA4\u6A21\u578B\u3002": "\u4F1A\u8BDD\u6A21\u578B\u4E0E\u9884\u8BBE\u7531 DSH \u7BA1\u7406\u3002\u66F4\u6539\u4F1A\u8BDD\u6A21\u578B\u65F6\uFF0CDSH \u4E5F\u4F1A\u5C1D\u8BD5\u5C06\u5B83\u4FDD\u5B58\u4E3A\u5168\u5C40\u9ED8\u8BA4\u6A21\u578B\u3002",
   "\u5F53\u524D": "\u5F53\u524D",
   "\u9ED8\u8BA4\u5F3A\u5EA6": "\u9ED8\u8BA4\u5F3A\u5EA6",
+  "\u59D4\u6D3E\u6DF1\u5EA6\u987B\u4E3A\u975E\u8D1F\u6574\u6570\uFF0C\u6D3B\u8DC3\u5B50\u4EE3\u7406\u6570\u987B\u4E3A\u6B63\u6574\u6570\u3002": "\u59D4\u6D3E\u6DF1\u5EA6\u987B\u4E3A\u975E\u8D1F\u6574\u6570\uFF0C\u6D3B\u8DC3\u5B50\u4EE3\u7406\u6570\u987B\u4E3A\u6B63\u6574\u6570\u3002",
   "\u4F1A\u8BDD\u6A21\u578B": "\u4F1A\u8BDD\u6A21\u578B",
   "\u63A8\u7406\u5F3A\u5EA6": "\u63A8\u7406\u5F3A\u5EA6",
   "\u4FDD\u5B58\u5230\u539F\u751F\u4F1A\u8BDD": "\u4FDD\u5B58\u5230\u539F\u751F\u4F1A\u8BDD",
   "\u4F7F\u7528\u539F\u751F\u9884\u8BBE": "\u4F7F\u7528\u539F\u751F\u9884\u8BBE",
   "\u65B0\u5B50\u4EE3\u7406\u7684\u9ED8\u8BA4\u9009\u9879": "\u65B0\u5B50\u4EE3\u7406\u7684\u9ED8\u8BA4\u9009\u9879",
-  "\u7559\u7A7A\u65F6\u4F7F\u7528\u539F\u751F\u7EE7\u627F\uFF1B\u8FD9\u4E9B\u7EC6\u5206\u9ED8\u8BA4\u503C\u7528\u4E8E team_delegate\u3002\u76F4\u63A5\u4F7F\u7528\u539F\u751F subagent \u5DE5\u5177\u4ECD\u9075\u5FAA\u5176\u539F\u6709\u914D\u7F6E\uFF0C\u663E\u5F0F\u8C03\u7528\u53C2\u6570\u4F18\u5148\u3002": "\u7559\u7A7A\u65F6\u4F7F\u7528\u539F\u751F\u7EE7\u627F\uFF1B\u8FD9\u4E9B\u7EC6\u5206\u9ED8\u8BA4\u503C\u7528\u4E8E team_delegate\u3002\u76F4\u63A5\u4F7F\u7528\u539F\u751F subagent \u5DE5\u5177\u4ECD\u9075\u5FAA\u5176\u539F\u6709\u914D\u7F6E\uFF0C\u663E\u5F0F\u8C03\u7528\u53C2\u6570\u4F18\u5148\u3002",
+  "\u8FD9\u4E9B\u9009\u9879\u4EC5\u7528\u4E8E team_delegate\uFF0C\u8C03\u7528\u65F6\u7684\u660E\u786E\u9009\u62E9\u4F18\u5148\u3002\u672A\u6307\u5B9A\u6A21\u578B\u65F6\uFF0C\u5148\u7528 DSH \u7684\u5B50\u4EE3\u7406\u9ED8\u8BA4\u6A21\u578B\uFF0C\u672A\u914D\u7F6E\u65F6\u6CBF\u7528\u7236\u6A21\u578B\u3002": "\u8FD9\u4E9B\u9009\u9879\u4EC5\u7528\u4E8E team_delegate\uFF0C\u8C03\u7528\u65F6\u7684\u660E\u786E\u9009\u62E9\u4F18\u5148\u3002\u672A\u6307\u5B9A\u6A21\u578B\u65F6\uFF0C\u5148\u7528 DSH \u7684\u5B50\u4EE3\u7406\u9ED8\u8BA4\u6A21\u578B\uFF0C\u672A\u914D\u7F6E\u65F6\u6CBF\u7528\u7236\u6A21\u578B\u3002",
   "\u5B50\u4EE3\u7406\u6A21\u578B": "\u5B50\u4EE3\u7406\u6A21\u578B",
   "\u5B50\u4EE3\u7406\u63A8\u7406\u5F3A\u5EA6": "\u5B50\u4EE3\u7406\u63A8\u7406\u5F3A\u5EA6",
   "\u5B50\u4EE3\u7406 Agent preset": "\u5B50\u4EE3\u7406 Agent preset",
   "\u4FDD\u5B58\u5B50\u4EE3\u7406\u9ED8\u8BA4\u503C": "\u4FDD\u5B58\u5B50\u4EE3\u7406\u9ED8\u8BA4\u503C",
-  "\u6388\u6743\u8303\u56F4\u53D6\u81EA\u8BE5\u4F1A\u8BDD\u521B\u5EFA\u65F6\u7684\u539F\u751F\u7B56\u7565\u3002\u9ED8\u8BA4\u503C\u4E0D\u4F1A\u6269\u5927\u5141\u8BB8\u6A21\u578B\u6216 preset \u7684\u8303\u56F4\u3002": "\u6388\u6743\u8303\u56F4\u53D6\u81EA\u8BE5\u4F1A\u8BDD\u521B\u5EFA\u65F6\u7684\u539F\u751F\u7B56\u7565\u3002\u9ED8\u8BA4\u503C\u4E0D\u4F1A\u6269\u5927\u5141\u8BB8\u6A21\u578B\u6216 preset \u7684\u8303\u56F4\u3002",
+  "\u6BCF\u6B21\u59D4\u6D3E\u90FD\u6309 DSH \u5F53\u524D\u6388\u6743\u6821\u9A8C\u6A21\u578B\u548C\u9884\u8BBE\u3002": "\u6BCF\u6B21\u59D4\u6D3E\u90FD\u6309 DSH \u5F53\u524D\u6388\u6743\u6821\u9A8C\u6A21\u578B\u548C\u9884\u8BBE\u3002",
   "\u4EC5\u7236\u4F1A\u8BDD\u5F53\u524D\u6A21\u578B": "\u4EC5\u7236\u4F1A\u8BDD\u5F53\u524D\u6A21\u578B",
   "\u539F\u751F\u8BBE\u7F6E\u5DF2\u5728\u5176\u4ED6\u4F4D\u7F6E\u4FEE\u6539\uFF0C\u8BF7\u653E\u5F03\u8349\u7A3F\u540E\u91CD\u8BFB": "\u539F\u751F\u8BBE\u7F6E\u5DF2\u5728\u5176\u4ED6\u4F4D\u7F6E\u4FEE\u6539\uFF0C\u8BF7\u653E\u5F03\u8349\u7A3F\u540E\u91CD\u8BFB",
   "\u539F\u751F\u8BBE\u7F6E\u5DF2\u53D8\u5316\uFF0C\u8BF7\u5237\u65B0\u540E\u91CD\u8BD5": "\u539F\u751F\u8BBE\u7F6E\u5DF2\u53D8\u5316\uFF0C\u8BF7\u5237\u65B0\u540E\u91CD\u8BD5",
   "\u539F\u751F\u5B50\u4EE3\u7406\u6A21\u578B\u6388\u6743": "\u539F\u751F\u5B50\u4EE3\u7406\u6A21\u578B\u6388\u6743",
   "\u539F\u751F\u59D4\u6D3E\u4E0A\u9650": "\u539F\u751F\u59D4\u6D3E\u4E0A\u9650",
   "\u6B64\u5BBF\u4E3B\u672A\u63D0\u4F9B\u5BF9\u5E94\u7684\u539F\u751F\u8BBE\u7F6E": "\u6B64\u5BBF\u4E3B\u672A\u63D0\u4F9B\u5BF9\u5E94\u7684\u539F\u751F\u8BBE\u7F6E",
-  "\u5141\u8BB8\u65B0\u4F1A\u8BDD\u9009\u62E9\u5176\u4ED6\u5B50\u4EE3\u7406\u6A21\u578B": "\u5141\u8BB8\u65B0\u4F1A\u8BDD\u9009\u62E9\u5176\u4ED6\u5B50\u4EE3\u7406\u6A21\u578B",
+  "\u5141\u8BB8\u9009\u62E9\u5176\u4ED6\u5B50\u4EE3\u7406\u6A21\u578B": "\u5141\u8BB8\u9009\u62E9\u5176\u4ED6\u5B50\u4EE3\u7406\u6A21\u578B",
   "\u5141\u8BB8\u7684\u5B50\u4EE3\u7406\u6A21\u578B": "\u5141\u8BB8\u7684\u5B50\u4EE3\u7406\u6A21\u578B",
   "\u641C\u7D22\u6A21\u578B": "\u641C\u7D22\u6A21\u578B",
-  "\u539F\u751F\u8BBE\u7F6E\u53EA\u5F71\u54CD\u65B0\u5EFA\u6839\u4F1A\u8BDD\uFF1B\u5DF2\u6709\u4F1A\u8BDD\u4FDD\u7559\u539F\u6388\u6743\u3002\u5173\u95ED\u65F6\u9ED8\u8BA4\u8DDF\u968F\u672C\u5BF9\u8BDD\u6A21\u578B\u3002": "\u539F\u751F\u8BBE\u7F6E\u53EA\u5F71\u54CD\u65B0\u5EFA\u6839\u4F1A\u8BDD\uFF1B\u5DF2\u6709\u4F1A\u8BDD\u4FDD\u7559\u539F\u6388\u6743\u3002\u5173\u95ED\u65F6\u9ED8\u8BA4\u8DDF\u968F\u672C\u5BF9\u8BDD\u6A21\u578B\u3002",
+  "\u9ED8\u8BA4\u6A21\u578B\u548C\u7236\u6A21\u578B\u6388\u6743\u7531 DSH \u539F\u751F\u8BBE\u7F6E\u7BA1\u7406\uFF0C\u5728\u8FD9\u91CC\u4FDD\u5B58\u4F1A\u4FDD\u7559\u8FD9\u4E24\u9879\u8BBE\u7F6E\u3002": "\u9ED8\u8BA4\u6A21\u578B\u548C\u7236\u6A21\u578B\u6388\u6743\u7531 DSH \u539F\u751F\u8BBE\u7F6E\u7BA1\u7406\uFF0C\u5728\u8FD9\u91CC\u4FDD\u5B58\u4F1A\u4FDD\u7559\u8FD9\u4E24\u9879\u8BBE\u7F6E\u3002",
+  "\u5F53\u524D\u914D\u7F6E\u9700\u8981\u81F3\u5C11\u9009\u62E9\u4E00\u4E2A\u5B50\u4EE3\u7406\u6A21\u578B\u3002": "\u5F53\u524D\u914D\u7F6E\u9700\u8981\u81F3\u5C11\u9009\u62E9\u4E00\u4E2A\u5B50\u4EE3\u7406\u6A21\u578B\u3002",
   "\u4FDD\u5B58\u539F\u751F\u8BBE\u7F6E": "\u4FDD\u5B58\u539F\u751F\u8BBE\u7F6E",
   "\u653E\u5F03\u8349\u7A3F": "\u653E\u5F03\u8349\u7A3F",
   "\u539F\u751F\u4EE3\u7406\u8BBE\u7F6E": "\u539F\u751F\u4EE3\u7406\u8BBE\u7F6E",
@@ -1063,8 +1069,9 @@ var en = {
   "\u786E\u8BA4\u6210\u5458\u6743\u9650": "Confirm member permissions",
   "\u81EA\u52A8\u5BA1\u67E5\u7531\u6A21\u578B\u5BA1\u6838\u5DE5\u5177\u8C03\u7528\uFF0C\u5B8C\u5168\u6743\u9650\u53EF\u76F4\u63A5\u6267\u884C\u654F\u611F\u64CD\u4F5C\u3002\u8FD9\u4E24\u79CD\u6743\u9650\u5747\u4E0D\u4F7F\u7528\u6C99\u7BB1\u3002": "Auto review uses the model to review tool calls. Full access allows sensitive operations. Both run without a sandbox.",
   "\u6211\u5DF2\u4E86\u89E3\u98CE\u9669\uFF0C\u5E76\u613F\u610F\u7EE7\u7EED": "I understand the risks and want to continue",
-  "\u6807\u51C6\u6A21\u5F0F": "Standard mode",
-  "PTC \u6A21\u5F0F": "PTC mode",
+  "\u4F20\u7EDF\u6A21\u5F0F": "Legacy mode",
+  "\u804A\u5929\u6A21\u5F0F": "Chat mode",
+  "\u667A\u80FD\u4F53\u6A21\u5F0F": "Agent Mode",
   "\u521B\u9020\u6A21\u5F0F": "Cordis mode",
   "\u6781\u7B80\u6A21\u5F0F": "Minimal mode",
   "\u4EC5\u53EF\u67E5\u770B": "Read only",
@@ -1813,7 +1820,7 @@ var en = {
   "Archive is outside this team and project": "Archive is outside this team and project",
   "\u5B50\u4F1A\u8BDD\u5DF2\u4E0D\u53EF\u7528\uFF0C\u5DF2\u8FD4\u56DE\u6240\u5C5E\u4E3B\u4F1A\u8BDD\u3002": "The child session is unavailable. Returned to its root conversation.",
   "\u5386\u53F2\u67E5\u9A8C\uFF0C\u9700\u91CD\u65B0\u786E\u8BA4": "Historical review; reconfirm before integration",
-  "\u8DDF\u968F\u672C\u5BF9\u8BDD": "Follow this conversation",
+  "\u4F7F\u7528\u539F\u751F\u9ED8\u8BA4\u503C": "Use DSH defaults",
   "\u65E0\u6548\u503C": "Invalid value",
   "\u4EFB\u52A1\u4E0E\u8FD0\u884C": "Tasks & execution",
   "\u5916\u5C42\u901A\u4FE1\u6682\u505C": "Outer communication paused",
@@ -1864,30 +1871,32 @@ var en = {
   "\u83B7\u53D6\u5199\u79DF\u7EA6": "Acquire write lease",
   "\u64A4\u56DE\u4E0E\u5230\u671F\u4E0D\u4F1A\u7EC8\u6B62\u540E\u7AEF\u64CD\u4F5C\u3002\u4ECD\u5728\u8FD0\u884C\u6216\u7ED3\u679C\u672A\u77E5\u65F6\u7EE7\u7EED\u4FDD\u7559\u5360\u7528\u3002": "Revocation and expiry do not stop backend operations. Running or uncertain operations retain occupancy.",
   "\u6A21\u578B\u4E0E\u539F\u751F\u9884\u8BBE": "Models & native presets",
-  "\u9ED8\u8BA4\u6CBF\u7528\u672C\u5BF9\u8BDD\u6A21\u578B\u3002\u4F1A\u8BDD\u6A21\u578B\u4E0E\u9884\u8BBE\u5199\u5165 DSH \u539F\u751F\u72B6\u6001\uFF0C\u4E24\u5904\u754C\u9762\u4FDD\u6301\u540C\u6B65\uFF1B\u5DF2\u5F00\u59CB\u4F1A\u8BDD\u7684\u9884\u8BBE\u9650\u5236\u4ECD\u7531\u539F\u751F\u6267\u884C\u3002": "Defaults follow this conversation. Session models and presets use native DSH state and stay in sync across both interfaces. Native restrictions still apply after a session starts.",
+  "\u4F1A\u8BDD\u6A21\u578B\u4E0E\u9884\u8BBE\u7531 DSH \u7BA1\u7406\u3002\u66F4\u6539\u4F1A\u8BDD\u6A21\u578B\u65F6\uFF0CDSH \u4E5F\u4F1A\u5C1D\u8BD5\u5C06\u5B83\u4FDD\u5B58\u4E3A\u5168\u5C40\u9ED8\u8BA4\u6A21\u578B\u3002": "DSH manages session models and presets. Changing the session model also asks DSH to save it as the global default.",
   "\u5F53\u524D": "Current",
   "\u9ED8\u8BA4\u5F3A\u5EA6": "Default effort",
+  "\u59D4\u6D3E\u6DF1\u5EA6\u987B\u4E3A\u975E\u8D1F\u6574\u6570\uFF0C\u6D3B\u8DC3\u5B50\u4EE3\u7406\u6570\u987B\u4E3A\u6B63\u6574\u6570\u3002": "Use a non-negative integer for depth and a positive integer for active subagents.",
   "\u4F1A\u8BDD\u6A21\u578B": "Session model",
   "\u63A8\u7406\u5F3A\u5EA6": "Reasoning effort",
   "\u4FDD\u5B58\u5230\u539F\u751F\u4F1A\u8BDD": "Save to native session",
   "\u4F7F\u7528\u539F\u751F\u9884\u8BBE": "Use native preset",
   "\u65B0\u5B50\u4EE3\u7406\u7684\u9ED8\u8BA4\u9009\u9879": "Defaults for new subagents",
-  "\u7559\u7A7A\u65F6\u4F7F\u7528\u539F\u751F\u7EE7\u627F\uFF1B\u8FD9\u4E9B\u7EC6\u5206\u9ED8\u8BA4\u503C\u7528\u4E8E team_delegate\u3002\u76F4\u63A5\u4F7F\u7528\u539F\u751F subagent \u5DE5\u5177\u4ECD\u9075\u5FAA\u5176\u539F\u6709\u914D\u7F6E\uFF0C\u663E\u5F0F\u8C03\u7528\u53C2\u6570\u4F18\u5148\u3002": "Leave blank for native inheritance. These defaults apply to team_delegate. Direct native subagent calls keep their configuration; explicit call options take precedence.",
+  "\u8FD9\u4E9B\u9009\u9879\u4EC5\u7528\u4E8E team_delegate\uFF0C\u8C03\u7528\u65F6\u7684\u660E\u786E\u9009\u62E9\u4F18\u5148\u3002\u672A\u6307\u5B9A\u6A21\u578B\u65F6\uFF0C\u5148\u7528 DSH \u7684\u5B50\u4EE3\u7406\u9ED8\u8BA4\u6A21\u578B\uFF0C\u672A\u914D\u7F6E\u65F6\u6CBF\u7528\u7236\u6A21\u578B\u3002": "These options apply to team_delegate. Explicit choices take priority. Otherwise DSH uses the default subagent model or, if unset, the parent model.",
   "\u5B50\u4EE3\u7406\u6A21\u578B": "Subagent model",
   "\u5B50\u4EE3\u7406\u63A8\u7406\u5F3A\u5EA6": "Subagent reasoning effort",
   "\u5B50\u4EE3\u7406 Agent preset": "Subagent Agent preset",
   "\u4FDD\u5B58\u5B50\u4EE3\u7406\u9ED8\u8BA4\u503C": "Save subagent defaults",
-  "\u6388\u6743\u8303\u56F4\u53D6\u81EA\u8BE5\u4F1A\u8BDD\u521B\u5EFA\u65F6\u7684\u539F\u751F\u7B56\u7565\u3002\u9ED8\u8BA4\u503C\u4E0D\u4F1A\u6269\u5927\u5141\u8BB8\u6A21\u578B\u6216 preset \u7684\u8303\u56F4\u3002": "Authorization follows the native policy recorded when this session was created. Defaults cannot expand allowed models or presets.",
+  "\u6BCF\u6B21\u59D4\u6D3E\u90FD\u6309 DSH \u5F53\u524D\u6388\u6743\u6821\u9A8C\u6A21\u578B\u548C\u9884\u8BBE\u3002": "DSH checks current model and preset permissions on each delegation.",
   "\u4EC5\u7236\u4F1A\u8BDD\u5F53\u524D\u6A21\u578B": "Only the parent conversation\u2019s current model",
   "\u539F\u751F\u8BBE\u7F6E\u5DF2\u5728\u5176\u4ED6\u4F4D\u7F6E\u4FEE\u6539\uFF0C\u8BF7\u653E\u5F03\u8349\u7A3F\u540E\u91CD\u8BFB": "Native settings changed elsewhere. Discard this draft to reload.",
   "\u539F\u751F\u8BBE\u7F6E\u5DF2\u53D8\u5316\uFF0C\u8BF7\u5237\u65B0\u540E\u91CD\u8BD5": "Native settings changed. Refresh and retry.",
   "\u539F\u751F\u5B50\u4EE3\u7406\u6A21\u578B\u6388\u6743": "Native subagent model authorization",
   "\u539F\u751F\u59D4\u6D3E\u4E0A\u9650": "Native delegation limits",
   "\u6B64\u5BBF\u4E3B\u672A\u63D0\u4F9B\u5BF9\u5E94\u7684\u539F\u751F\u8BBE\u7F6E": "This host does not provide these native settings",
-  "\u5141\u8BB8\u65B0\u4F1A\u8BDD\u9009\u62E9\u5176\u4ED6\u5B50\u4EE3\u7406\u6A21\u578B": "Allow new sessions to choose other subagent models",
+  "\u5141\u8BB8\u9009\u62E9\u5176\u4ED6\u5B50\u4EE3\u7406\u6A21\u578B": "Allow selection of other subagent models",
   "\u5141\u8BB8\u7684\u5B50\u4EE3\u7406\u6A21\u578B": "Allowed subagent models",
   "\u641C\u7D22\u6A21\u578B": "Search models",
-  "\u539F\u751F\u8BBE\u7F6E\u53EA\u5F71\u54CD\u65B0\u5EFA\u6839\u4F1A\u8BDD\uFF1B\u5DF2\u6709\u4F1A\u8BDD\u4FDD\u7559\u539F\u6388\u6743\u3002\u5173\u95ED\u65F6\u9ED8\u8BA4\u8DDF\u968F\u672C\u5BF9\u8BDD\u6A21\u578B\u3002": "Native settings apply to new root sessions. Existing sessions retain their authorization. When disabled, the default follows this conversation\u2019s model.",
+  "\u9ED8\u8BA4\u6A21\u578B\u548C\u7236\u6A21\u578B\u6388\u6743\u7531 DSH \u539F\u751F\u8BBE\u7F6E\u7BA1\u7406\uFF0C\u5728\u8FD9\u91CC\u4FDD\u5B58\u4F1A\u4FDD\u7559\u8FD9\u4E24\u9879\u8BBE\u7F6E\u3002": "DSH manages the default model and parent model access. Saving here preserves both settings.",
+  "\u5F53\u524D\u914D\u7F6E\u9700\u8981\u81F3\u5C11\u9009\u62E9\u4E00\u4E2A\u5B50\u4EE3\u7406\u6A21\u578B\u3002": "This profile requires at least one subagent model.",
   "\u4FDD\u5B58\u539F\u751F\u8BBE\u7F6E": "Save native settings",
   "\u653E\u5F03\u8349\u7A3F": "Discard draft",
   "\u539F\u751F\u4EE3\u7406\u8BBE\u7F6E": "Native agent settings",
@@ -1969,6 +1978,161 @@ function messageText(value) {
   return text;
 }
 
+// src/client/ui.tsx
+var import_jsx_runtime = require("react/jsx-runtime");
+function Help({ text, label: label2 }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_dsh_client_ui_primitives.Tooltip, { label: text, delayMs: 550, focusDelayMs: 200, side: "bottom", portal: true, maxWidth: 360, openOnClick: true, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_dsh_client_ui_primitives.Button, { size: "sm", className: "td-help", "aria-label": label2 ?? tr("\u8BF4\u660E"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_dsh_client_ui_primitives.IconInfoOutlineRegular, { size: 14 }) }) });
+}
+function SectionTitle({ title, hint, actions }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "td-section-title", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: title }),
+    hint && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Help, { text: hint, label: title + " \xB7 " + tr("\u8BF4\u660E") }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "td-section-actions", children: actions })
+  ] });
+}
+function Notice({ text, onDone }) {
+  const [done, setDone] = (0, import_react.useState)(false);
+  return done || !text ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_dsh_client_ui_primitives.Toast, { text, holdMs: 4500, onDone: () => {
+    setDone(true);
+    onDone?.();
+  } });
+}
+
+// src/client/PersonaBinding.tsx
+var import_react2 = require("react");
+var import_dsh_client_ui_primitives2 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_jsx_runtime2 = require("react/jsx-runtime");
+var available = false;
+var observers = /* @__PURE__ */ new Set();
+var subscribe = (notify) => {
+  observers.add(notify);
+  return () => {
+    observers.delete(notify);
+  };
+};
+var snapshot = () => available;
+function setPersonaAvailability(next) {
+  if (next === available) return;
+  available = next;
+  for (const notify of observers) notify();
+}
+function useSoul(sessionId) {
+  const installed = (0, import_react2.useSyncExternalStore)(subscribe, snapshot);
+  const [view, setView] = (0, import_react2.useState)(), [error, setError] = (0, import_react2.useState)(""), [missing, setMissing] = (0, import_react2.useState)(false);
+  (0, import_react2.useEffect)(() => {
+    if (!installed) {
+      setView(void 0);
+      setMissing(true);
+      return;
+    }
+    const controller = new AbortController();
+    let disposed = false;
+    setView(void 0);
+    setError("");
+    setMissing(false);
+    const load = async () => {
+      if (disposed || document.hidden) return;
+      try {
+        const res = await fetch("/private-soul/v2/state?compact=1" + (sessionId ? "&sessionId=" + encodeURIComponent(sessionId) : ""), { signal: controller.signal, cache: "no-store" });
+        if (res.status === 404) {
+          setMissing(true);
+          return;
+        }
+        if (!res.ok) throw Error(tr("\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u4EBA\u8BBE\u7ED1\u5B9A"));
+        const next = await res.json();
+        if (!Array.isArray(next.personas) || typeof next.revision !== "number") throw Error(tr("\u4EBA\u8BBE\u63A5\u53E3\u7248\u672C\u4E0D\u517C\u5BB9"));
+        if (!disposed) {
+          setView((old) => !old || next.revision >= old.revision ? next : old);
+          setMissing(false);
+          setError("");
+        }
+      } catch (e) {
+        if (!controller.signal.aborted) setError(String(e));
+      }
+    };
+    const changed2 = () => {
+      void load();
+    };
+    changed2();
+    const timer = setInterval(changed2, 3e3);
+    window.addEventListener("private-soul-library-changed", changed2);
+    return () => {
+      disposed = true;
+      controller.abort();
+      clearInterval(timer);
+      window.removeEventListener("private-soul-library-changed", changed2);
+    };
+  }, [sessionId, installed]);
+  return { view, setView, error, setError, missing: !installed || missing };
+}
+function Choice({ label: label2, rule, view, children = false, template = false, busy, onChange }) {
+  const [open, setOpen] = (0, import_react2.useState)(false), value = rule?.mode === "persona" ? rule.personaId : rule?.mode ?? "follow";
+  const rows = [{ value: "follow", label: tr(template ? "\u4E0D\u6307\u5B9A\uFF0C\u6CBF\u7528\u7075\u9B42\u89C4\u5219" : "\u8DDF\u968F\u7075\u9B42\u63D2\u4EF6\u89C4\u5219") }, { value: "none", label: tr("\u4E0D\u4F7F\u7528\u4EBA\u8BBE") }, ...children ? [{ value: "parent", label: tr("\u590D\u7528\u6D3E\u51FA\u8005\u4EBA\u8BBE") }] : [], ...view.personas.map((p) => ({ value: p.id, label: p.name }))];
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "td-native-field", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("label", { children: label2 }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_dsh_client_ui_primitives2.Menu, { open, onClose: () => setOpen(false), selectedId: value, onSelect: (id) => {
+      onChange(["follow", "none", "parent"].includes(id) ? { mode: id } : { mode: "persona", personaId: id });
+      setOpen(false);
+    }, portal: true, minWidthFromAnchor: true, dense: true, items: rows.map((row) => ({ id: row.value, label: row.label })), anchor: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_dsh_client_ui_primitives2.Button, { className: "td-select-trigger", variant: "outline", disabled: busy, "aria-label": label2, "aria-haspopup": "menu", "aria-expanded": open, onClick: () => setOpen((v) => !v), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: rows.find((r) => r.value === value)?.label ?? tr("\u4EBA\u8BBE\u5DF2\u5931\u6548") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_dsh_client_ui_primitives2.IconChevronDownOutlineRegular, { size: 12 })
+    ] }) })
+  ] });
+}
+function PresetPersona({ value, onChange }) {
+  const { view, missing, error } = useSoul();
+  if (missing) return null;
+  if (!view) return error ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { role: "alert", children: messageText(error) }) : null;
+  const change = (key, rule) => {
+    const next = { ...value };
+    if (rule.mode === "follow") delete next[key];
+    else next[key] = rule;
+    onChange(next);
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "td-preset-soul", "data-preset-soul": "", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(SectionTitle, { title: tr("\u4EBA\u8BBE\u9884\u8BBE"), hint: tr("\u53EA\u4FDD\u5B58\u4EBA\u8BBE\u5F15\u7528\uFF0C\u4E0D\u5305\u542B\u4EBA\u683C\u6587\u672C\u6216\u8BB0\u5FC6\u3002\u5E94\u7528\u65F6\u4F18\u5148\u91C7\u7528\u660E\u786E\u9009\u62E9\uFF1B\u672A\u6307\u5B9A\u5219\u4FDD\u7559\u7075\u9B42\u63D2\u4EF6\u539F\u89C4\u5219\u3002\u4E4B\u540E\u53EF\u9010\u4F1A\u8BDD\u4FEE\u6539\uFF0C\u5B50\u4EE3\u7406\u89C4\u5219\u53EA\u5F71\u54CD\u540E\u7EED\u521B\u5EFA\u7684\u5B50\u4EE3\u7406\u3002") }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Choice, { template: true, label: tr("\u6210\u5458\u4EBA\u8BBE"), rule: value?.persona, view, onChange: (r) => change("persona", r) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Choice, { template: true, children: true, label: tr("\u5B50\u4EE3\u7406\u4EBA\u8BBE"), rule: value?.children, view, onChange: (r) => change("children", r) }),
+    !view.enabled && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: tr("\u79C1\u4EBA\u7075\u9B42\u5C1A\u672A\u542F\u7528") })
+  ] });
+}
+function PersonaBinding({ sessionId }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(SessionPersonaBinding, { sessionId }, sessionId);
+}
+function SessionPersonaBinding({ sessionId }) {
+  const { view, setView, error, setError, missing } = useSoul(sessionId), [busy, setBusy] = (0, import_react2.useState)(false);
+  if (missing) return null;
+  async function save(target, rule) {
+    if (!view) return;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/private-soul/v2/action", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "rule-set", sessionId, expectedRevision: view.revision, data: { scope: "session", id: sessionId, target, rule } }) });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error);
+      setView(result.view);
+      window.dispatchEvent(new Event("private-soul-library-changed"));
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  const effective = view?.effective?.status === "missing" ? tr("\u4EBA\u8BBE\u5DF2\u5931\u6548") : view?.personas.find((p) => p.id === view.effective?.personaId)?.name ?? tr("\u4E0D\u4F7F\u7528\u4EBA\u8BBE");
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "td-session-soul", "data-session-soul": "", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(SectionTitle, { title: tr("\u672C\u4F1A\u8BDD\u4EBA\u8BBE"), hint: tr("\u4E0E\u7075\u9B42\u63D2\u4EF6\u4F7F\u7528\u540C\u4E00\u4EFD\u4F1A\u8BDD\u89C4\u5219\uFF1B\u4FEE\u6539\u5728\u4E0B\u4E00\u6B21\u8BF7\u6C42\u751F\u6548\uFF0C\u4E0D\u6539\u5199\u5DF2\u6D3E\u51FA\u7684\u5B50\u4EE3\u7406\u3002") }),
+    view && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Choice, { label: tr("\u6210\u5458\u4EBA\u8BBE"), rule: view.selection, view, busy, onChange: (r) => void save("persona", r) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Choice, { children: true, label: tr("\u5B50\u4EE3\u7406\u4EBA\u8BBE"), rule: view.children?.selection, view, busy, onChange: (r) => void save("children", r) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: view.enabled ? effective : tr("\u79C1\u4EBA\u7075\u9B42\u5C1A\u672A\u542F\u7528") })
+    ] }),
+    error && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { role: "alert", children: messageText(error) })
+  ] });
+}
+
+// src/client/index.tsx
+var import_dsh_client_ui_primitives30 = require("@deepseek-ai/dsh-client-ui-primitives");
+
 // src/client/member-actions.ts
 function confirmDetach(title) {
   return window.confirm(tr("\u5C06\u300C{p0}\u300D\u89E3\u9664\u7ED1\u5B9A\u5E76\u4FDD\u7559\u4E3A\u666E\u901A\u4F1A\u8BDD\uFF1F", { p0: title }));
@@ -2041,31 +2205,7 @@ var draftGuard = new DraftGuard();
 // src/client/index.tsx
 var import_dsh_client_store2 = require("@deepseek-ai/dsh-client-store");
 var import_dsh_client_ui_primitives31 = require("@deepseek-ai/dsh-client-ui-primitives");
-
-// src/client/ui.tsx
-var import_react = require("react");
-var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_jsx_runtime = require("react/jsx-runtime");
-function Help({ text, label: label2 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_dsh_client_ui_primitives.Tooltip, { label: text, delayMs: 550, focusDelayMs: 200, side: "bottom", portal: true, maxWidth: 360, openOnClick: true, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_dsh_client_ui_primitives.Button, { size: "sm", className: "td-help", "aria-label": label2 ?? tr("\u8BF4\u660E"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_dsh_client_ui_primitives.IconInfoOutlineRegular, { size: 14 }) }) });
-}
-function SectionTitle({ title, hint, actions }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "td-section-title", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: title }),
-    hint && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Help, { text: hint, label: title + " \xB7 " + tr("\u8BF4\u660E") }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "td-section-actions", children: actions })
-  ] });
-}
-function Notice({ text, onDone }) {
-  const [done, setDone] = (0, import_react.useState)(false);
-  return done || !text ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_dsh_client_ui_primitives.Toast, { text, holdMs: 4500, onDone: () => {
-    setDone(true);
-    onDone?.();
-  } });
-}
-
-// src/client/index.tsx
-var import_react30 = require("react");
+var import_react31 = require("react");
 
 // src/client/feedback.ts
 var TeamFeedback = class {
@@ -2132,8 +2272,8 @@ function incidentSettings(member, supervisor) {
 }
 
 // src/client/BlockedRequests.tsx
-var import_react2 = require("react");
-var import_jsx_runtime2 = require("react/jsx-runtime");
+var import_react3 = require("react");
+var import_jsx_runtime3 = require("react/jsx-runtime");
 function blockedRows({ team, messages, sender }) {
   const requester = sender && team.members.find((m) => m.sessionId === sender);
   if (sender && (!requester || !incidentSettings(requester, incidentSupervisor(team)).notifyOwn)) return [];
@@ -2162,12 +2302,12 @@ function blockedRows({ team, messages, sender }) {
 }
 function BlockedRequests(inputs) {
   const rows = blockedRows(inputs);
-  return rows.length ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "td-blocked-requests", role: "status", children: rows.map(
-    (row) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: row.heading }),
+  return rows.length ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "td-blocked-requests", role: "status", children: rows.map(
+    (row) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: row.heading }),
       " \xB7 ",
       row.reason,
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { title: row.text, children: row.text.trim().split("\n", 1)[0] })
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { title: row.text, children: row.text.trim().split("\n", 1)[0] })
     ] }, row.id)
   ) }) : null;
 }
@@ -2175,9 +2315,9 @@ function BlockedRequestNotice(props) {
   const team = props.useTeamDesk((s) => s.state.teams.find((t) => t.id === s.activeTeam));
   const sender = props.useTeamDesk((s) => s.activeSession);
   const messages = props.useTeamDesk((s) => s.state.messages);
-  const rows = (0, import_react2.useMemo)(() => team && !team.paused ? blockedRows({ team, sender, messages }) : [], [team, sender, messages]);
-  const seen = (0, import_react2.useRef)(/* @__PURE__ */ new Map());
-  (0, import_react2.useEffect)(() => {
+  const rows = (0, import_react3.useMemo)(() => team && !team.paused ? blockedRows({ team, sender, messages }) : [], [team, sender, messages]);
+  const seen = (0, import_react3.useRef)(/* @__PURE__ */ new Map());
+  (0, import_react3.useEffect)(() => {
     props.feedback.focusMember(sender);
     if (!team || team.paused || !sender) return;
     const scope = team.id + "/" + sender, previous = seen.current.get(scope);
@@ -2292,7 +2432,7 @@ function paneTitle(title, role, hint) {
 }
 
 // src/client/TeamSessionSection.tsx
-var import_jsx_runtime3 = require("react/jsx-runtime");
+var import_jsx_runtime4 = require("react/jsx-runtime");
 function TeamSessionSection(props) {
   const team = props.useTeamDesk((s) => s.state.teams.find((t) => t.members.some((m) => m.sessionId === props.memberOwner(props.sessionId))));
   const hints = props.useTeamDesk((s) => s.titleHints);
@@ -2308,29 +2448,29 @@ function TeamSessionSection(props) {
     return sessions.projectionsBySession[parent]?.values.subagentCatalog?.map((child) => {
       const mode = child.mode;
       const name = sessions.byId[child.id]?.title || "label" in child && child.label || "name" in child && child.name || child.id;
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("li", { children: mode === "external" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: name }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: () => open(root, { parentSessionId: parent, childSessionId: child.id, mode }), children: name }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ul", { children: branch(child.id, root, seen) })
+      return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("li", { children: mode === "external" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: name }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => open(root, { parentSessionId: parent, childSessionId: child.id, mode }), children: name }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { children: branch(child.id, root, seen) })
       ] }) }, child.id);
     });
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ul", { className: "td-panel-members", children: team.members.filter((m) => m.active !== false).map((member) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { className: "td-panel-members", children: team.members.filter((m) => m.active !== false).map((member) => {
     const id = member.sessionId;
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", onClick: () => open(id, id), children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("li", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", onClick: () => open(id, id), children: [
         paneTitle(sessions.byId[id]?.title, member.label, hints?.[id]),
-        team.hidden.includes(id) && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { children: [
+        team.hidden.includes(id) && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("small", { children: [
           " \xB7 ",
           tr("\u7A97\u683C\u5DF2\u5173\u95ED")
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ul", { children: branch(id, id, /* @__PURE__ */ new Set()) })
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { children: branch(id, id, /* @__PURE__ */ new Set()) })
     ] }, id);
   }) });
 }
 
 // src/client/DockDividers.tsx
-var import_react3 = require("react");
+var import_react4 = require("react");
 
 // src/domain/docking.ts
 function dockIds(node) {
@@ -2531,14 +2671,14 @@ function dockHandles(tree, stored = tree) {
 }
 
 // src/client/DockDividers.tsx
-var import_jsx_runtime4 = require("react/jsx-runtime");
+var import_jsx_runtime5 = require("react/jsx-runtime");
 function position(h, r, ratio) {
   return h.axis === "x" ? { left: h.rect.x + h.rect.width * ratio / 100 + "%", top: r.y + "%", height: r.height + "%" } : { top: h.rect.y + h.rect.height * ratio / 100 + "%", left: r.x + "%", width: r.width + "%" };
 }
 function DockDividers({ tree, stored, width, height, preview, commit }) {
-  const plans = (0, import_react3.useMemo)(() => dockHandles(tree, stored), [tree, stored]);
-  const [hover, setHover] = (0, import_react3.useState)("");
-  const gesture = (0, import_react3.useRef)(void 0);
+  const plans = (0, import_react4.useMemo)(() => dockHandles(tree, stored), [tree, stored]);
+  const [hover, setHover] = (0, import_react4.useState)("");
+  const gesture = (0, import_react4.useRef)(void 0);
   const active = gesture.current, handles = active?.handles ?? plans;
   const highlighted = active?.handle ?? handles.find((h) => h.key === hover);
   function cancel() {
@@ -2548,7 +2688,7 @@ function DockDividers({ tree, stored, width, height, preview, commit }) {
       setHover("");
     }
   }
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     const key = (e) => {
       if (e.key === "Escape") cancel();
     };
@@ -2564,10 +2704,10 @@ function DockDividers({ tree, stored, width, height, preview, commit }) {
     g.last = resizeIntent(g.base, h.path, ratio, bounds.width, bounds.height);
     preview(g.last);
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
     handles.map((h) => {
       const title = tr(h.axis === "x" ? "\u8C03\u6574\u5217\u5BBD" : "\u8C03\u6574\u884C\u9AD8") + (h.scope === "whole" ? "" : " \xB7 " + tr(h.scope === "local" ? "\u76F8\u90BB\u7A97\u683C" : "\u6574\u6761\u5206\u9694\u7EBF"));
-      return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
         "div",
         {
           role: "separator",
@@ -2613,274 +2753,13 @@ function DockDividers({ tree, stored, width, height, preview, commit }) {
         h.key
       );
     }),
-    highlighted && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { "aria-hidden": "true", className: "td-divider-highlight td-dock-divider-" + highlighted.axis, style: position(highlighted, highlighted.rect, active?.last?.ratio ?? highlighted.ratio) })
+    highlighted && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { "aria-hidden": "true", className: "td-divider-highlight td-dock-divider-" + highlighted.axis, style: position(highlighted, highlighted.rect, active?.last?.ratio ?? highlighted.ratio) })
   ] });
 }
 
-// src/client/history-paint.ts
-var foldedHistorySelector = ':is([data-chat-group-key],[data-chat-node-key][data-turn-process-member])[hidden="until-found"]:not([hidden="until-found"] *):not([data-chat-motion]):not([data-chat-motion="collapse"] *):not([data-chat-motion="reveal"] *)';
-function observeHistoryRows(surface) {
-  if (!CSS.supports("content-visibility", "auto") || !CSS.supports("contain-intrinsic-block-size", "auto 1px")) return () => {
-  };
-  const selector = "[data-chat-node-key]";
-  const measured = /* @__PURE__ */ new Set();
-  const scrollerSelector = "[data-conversation-scroll]";
-  const observedScrollers = /* @__PURE__ */ new Set();
-  const release = (row) => {
-    if (!measured.delete(row)) return;
-    row.classList.remove("td-history-sized");
-    row.style.removeProperty("contain-intrinsic-block-size");
-  };
-  const visibility = new IntersectionObserver((entries) => {
-    for (const entry of entries) if (entry.isIntersecting && entry.target instanceof HTMLElement) {
-      visibility.unobserve(entry.target);
-      release(entry.target);
-    }
-  });
-  let foldedRows = [];
-  let foldedDirty = true;
-  const getFoldedRows = () => {
-    if (foldedDirty) {
-      const next = new Set(surface.querySelectorAll(".td-native " + foldedHistorySelector));
-      for (const row of foldedRows) if (!next.has(row)) row.removeAttribute("data-td-folded-root");
-      for (const row of next) if (!row.hasAttribute("data-td-folded-root")) row.setAttribute("data-td-folded-root", "");
-      foldedRows = [...next];
-      foldedDirty = false;
-    }
-    return foldedRows;
-  };
-  let resizedSinceMeasure = true;
-  let timer;
-  let measurementFrame = 0;
-  const cancelMeasurement = () => {
-    clearTimeout(timer);
-    cancelAnimationFrame(measurementFrame);
-  };
-  const refresh = () => {
-    const remeasure = resizedSinceMeasure;
-    for (const row of measured) if (!surface.contains(row)) {
-      visibility.unobserve(row);
-      release(row);
-    }
-    for (const old of observedScrollers) if (!surface.contains(old)) {
-      resized.unobserve(old);
-      observedScrollers.delete(old);
-    }
-    const scrollers = Array.from(surface.querySelectorAll(scrollerSelector));
-    getFoldedRows();
-    let index = 0;
-    const measurePane = () => {
-      while (index < scrollers.length) {
-        const scroller = scrollers[index++];
-        if (!surface.contains(scroller)) continue;
-        if (!observedScrollers.has(scroller)) {
-          resized.observe(scroller);
-          observedScrollers.add(scroller);
-        }
-        const rows = scroller.querySelectorAll(selector);
-        if (!rows.length || !scroller.clientHeight) continue;
-        if (remeasure) {
-          for (const row of rows) if (measured.has(row)) {
-            visibility.unobserve(row);
-            release(row);
-          }
-        }
-        const view = scroller.getBoundingClientRect();
-        const sizes = [];
-        for (const row of rows) {
-          if (measured.has(row) || row.style.containIntrinsicBlockSize || row.closest("[hidden], [data-chat-motion]:not([data-chat-flow]), [data-streaming]") || row.matches(":focus-within") || row.querySelector('[data-streaming], [data-chat-motion="collapse"], [data-chat-motion="reveal"]')) continue;
-          const rect = row.getBoundingClientRect();
-          if (rect.height && (rect.bottom < view.top - 96 || rect.top > view.bottom + 96)) sizes.push([row, rect.height]);
-        }
-        for (const [row, height] of sizes) {
-          measured.add(row);
-          row.style.containIntrinsicBlockSize = "auto " + height + "px";
-          row.classList.add("td-history-sized");
-          visibility.observe(row);
-        }
-        break;
-      }
-      if (index === scrollers.length) resizedSinceMeasure = false;
-      else measurementFrame = requestAnimationFrame(measurePane);
-    };
-    measurePane();
-  };
-  const schedule = () => {
-    if (sidebar.active()) return;
-    cancelMeasurement();
-    timer = setTimeout(refresh, 350);
-  };
-  const sidebar = trackSidebarTransitions(surface, () => [...getFoldedRows(), ...measured], cancelMeasurement, () => {
-    resizedSinceMeasure = true;
-    schedule();
-  });
-  const resized = new ResizeObserver(() => {
-    resizedSinceMeasure = true;
-    sidebar.noteResize();
-    schedule();
-  });
-  resized.observe(surface);
-  const mutations = new MutationObserver((records) => {
-    let relevant = false;
-    for (const { target, addedNodes, removedNodes } of records) {
-      const element = target instanceof Element ? target : target.parentElement;
-      if (!element?.closest(scrollerSelector)) {
-        const changed2 = [...addedNodes, ...removedNodes];
-        if (changed2.some((node) => node instanceof Element && (node.matches(scrollerSelector) || node.querySelector(scrollerSelector)))) relevant = true;
-        continue;
-      }
-      relevant = true;
-      const row = element.closest(selector);
-      if (row) {
-        visibility.unobserve(row);
-        release(row);
-      }
-    }
-    if (relevant) {
-      if (records.some((record4) => record4.type !== "characterData")) foldedDirty = true;
-      schedule();
-    }
-  });
-  mutations.observe(surface, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-chat-motion", "data-streaming"] });
-  surface.addEventListener("scrollend", schedule, true);
-  schedule();
-  return () => {
-    sidebar.stop();
-    for (const row of foldedRows) row.removeAttribute("data-td-folded-root");
-    mutations.disconnect();
-    resized.disconnect();
-    visibility.disconnect();
-    surface.removeEventListener("scrollend", schedule, true);
-    cancelMeasurement();
-    measured.forEach(release);
-  };
-}
-function trackSidebarTransitions(surface, getDeferredRows, onStart, onSettled) {
-  const moving = /* @__PURE__ */ new Set();
-  const shell = surface.closest('[style*="grid-template-columns"]');
-  surface.setAttribute("data-td-history-managed", "");
-  const arm = () => surface.toggleAttribute("data-td-sidebar-ready", !!shell && !shell.hasAttribute("data-animating"));
-  const shellObserver = new MutationObserver(() => {
-    if (!shell?.hasAttribute("data-animating")) arm();
-  });
-  if (shell) shellObserver.observe(shell, { attributes: true, attributeFilter: ["data-animating"] });
-  arm();
-  let interrupted = false;
-  let frame = 0;
-  let lastFrame = 0;
-  let sampleCount = 0;
-  let sampleMs = 0;
-  let pending = [];
-  let released = 0;
-  const clear = () => {
-    cancelAnimationFrame(frame);
-    surface.removeAttribute("data-td-measured-paused");
-    surface.removeAttribute("data-td-restoring");
-    surface.removeAttribute("data-td-sidebar-moving");
-    for (let i = 0; i < released; i++) pending[i].removeAttribute("data-td-restored");
-    pending = [];
-    released = 0;
-  };
-  const noteResize = () => {
-    if (!moving.size) return;
-    const now = performance.now();
-    if (lastFrame) {
-      const elapsed = now - lastFrame;
-      sampleCount++;
-      sampleMs += elapsed;
-    }
-    lastFrame = now;
-  };
-  const startRestore = (frameMs) => {
-    pending = getDeferredRows();
-    if (pending.length < 40) {
-      clear();
-      return;
-    }
-    surface.setAttribute("data-td-restoring", "");
-    surface.removeAttribute("data-td-measured-paused");
-    if (shell?.hasAttribute("data-animating")) surface.removeAttribute("data-td-sidebar-ready");
-    surface.removeAttribute("data-td-sidebar-moving");
-    const minimum = Math.ceil(pending.length / 10);
-    let count = Math.ceil(pending.length / Math.max(4, Math.min(10, frameMs / 5)));
-    let previous = 0;
-    const releaseBatch = (now) => {
-      if (previous) {
-        const elapsed = Math.max(1, now - previous);
-        count = Math.max(minimum, Math.min(pending.length, Math.round(count * Math.min(1.5, 24 / elapsed))));
-      }
-      previous = now;
-      const end = Math.min(pending.length, released + count);
-      if (end === pending.length) {
-        clear();
-        return;
-      }
-      for (; released < end; released++) pending[released].setAttribute("data-td-restored", "");
-      frame = requestAnimationFrame(releaseBatch);
-    };
-    frame = requestAnimationFrame(releaseBatch);
-  };
-  const track = (event) => {
-    const target = event.target;
-    if (event.propertyName !== "grid-template-columns" || !(target instanceof HTMLElement) || !target.contains(surface)) return;
-    if (event.type === "transitionrun") {
-      if (!moving.size) {
-        const alreadyInterrupted = !!shell?.hasAttribute("data-animating") && !surface.hasAttribute("data-td-sidebar-ready");
-        clear();
-        interrupted = alreadyInterrupted;
-        sampleCount = sampleMs = lastFrame = 0;
-        onStart();
-        if (!interrupted) frame = requestAnimationFrame(() => {
-          if (moving.size && !interrupted) surface.setAttribute("data-td-measured-paused", "");
-        });
-        surface.toggleAttribute("data-td-sidebar-moving", !interrupted && !shell?.hasAttribute("data-animating"));
-      }
-      moving.add(target);
-      return;
-    }
-    if (!moving.delete(target) || moving.size) return;
-    cancelAnimationFrame(frame);
-    if (event.type === "transitionend" && !interrupted) startRestore(sampleCount ? sampleMs / sampleCount : 24);
-    else clear();
-    onSettled();
-  };
-  const interrupt = () => {
-    if (!moving.size && !pending.length && !shell?.hasAttribute("data-animating")) return;
-    surface.removeAttribute("data-td-sidebar-ready");
-    interrupted = true;
-    clear();
-    if (!moving.size && !shell?.hasAttribute("data-animating")) arm();
-  };
-  const onKey = (event) => {
-    if (["PageDown", "PageUp", "Home", "End", "ArrowUp", "ArrowDown", " "].includes(event.key) || event.key === "F3" || event.key === "/" || event.key === "'" || (event.ctrlKey || event.metaKey) && /^[fg]$/i.test(event.key)) interrupt();
-  };
-  const transitions = ["transitionrun", "transitionend", "transitioncancel"];
-  for (const name of transitions) document.addEventListener(name, track, true);
-  document.addEventListener("keydown", onKey, true);
-  document.addEventListener("beforematch", interrupt, true);
-  document.addEventListener("visibilitychange", interrupt, true);
-  surface.addEventListener("pointerdown", interrupt, true);
-  surface.addEventListener("focusin", interrupt, true);
-  surface.addEventListener("wheel", interrupt, { capture: true, passive: true });
-  const stop = () => {
-    for (const name of transitions) document.removeEventListener(name, track, true);
-    document.removeEventListener("keydown", onKey, true);
-    document.removeEventListener("beforematch", interrupt, true);
-    document.removeEventListener("visibilitychange", interrupt, true);
-    surface.removeEventListener("pointerdown", interrupt, true);
-    surface.removeEventListener("focusin", interrupt, true);
-    surface.removeEventListener("wheel", interrupt, true);
-    shellObserver.disconnect();
-    surface.removeAttribute("data-td-history-managed");
-    surface.removeAttribute("data-td-sidebar-ready");
-    clear();
-  };
-  return { noteResize, active: () => moving.size > 0, stop };
-}
-
 // src/client/Panel.tsx
-var import_react6 = require("react");
-var import_dsh_client_ui_primitives3 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react7 = require("react");
+var import_dsh_client_ui_primitives4 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // src/client/native-panes.ts
 var targetId = (target) => typeof target === "string" ? target : target.childSessionId;
@@ -2982,17 +2861,17 @@ function consumeDrag() {
 }
 
 // src/client/DockPreview.tsx
-var import_react4 = require("react");
-var import_jsx_runtime5 = require("react/jsx-runtime");
+var import_react5 = require("react");
+var import_jsx_runtime6 = require("react/jsx-runtime");
 function useDockPreview(tree, sessionId, displayedPane) {
-  const [preview, setPreview] = (0, import_react4.useState)();
-  const cache = (0, import_react4.useRef)(void 0);
+  const [preview, setPreview] = (0, import_react5.useState)();
+  const cache = (0, import_react5.useRef)(void 0);
   const treeKey = JSON.stringify(tree);
   function clear() {
     cache.current = void 0;
     setPreview(void 0);
   }
-  (0, import_react4.useEffect)(clear, [treeKey, sessionId, displayedPane]);
+  (0, import_react5.useEffect)(clear, [treeKey, sessionId, displayedPane]);
   function resolve(clientX, clientY, rect) {
     if (!sessionId || rect.width <= 0 || rect.height <= 0) return;
     const key = [treeKey, sessionId, displayedPane, rect.x, rect.y, rect.width, rect.height].join("|");
@@ -3014,7 +2893,7 @@ function label(plan) {
   return plan.kind === "pair" ? `${["left", "right"].includes(plan.zone) ? tr("\u5DE6\u53F3\u6392\u5217") : tr("\u4E0A\u4E0B\u6392\u5217")} \xB7 ${direction}` : tr("\u5728\u6B64\u7A97\u683C{p0}\u6DFB\u52A0", { p0: direction });
 }
 function SnapPreview({ plan, sessionId, showOthers }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_jsx_runtime5.Fragment, { children: Object.entries(plan.panes).filter(([id]) => showOthers || id === sessionId).map(([id, r]) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_jsx_runtime6.Fragment, { children: Object.entries(plan.panes).filter(([id]) => showOthers || id === sessionId).map(([id, r]) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
     "div",
     {
       className: "td-snap-preview",
@@ -3023,7 +2902,7 @@ function SnapPreview({ plan, sessionId, showOthers }) {
       "data-snap-zone": plan.zone,
       "data-snap-kind": plan.kind,
       style: { left: r.x + "%", top: r.y + "%", width: r.width + "%", height: r.height + "%" },
-      children: id === sessionId && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: label(plan) })
+      children: id === sessionId && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: label(plan) })
     },
     [r.x, r.y, r.width, r.height].join(":")
   )) });
@@ -3115,19 +2994,19 @@ function trackSharedHeader(placeholder, surface, active, onHeight) {
 }
 
 // src/client/PanePanelButton.tsx
-var import_react5 = require("react");
-var import_dsh_client_ui_primitives2 = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_jsx_runtime6 = require("react/jsx-runtime");
+var import_react6 = require("react");
+var import_dsh_client_ui_primitives3 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_jsx_runtime7 = require("react/jsx-runtime");
 function PanePanelButton({ panel, id, focus: focus2 }) {
   const { dockable, visibility } = panel.hooks;
-  const fits = (0, import_react5.useSyncExternalStore)(dockable.subscribe, () => dockable.getSnapshot().get(id));
-  const shown = (0, import_react5.useSyncExternalStore)(visibility.subscribe, () => {
+  const fits = (0, import_react6.useSyncExternalStore)(dockable.subscribe, () => dockable.getSnapshot().get(id));
+  const shown = (0, import_react6.useSyncExternalStore)(visibility.subscribe, () => {
     const view = visibility.getSnapshot();
     return fits === true ? view.pinned : view.overlay === id;
   });
-  const label2 = tr(shown ? "\u9690\u85CF\u4F1A\u8BDD\u9762\u677F" : "\u663E\u793A\u4F1A\u8BDD\u9762\u677F");
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-    import_dsh_client_ui_primitives2.Button,
+  const label2 = tr(fits === void 0 ? "\u8FDB\u5165\u5BF9\u8BDD\u540E\u53EF\u663E\u793A\u4F1A\u8BDD\u9762\u677F" : shown ? "\u9690\u85CF\u4F1A\u8BDD\u9762\u677F" : "\u663E\u793A\u4F1A\u8BDD\u9762\u677F");
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+    import_dsh_client_ui_primitives3.Button,
     {
       size: "sm",
       className: "td-pane-icon td-pane-panel-toggle",
@@ -3145,16 +3024,20 @@ function PanePanelButton({ panel, id, focus: focus2 }) {
         focus2();
         panel.toggle(id);
       },
-      children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_dsh_client_ui_primitives2.IconFlatListOutlineRegular, { size: 14 })
+      children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_dsh_client_ui_primitives3.IconFlatListOutlineRegular, { size: 14 })
     }
   );
 }
 
 // src/client/Panel.tsx
-var import_jsx_runtime7 = require("react/jsx-runtime");
+var import_jsx_runtime8 = require("react/jsx-runtime");
 function EmbeddedPane(props) {
-  const headerMount = (0, import_react6.useRef)(null);
-  (0, import_react6.useLayoutEffect)(() => {
+  const [binding, setBinding] = (0, import_react7.useState)(!props.headerActive);
+  (0, import_react7.useLayoutEffect)(() => {
+    if (binding) setBinding(false);
+  }, [binding]);
+  const headerMount = (0, import_react7.useRef)(null);
+  (0, import_react7.useLayoutEffect)(() => {
     const mount = headerMount.current;
     if (!mount) return;
     const ready = () => {
@@ -3169,25 +3052,27 @@ function EmbeddedPane(props) {
     observer.observe(mount, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, [props.headerActive, props.hasSharedHeader]);
-  const session = props.useSession((s) => s);
   const hasContent = props.useConversation((s) => s.activeTargets.size > 0);
   const knownBlank = props.useSessions((s) => s.byId[props.sessionId]?.blank === true);
-  const blank2 = !hasContent && (session.blank || session.awaitingFirstTurn) && !session.running && !session.promptAttempted;
-  const hero = blank2 && (session.openState === "open" || knownBlank);
-  const phase = hero ? "hero" : blank2 && session.openState === "loading" ? "settling" : "active";
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "td-embedded-conversation", children: [
-    props.headerActive && props.hasSharedHeader && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { style: { display: "contents" }, ref: headerMount, children: props.renderFactorySlot("conversation.shared-header", {}) }),
+  const phase = props.useSession((s) => {
+    const blank2 = !hasContent && (s.blank || s.awaitingFirstTurn) && !s.running && !s.promptAttempted;
+    if (blank2 && (s.openState === "open" || knownBlank)) return "hero";
+    return blank2 && s.openState === "loading" ? "settling" : "active";
+  });
+  const hero = phase === "hero";
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "td-embedded-conversation", inert: binding && !props.headerActive, children: [
+    props.headerActive && props.hasSharedHeader && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { style: { display: "contents" }, ref: headerMount, children: props.renderFactorySlot("conversation.shared-header", {}) }),
     props.renderFactorySlot("conversation.content", { variant: "embedded", phase, hero, onWorkspaceSelected: props.openWorkspace })
   ] });
 }
 function Pane(props) {
-  return props.legacyFrame ? props.renderFactorySlot("conversation.frame", { sharedHeader: true, headerTarget: props.headerTarget, headerActive: props.headerActive }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EmbeddedPane, { ...props });
+  return props.legacyFrame ? props.renderFactorySlot("conversation.frame", { sharedHeader: true, headerTarget: props.headerTarget, headerActive: props.headerActive }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(EmbeddedPane, { ...props });
 }
 function BoundPane({ target, retain, focused, retainFocused, children, onUnavailable, feedback, teamId, memberId, title }) {
-  const unavailable2 = (0, import_react6.useRef)(onUnavailable);
+  const unavailable2 = (0, import_react7.useRef)(onUnavailable);
   unavailable2.current = onUnavailable;
-  const [ref, setRef] = (0, import_react6.useState)(), [error, setError] = (0, import_react6.useState)(""), [retry, setRetry] = (0, import_react6.useState)(0);
-  (0, import_react6.useEffect)(() => {
+  const [ref, setRef] = (0, import_react7.useState)(), [error, setError] = (0, import_react7.useState)(""), [retry, setRetry] = (0, import_react7.useState)(0);
+  (0, import_react7.useEffect)(() => {
     let retained, live = true, fellBack = false, unsubscribe = () => {
     };
     setError("");
@@ -3210,8 +3095,8 @@ function BoundPane({ target, retain, focused, retainFocused, children, onUnavail
       if (!live) return;
       const changed2 = () => {
         if (!live || fellBack) return;
-        const snapshot = binding.session.getSnapshot();
-        if (typeof target !== "string" && (snapshot.removed || missingNativeTarget(snapshot.openError))) {
+        const snapshot2 = binding.session.getSnapshot();
+        if (typeof target !== "string" && (snapshot2.removed || missingNativeTarget(snapshot2.openError))) {
           fellBack = true;
           unavailable2.current?.();
         } else setRef(acquired);
@@ -3226,38 +3111,42 @@ function BoundPane({ target, retain, focused, retainFocused, children, onUnavail
     };
   }, [JSON.stringify(target), retain, retry]);
   const targetKey = JSON.stringify(target);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (!focused || !ref || targetId(target) !== ref.sessionId) return;
     const viewed = retainFocused(target);
     void viewed.ready.catch(() => {
     });
     return () => viewed.release();
   }, [focused, ref, targetKey, retainFocused]);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (!error) return;
     return feedback.register({ teamId, key: "retry/" + memberId, text: title + " \xB7 " + messageText(error), label: tr("\u91CD\u65B0\u8F7D\u5165\u4F1A\u8BDD"), apply: () => setRetry((x) => x + 1) });
   }, [feedback, teamId, memberId, title, error]);
   if (error) return null;
-  return ref ? children(ref) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "td-empty", role: "status", children: tr("\u6B63\u5728\u52A0\u8F7D\u4F1A\u8BDD\u2026") });
+  return ref ? children(ref) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "td-empty", role: "status", children: tr("\u6B63\u5728\u52A0\u8F7D\u4F1A\u8BDD\u2026") });
 }
 var percent = (r) => ({ left: r.x + "%", top: r.y + "%", width: r.width + "%", height: r.height + "%" });
 function Panel(props) {
   const team = props.useTeamDesk((s) => s.state.teams.find((t) => t.id === s.activeTeam));
   const feedback = props.feedback;
   const nativePanel = props.useTeamDesk((s) => s.nativePanel);
-  const editorActions = (0, import_react6.useSyncExternalStore)(feedback.subscribe, feedback.editorActions);
+  const editorActions = (0, import_react7.useSyncExternalStore)(feedback.subscribe, feedback.editorActions);
   const activeSession = props.useTeamDesk((s) => s.activeSession), maximized = props.useTeamDesk((s) => s.maximized), nativeTargets = props.useTeamDesk((s) => s.nativeTargets);
   const frame = props.useTeamDesk((s) => s.frame), showFocusIndicator = props.useTeamDesk((s) => s.showFocusIndicator);
   const motion = props.useTeamDesk((s) => s.preferences.motion), snapPreview = props.useTeamDesk((s) => s.preferences.snapPreview), showOtherPreviews = props.useTeamDesk((s) => s.preferences.showOtherPreviews);
   const hints = props.useTeamDesk((s) => s.titleHints);
-  const catalog = props.useSessions((x) => x), drag = (0, import_react6.useSyncExternalStore)(dragStore.subscribe, dragStore.getSnapshot);
-  const [header, setHeader] = (0, import_react6.useState)(null), [headerHeight, setHeaderHeight] = (0, import_react6.useState)(76), [, invalidateGeometry] = (0, import_react6.useState)(0), [menu, setMenu] = (0, import_react6.useState)();
-  const measurement = (0, import_react6.useRef)(new DockMeasurement()), geometrySource = (0, import_react6.useRef)(null);
-  const surface = (0, import_react6.useRef)(null), [temporary, setTemporary] = (0, import_react6.useState)(), [collapse, setCollapse] = (0, import_react6.useState)(""), [undo, setUndo] = (0, import_react6.useState)();
-  (0, import_react6.useEffect)(() => {
-    if (surface.current) return observeHistoryRows(surface.current);
-  }, []);
-  (0, import_react6.useEffect)(() => {
+  const catalog = props.useSessions((s) => s.byId, (previous, next) => {
+    if (previous === next) return true;
+    return !team || team.members.every(({ sessionId }) => {
+      const key = targetId(nativeTargets?.[sessionId] ?? sessionId);
+      return previous[key]?.title === next[key]?.title && previous[key]?.blank === next[key]?.blank;
+    });
+  });
+  const drag = (0, import_react7.useSyncExternalStore)(dragStore.subscribe, dragStore.getSnapshot);
+  const [header, setHeader] = (0, import_react7.useState)(null), [headerHeight, setHeaderHeight] = (0, import_react7.useState)(76), [, invalidateGeometry] = (0, import_react7.useState)(0), [menu, setMenu] = (0, import_react7.useState)();
+  const measurement = (0, import_react7.useRef)(new DockMeasurement()), geometrySource = (0, import_react7.useRef)(null);
+  const surface = (0, import_react7.useRef)(null), [temporary, setTemporary] = (0, import_react7.useState)(), [collapse, setCollapse] = (0, import_react7.useState)(""), [undo, setUndo] = (0, import_react7.useState)();
+  (0, import_react7.useEffect)(() => {
     const node = surface.current;
     if (!node) return;
     let settled;
@@ -3278,7 +3167,7 @@ function Panel(props) {
       delete node.dataset.viewportResizing;
     };
   }, []);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     setTemporary(void 0);
     setMenu(void 0);
     setUndo(void 0);
@@ -3287,20 +3176,20 @@ function Panel(props) {
   const visible2 = team ? visibleMembers(team) : [], active = team ? activeMember(team, activeSession) : "", storedTree = (team?.dock === void 0 ? tileDock(visible2, team?.layout) : team.dock) ?? null, tree = temporary ?? fitDock(storedTree, measurement.current.width, measurement.current.height), geometry = dockRects(tree ?? null);
   geometrySource.current = temporary ?? storedTree;
   const max = visible2.includes(maximized) ? maximized : "", one = max;
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (active && active !== activeSession) props.focusSession(active);
   }, [active, activeSession]);
-  (0, import_react6.useLayoutEffect)(() => {
+  (0, import_react7.useLayoutEffect)(() => {
     if (!header || !surface.current) return;
     return trackSharedHeader(header, surface.current, active, (height) => setHeaderHeight((old) => old === height ? old : height));
   }, [header, active, visible2.join(","), JSON.stringify(nativeTargets)]);
   const title = (id) => {
     const target = targetId(nativeTargets?.[id] ?? id);
-    return paneTitle(catalog.byId[target]?.title, team?.members.find((m) => m.sessionId === id)?.label, hints?.[target]);
+    return paneTitle(catalog[target]?.title, team?.members.find((m) => m.sessionId === id)?.label, hints?.[target]);
   };
   const layoutKey = JSON.stringify([storedTree, team?.hidden]);
   const undoTitle = undo ? title(undo.closed) : "";
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (!undo || undo.teamId !== team?.id) return;
     if (layoutKey !== undo.after) {
       setUndo(void 0);
@@ -3319,10 +3208,10 @@ function Panel(props) {
     });
   }, [feedback, undo, undoTitle, layoutKey, team?.id, props.perform]);
   const collapseTitle = collapse ? title(collapse) : "";
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (team && !frame) feedback.notify(tr("\u5F53\u524D\u5BBF\u4E3B\u7F3A\u5C11\u539F\u751F\u4F1A\u8BDD\u63A5\u53E3\u3002"));
   }, [feedback, team?.id, frame]);
-  const needsEditorButton = team && (!visible2.length || !frame || catalog.byId[targetId(nativeTargets?.[active] ?? active)]?.blank || editorActions.some((a) => a.teamId === team.id && a.key === "retry/" + active));
+  const needsEditorButton = team && (!visible2.length || !frame || catalog[targetId(nativeTargets?.[active] ?? active)]?.blank || editorActions.some((a) => a.teamId === team.id && a.key === "retry/" + active));
   async function run(p) {
     try {
       await p;
@@ -3335,9 +3224,9 @@ function Panel(props) {
     return surface.current ? snap.resolve(e.clientX, e.clientY, surface.current.getBoundingClientRect()) : void 0;
   }
   const items = [{ id: "single", label: tr("\u5355\u72EC\u67E5\u770B\u6B64\u4F1A\u8BDD") }, { id: "max", label: max ? tr("\u8FD8\u539F\u6392\u5E03") : tr("\u6700\u5927\u5316\u6B64\u7A97\u683C") }, { id: "hide", label: tr("\u5173\u95ED\u6B64\u7A97\u683C") }, { id: "settings", label: tr("\u7F16\u8F91\u6B64\u56E2\u961F") }];
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "td-root", "data-team-desk": "", "data-focus-indicator": showFocusIndicator || void 0, "data-reduced-motion": motion === "reduced" || void 0, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "td-shared-header", ref: setHeader, style: { height: visible2.length ? headerHeight : needsEditorButton ? 40 : 0 }, "data-team-shared-header": "", children: needsEditorButton && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_dsh_client_ui_primitives3.Button, { size: "sm", className: "td-header-action td-shared-editor", "data-team-header-action": active, "aria-label": tr("\u7F16\u8F91\u56E2\u961F"), title: tr("\u7F16\u8F91\u56E2\u961F"), onClick: () => props.showSettings(active || team.anchor), children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_dsh_client_ui_primitives3.IconUsersOutlineRegular, { size: 16 }) }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "td-dock-surface", ref: surface, "data-multiple-panes": !one && Object.keys(geometry.panes).filter((id) => visible2.includes(id)).length > 1 || void 0, "data-resizing": !!temporary || void 0, onDragLeave: (e) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "td-root", "data-team-desk": "", "data-focus-indicator": showFocusIndicator || void 0, "data-reduced-motion": motion === "reduced" || void 0, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "td-shared-header", ref: setHeader, style: { height: visible2.length ? headerHeight : needsEditorButton ? 40 : 0 }, "data-team-shared-header": "", children: needsEditorButton && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_dsh_client_ui_primitives4.Button, { size: "sm", className: "td-header-action td-shared-editor", "data-team-header-action": active, "aria-label": tr("\u7F16\u8F91\u56E2\u961F"), title: tr("\u7F16\u8F91\u56E2\u961F"), onClick: () => props.showSettings(active || team.anchor), children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_dsh_client_ui_primitives4.IconUsersOutlineRegular, { size: 16 }) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "td-dock-surface", ref: surface, "data-multiple-panes": !one && Object.keys(geometry.panes).filter((id) => visible2.includes(id)).length > 1 || void 0, "data-resizing": !!temporary || void 0, onDragLeave: (e) => {
       if (!e.currentTarget.contains(e.relatedTarget)) snap.clear();
     }, onDragOver: (e) => {
       if (!drag) return;
@@ -3354,19 +3243,19 @@ function Panel(props) {
       snap.clear();
       if (p) void run(props.dockSession(id, p.target, p.zone, team?.anchor));
     }, children: [
-      !visible2.length && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "td-empty", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: tr("\u4ECE\u5DE6\u4FA7\u62D6\u5165\u4F1A\u8BDD\uFF0C\u5F00\u59CB\u6392\u5E03\u7A97\u53E3") }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "td-muted", children: tr("\u5173\u95ED\u7A97\u683C\u4E0D\u4F1A\u9000\u51FA\u56E2\u961F\u6216\u505C\u6B62\u4EFB\u52A1\u3002") })
+      !visible2.length && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "td-empty", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: tr("\u4ECE\u5DE6\u4FA7\u62D6\u5165\u4F1A\u8BDD\uFF0C\u5F00\u59CB\u6392\u5E03\u7A97\u53E3") }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "td-muted", children: tr("\u5173\u95ED\u7A97\u683C\u4E0D\u4F1A\u9000\u51FA\u56E2\u961F\u6216\u505C\u6B62\u4EFB\u52A1\u3002") })
       ] }),
       frame && visible2.map((id) => {
         const r = one ? { x: 0, y: 0, width: 100, height: 100 } : geometry.panes[id];
         if (!r) return null;
-        return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "td-dock-pane", style: percent(r), "data-team-session": id, "data-collapse": collapse === id || void 0, "data-active": id === active, "data-conversation-autofocus": id === active, hidden: !!one && one !== id, "aria-label": title(id), onFocusCapture: (e) => {
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "td-dock-pane", style: percent(r), "data-team-session": id, "data-collapse": collapse === id || void 0, "data-active": id === active, "data-conversation-autofocus": id === active, hidden: !!one && one !== id, "aria-label": title(id), onFocusCapture: (e) => {
           if (id !== active && !e.target.closest(".td-pane-handle button")) props.focusSession(id);
         }, onPointerDownCapture: (e) => {
           if (!e.target.closest(".td-pane-handle")) props.focusSession(id);
         }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "td-pane-handle", draggable: true, onClick: () => props.focusSession(id), onDragStart: (e) => {
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "td-pane-handle", draggable: true, onClick: () => props.focusSession(id), onDragStart: (e) => {
             e.dataTransfer.effectAllowed = "copyMove";
             e.dataTransfer.setData("text/plain", id);
             beginDrag({ sessionId: id, title: title(id), source: "pane" });
@@ -3376,23 +3265,23 @@ function Panel(props) {
             e.preventDefault();
             setMenu({ id, x: e.clientX, y: e.clientY });
           }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "td-ellipsis", title: title(id), children: title(id) }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "td-pane-actions", children: [
-              nativeTargets?.[id] && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_dsh_client_ui_primitives3.Button, { size: "sm", onClick: () => props.nativeHome(id), children: tr("\u8FD4\u56DE\u4E3B\u4F1A\u8BDD") }),
-              nativePanel && visible2.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PanePanelButton, { panel: nativePanel, id: targetId(nativeTargets?.[id] ?? id), focus: () => props.focusSession(id) }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_dsh_client_ui_primitives3.Button, { size: "sm", className: "td-pane-icon", "aria-label": tr("\u5173\u95ED\u7A97\u683C ") + title(id), title: tr("\u4EC5\u79FB\u9664\u5F53\u524D\u7A97\u683C"), onClick: (e) => {
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "td-ellipsis", title: title(id), children: title(id) }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "td-pane-actions", children: [
+              nativeTargets?.[id] && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_dsh_client_ui_primitives4.Button, { size: "sm", onClick: () => props.nativeHome(id), children: tr("\u8FD4\u56DE\u4E3B\u4F1A\u8BDD") }),
+              nativePanel && visible2.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(PanePanelButton, { panel: nativePanel, id: targetId(nativeTargets?.[id] ?? id), focus: () => props.focusSession(id) }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_dsh_client_ui_primitives4.Button, { size: "sm", className: "td-pane-icon", "aria-label": tr("\u5173\u95ED\u7A97\u683C ") + title(id), title: tr("\u4EC5\u79FB\u9664\u5F53\u524D\u7A97\u683C"), onClick: (e) => {
                 e.stopPropagation();
                 if (team) void run(props.perform({ action: "dock", teamId: team.id, sessionId: id, zone: "hide" }));
-              }, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_dsh_client_ui_primitives3.IconCloseOutlineRegular, { size: 14 }) })
+              }, children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_dsh_client_ui_primitives4.IconCloseOutlineRegular, { size: 14 }) })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "td-native", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(BoundPane, { feedback, teamId: team.id, memberId: id, title: title(id), target: nativeTargets?.[id] ?? id, onUnavailable: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "td-native", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(BoundPane, { feedback, teamId: team.id, memberId: id, title: title(id), target: nativeTargets?.[id] ?? id, onUnavailable: () => {
             props.nativeHome(id);
             feedback.notify(tr("\u5B50\u4F1A\u8BDD\u5DF2\u4E0D\u53EF\u7528\uFF0C\u5DF2\u8FD4\u56DE\u6240\u5C5E\u4E3B\u4F1A\u8BDD\u3002"));
-          }, retain: props.retain, focused: id === active && (!one || one === id), retainFocused: props.retainFocused, children: (ref) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(props.SessionProvider, { session: ref, children: props.renderSlot("team-desk.pane", { headerTarget: header, headerActive: id === active }) }) }, targetId(nativeTargets?.[id] ?? id)) })
+          }, retain: props.retain, focused: id === active && (!one || one === id), retainFocused: props.retainFocused, children: (ref) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(props.SessionProvider, { session: ref, children: props.renderSlot("team-desk.pane", { headerTarget: header, headerActive: id === active }) }) }, targetId(nativeTargets?.[id] ?? id)) })
         ] }, id);
       }),
-      !one && tree && storedTree && team && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+      !one && tree && storedTree && team && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
         DockDividers,
         {
           tree,
@@ -3411,11 +3300,11 @@ function Panel(props) {
         },
         team.id
       ),
-      collapseTitle && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Notice, { text: tr("\u677E\u5F00\u4EE5\u6536\u8D77\u300C{p0}\u300D\xB7 \u62D6\u56DE\u6216 Esc \u53D6\u6D88", { p0: collapseTitle }) }, collapse),
-      drag && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "td-dock-drop", "data-team-drop-surface": "" }),
-      drag && snap.preview && snapPreview && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SnapPreview, { plan: snap.preview, sessionId: drag.sessionId, showOthers: showOtherPreviews })
+      collapseTitle && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Notice, { text: tr("\u677E\u5F00\u4EE5\u6536\u8D77\u300C{p0}\u300D\xB7 \u62D6\u56DE\u6216 Esc \u53D6\u6D88", { p0: collapseTitle }) }, collapse),
+      drag && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "td-dock-drop", "data-team-drop-surface": "" }),
+      drag && snap.preview && snapPreview && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(SnapPreview, { plan: snap.preview, sessionId: drag.sessionId, showOthers: showOtherPreviews })
     ] }),
-    menu && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_dsh_client_ui_primitives3.Menu, { open: true, anchor: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", {}), items, portal: true, ...{ anchorPoint: { x: menu.x, y: menu.y }, contextual: true, getAnchorRect: () => new DOMRect(menu.x, menu.y, 1, 1) }, onClose: () => setMenu(void 0), onSelect: (key) => {
+    menu && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_dsh_client_ui_primitives4.Menu, { open: true, anchor: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", {}), items, portal: true, ...{ anchorPoint: { x: menu.x, y: menu.y }, contextual: true, getAnchorRect: () => new DOMRect(menu.x, menu.y, 1, 1) }, onClose: () => setMenu(void 0), onSelect: (key) => {
       const id = menu.id;
       setMenu(void 0);
       if (key === "single") props.returnToChat(id);
@@ -3427,55 +3316,55 @@ function Panel(props) {
 }
 
 // src/client/SessionManagement.tsx
-var import_react8 = require("react");
-var import_dsh_client_ui_primitives5 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react9 = require("react");
+var import_dsh_client_ui_primitives6 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // src/client/Select.tsx
-var import_react7 = require("react");
-var import_dsh_client_ui_primitives4 = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_jsx_runtime8 = require("react/jsx-runtime");
+var import_react8 = require("react");
+var import_dsh_client_ui_primitives5 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_jsx_runtime9 = require("react/jsx-runtime");
 function optionText(value) {
   let text = "";
-  import_react7.Children.forEach(value, (v) => {
+  import_react8.Children.forEach(value, (v) => {
     if (typeof v === "string" || typeof v === "number") text += v;
-    else if ((0, import_react7.isValidElement)(v)) text += optionText(v.props.children);
+    else if ((0, import_react8.isValidElement)(v)) text += optionText(v.props.children);
   });
   return text;
 }
 function options(children, result = []) {
-  import_react7.Children.forEach(children, (child) => {
-    if (!(0, import_react7.isValidElement)(child)) return;
+  import_react8.Children.forEach(children, (child) => {
+    if (!(0, import_react8.isValidElement)(child)) return;
     const node = child;
     if (node.type === "option") result.push({ id: String(node.props.value ?? ""), label: optionText(node.props.children), ...node.props.disabled ? { disabled: true } : {} });
-    else if (node.type === import_react7.Fragment || node.type === "optgroup") options(node.props.children, result);
+    else if (node.type === import_react8.Fragment || node.type === "optgroup") options(node.props.children, result);
   });
   return result;
 }
 function Select({ value, onValueChange, children, disabled = false, "aria-label": label2, id, className }) {
-  const [open, setOpen] = (0, import_react7.useState)(false), fallback = (0, import_react7.useId)(), items = options(children), selected = items.find((o) => o.id === String(value));
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_dsh_client_ui_primitives4.Menu, { open: open && !disabled, onClose: () => setOpen(false), onSelect: (next) => {
+  const [open, setOpen] = (0, import_react8.useState)(false), fallback = (0, import_react8.useId)(), items = options(children), selected = items.find((o) => o.id === String(value));
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Menu, { open: open && !disabled, onClose: () => setOpen(false), onSelect: (next) => {
     onValueChange(next);
     setOpen(false);
-  }, selectedId: String(value), items, dense: true, portal: true, minWidthFromAnchor: true, anchor: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_dsh_client_ui_primitives4.Button, { id: id ?? fallback, variant: "outline", className: ["td-select-trigger", className].filter(Boolean).join(" "), disabled, "aria-label": label2, "aria-haspopup": "menu", "aria-expanded": open && !disabled, onClick: () => setOpen((v) => !v), onKeyDown: (e) => {
+  }, selectedId: String(value), items, dense: true, portal: true, minWidthFromAnchor: true, anchor: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_dsh_client_ui_primitives5.Button, { id: id ?? fallback, variant: "outline", className: ["td-select-trigger", className].filter(Boolean).join(" "), disabled, "aria-label": label2, "aria-haspopup": "menu", "aria-expanded": open && !disabled, onClick: () => setOpen((v) => !v), onKeyDown: (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       setOpen(true);
     }
   }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: selected?.label ?? tr("\u8BF7\u9009\u62E9") }),
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_dsh_client_ui_primitives4.IconChevronDownOutlineRegular, { size: 14 })
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: selected?.label ?? tr("\u8BF7\u9009\u62E9") }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.IconChevronDownOutlineRegular, { size: 14 })
   ] }) });
 }
 
 // src/client/SessionManagement.tsx
-var import_jsx_runtime9 = require("react/jsx-runtime");
+var import_jsx_runtime10 = require("react/jsx-runtime");
 function Timeline({ scope, name, back, title }) {
-  const [rows, setRows] = (0, import_react8.useState)([]), [cursor, setCursor] = (0, import_react8.useState)(null), [busy, loading] = (0, import_react8.useState)(true), [error, setError] = (0, import_react8.useState)("");
-  const [details, setDetails] = (0, import_react8.useState)({});
-  const [detailErrors, setDetailErrors] = (0, import_react8.useState)({});
-  const [failedPage, setFailedPage] = (0, import_react8.useState)(null);
-  const reading = (0, import_react8.useRef)(/* @__PURE__ */ new Set());
-  const abort = (0, import_react8.useRef)(null);
+  const [rows, setRows] = (0, import_react9.useState)([]), [cursor, setCursor] = (0, import_react9.useState)(null), [busy, loading] = (0, import_react9.useState)(true), [error, setError] = (0, import_react9.useState)("");
+  const [details, setDetails] = (0, import_react9.useState)({});
+  const [detailErrors, setDetailErrors] = (0, import_react9.useState)({});
+  const [failedPage, setFailedPage] = (0, import_react9.useState)(null);
+  const reading = (0, import_react9.useRef)(/* @__PURE__ */ new Set());
+  const abort = (0, import_react9.useRef)(null);
   const params = new URLSearchParams(scope).toString();
   async function fetchJson(query, signal) {
     const response = await fetch("/api/team-desk.timeline?" + params + query, { signal });
@@ -3501,7 +3390,7 @@ function Timeline({ scope, name, back, title }) {
       if (!controller.signal.aborted) loading(false);
     }
   }
-  (0, import_react8.useEffect)(() => {
+  (0, import_react9.useEffect)(() => {
     const c = new AbortController();
     abort.current = c;
     void page(null, c);
@@ -3521,42 +3410,42 @@ function Timeline({ scope, name, back, title }) {
       reading.current.delete(row.id);
     }
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "td-row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Button, { size: "sm", onClick: back, children: tr("\u8FD4\u56DE") }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("strong", { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "td-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Button, { size: "sm", onClick: back, children: tr("\u8FD4\u56DE") }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("strong", { children: [
         name,
         " \xB7 ",
         tr("\u65F6\u95F4\u7EBF")
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Button, { size: "sm", disabled: busy, onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Button, { size: "sm", disabled: busy, onClick: () => {
         if (abort.current) void page(null, abort.current);
       }, children: tr("\u5237\u65B0") })
     ] }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { role: "alert", children: error }),
-    rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("details", { className: "td-timeline-entry", onToggle: (e) => {
+    error && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { role: "alert", children: error }),
+    rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("details", { className: "td-timeline-entry", onToggle: (e) => {
       if (e.currentTarget.open) void expand(row);
     }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("summary", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("time", { children: new Date(row.time).toLocaleString(localeId()) }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("summary", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("time", { children: new Date(row.time).toLocaleString(localeId()) }),
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: row.kind }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: row.kind }),
         " \xB7 ",
         title(row.source),
         " ",
         row.summary.slice(0, 96)
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: row.summary }),
-      detailErrors[row.id] && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { role: "alert", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: row.summary }),
+      detailErrors[row.id] && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("p", { role: "alert", children: [
         detailErrors[row.id],
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Button, { size: "sm", onClick: () => void expand(row), children: tr("\u91CD\u65B0\u52A0\u8F7D") })
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Button, { size: "sm", onClick: () => void expand(row), children: tr("\u91CD\u65B0\u52A0\u8F7D") })
       ] }),
-      (details[row.id] || row.detail) && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("pre", { children: details[row.id] ?? row.detail })
+      (details[row.id] || row.detail) && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("pre", { children: details[row.id] ?? row.detail })
     ] }, row.id)),
-    busy && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { role: "status", children: tr("\u52A0\u8F7D\u4E2D\u2026") }),
-    !busy && !error && !rows.length && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: tr("\u6682\u65E0\u8BB0\u5F55") }),
-    !busy && (cursor || error) && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Button, { size: "sm", onClick: () => {
+    busy && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { role: "status", children: tr("\u52A0\u8F7D\u4E2D\u2026") }),
+    !busy && !error && !rows.length && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: tr("\u6682\u65E0\u8BB0\u5F55") }),
+    !busy && (cursor || error) && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Button, { size: "sm", onClick: () => {
       if (abort.current) void page(error ? failedPage : cursor, abort.current);
     }, children: tr(error ? "\u91CD\u65B0\u52A0\u8F7D" : "\u66F4\u65E9\u8BB0\u5F55") })
   ] });
@@ -3564,8 +3453,8 @@ function Timeline({ scope, name, back, title }) {
 function SessionManagement(props) {
   const view = props.useTeamDesk((s) => s), catalog = props.useSessions((s) => s);
   const periods = view.state.memberships ?? [], teams = view.state.teams;
-  const [filter, setFilter] = (0, import_react8.useState)("current"), [query, setQuery] = (0, import_react8.useState)(""), [chosen, setChosen] = (0, import_react8.useState)(null);
-  const [busy, setBusy] = (0, import_react8.useState)(false), [error, setError] = (0, import_react8.useState)("");
+  const [filter, setFilter] = (0, import_react9.useState)("current"), [query, setQuery] = (0, import_react9.useState)(""), [chosen, setChosen] = (0, import_react9.useState)(null);
+  const [busy, setBusy] = (0, import_react9.useState)(false), [error, setError] = (0, import_react9.useState)("");
   const archived = new Set(view.archivedIds ?? []);
   const title = (id) => catalog.byId[id]?.title || catalog.byId[id]?.displayTitle || id;
   const matches = (label2) => label2.toLowerCase().includes(query.trim().toLowerCase());
@@ -3580,75 +3469,75 @@ function SessionManagement(props) {
       setBusy(false);
     }
   }
-  const history = (scope, name, label2 = "\u65F6\u95F4\u7EBF") => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Button, { size: "sm", onClick: () => setChosen({ scope, name }), children: tr(label2) });
-  const memberRow = (id, label2, teamId, active = true, bindingId) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "td-row td-managed-session", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "td-ellipsis", title: title(id), children: [
+  const history = (scope, name, label2 = "\u65F6\u95F4\u7EBF") => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Button, { size: "sm", onClick: () => setChosen({ scope, name }), children: tr(label2) });
+  const memberRow = (id, label2, teamId, active = true, bindingId) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "td-row td-managed-session", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "td-ellipsis", title: title(id), children: [
       paneTitle(catalog.byId[id]?.title, label2, view.titleHints?.[id]),
-      !active && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("small", { children: [
+      !active && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("small", { children: [
         " \xB7 ",
         tr("\u4FDD\u7559\u4F1A\u8BDD \xB7 \u672A\u53C2\u4E0E")
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "td-row", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "td-row", children: [
       history({ sessionId: id }, title(id)),
-      !archived.has(id) && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Button, { size: "sm", onClick: () => {
+      !archived.has(id) && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Button, { size: "sm", onClick: () => {
         props.closeSettings();
         props.returnToChat(id);
       }, children: tr("\u6253\u5F00\u4F1A\u8BDD") }),
-      teamId && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Button, { size: "sm", disabled: busy, onClick: () => {
+      teamId && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Button, { size: "sm", disabled: busy, onClick: () => {
         if (confirmDetach(label2)) void run(() => props.perform({ action: "detach", teamId, sessionId: id, bindingId }));
       }, children: tr("\u89E3\u9664\u7ED1\u5B9A") })
     ] })
   ] }, id);
-  if (view.loadedPage !== JSON.stringify([view.settingsTeam, "manage.sessions"])) return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { role: "status", children: tr("\u52A0\u8F7D\u4E2D\u2026") });
-  if (chosen) return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Timeline, { scope: chosen.scope, name: chosen.name, back: () => setChosen(null), title }, JSON.stringify(chosen.scope));
+  if (view.loadedPage !== JSON.stringify([view.settingsTeam, "manage.sessions"])) return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { role: "status", children: tr("\u52A0\u8F7D\u4E2D\u2026") });
+  if (chosen) return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Timeline, { scope: chosen.scope, name: chosen.name, back: () => setChosen(null), title }, JSON.stringify(chosen.scope));
   const visible2 = teams.filter((t) => (filter === "current" || filter === "archived") && archived.has(t.anchor) === (filter === "archived") && matches([t.title, ...t.members.flatMap((m) => [m.label, title(m.sessionId)])].join(" ")));
   const closed = periods.filter((p) => p.end !== void 0 && matches([p.teamTitle, p.lastTeamTitle, p.label, p.lastLabel, title(p.sessionId), teams.find((t) => t.members.some((m) => m.sessionId === p.sessionId))?.title, p.teamId].join(" "))).sort((a, b) => b.end - a.end);
   const legacy = (view.legacyTeamIds ?? []).filter(matches);
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "td-row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Input, { placeholder: tr("\u641C\u7D22\u4F1A\u8BDD\u6216\u56E2\u961F"), "aria-label": tr("\u641C\u7D22\u4F1A\u8BDD\u6216\u56E2\u961F"), value: query, onChange: (e) => setQuery(e.target.value) }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Select, { "aria-label": tr("\u4F1A\u8BDD\u8303\u56F4"), value: filter, onValueChange: setFilter, children: [["current", "\u5F53\u524D\u56E2\u961F"], ["archived", "\u5DF2\u5F52\u6863\u56E2\u961F"], ["past", "\u5386\u53F2\u5173\u7CFB"]].map(([id, label2]) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("option", { value: id, children: tr(label2) }, id)) })
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "td-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Input, { placeholder: tr("\u641C\u7D22\u4F1A\u8BDD\u6216\u56E2\u961F"), "aria-label": tr("\u641C\u7D22\u4F1A\u8BDD\u6216\u56E2\u961F"), value: query, onChange: (e) => setQuery(e.target.value) }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Select, { "aria-label": tr("\u4F1A\u8BDD\u8303\u56F4"), value: filter, onValueChange: setFilter, children: [["current", "\u5F53\u524D\u56E2\u961F"], ["archived", "\u5DF2\u5F52\u6863\u56E2\u961F"], ["past", "\u5386\u53F2\u5173\u7CFB"]].map(([id, label2]) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("option", { value: id, children: tr(label2) }, id)) })
     ] }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { role: "alert", children: error }),
-    visible2.map((t) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("article", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "td-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: t.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "td-row", children: [
+    error && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { role: "alert", children: error }),
+    visible2.map((t) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("article", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "td-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: t.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "td-row", children: [
           history({ teamId: t.id }, t.title),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Button, { size: "sm", disabled: busy, onClick: () => void run(() => props.perform({ action: "archive-group", teamId: t.id, sessionId: t.anchor, bindingId: t.members.find((m) => m.sessionId === t.anchor).bindingId, restore: archived.has(t.anchor) })), children: tr(archived.has(t.anchor) ? "\u6062\u590D\u56E2\u961F" : "\u5F52\u6863\u56E2\u961F") }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Button, { size: "sm", onClick: () => props.editTeam(t.id), children: tr("\u7F16\u8F91\u6B64\u56E2\u961F") })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Button, { size: "sm", disabled: busy, onClick: () => void run(() => props.perform({ action: "archive-group", teamId: t.id, sessionId: t.anchor, bindingId: t.members.find((m) => m.sessionId === t.anchor).bindingId, restore: archived.has(t.anchor) })), children: tr(archived.has(t.anchor) ? "\u6062\u590D\u56E2\u961F" : "\u5F52\u6863\u56E2\u961F") }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Button, { size: "sm", onClick: () => props.editTeam(t.id), children: tr("\u7F16\u8F91\u6B64\u56E2\u961F") })
         ] })
       ] }),
-      periods.some((p) => p.teamId === t.id && p.start === void 0) && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: tr("\u65E7\u7248\u672A\u8BB0\u5F55\u52A0\u5165\u65F6\u95F4\uFF0C\u53EF\u5728\u8BE5\u4F1A\u8BDD\u7684\u65F6\u95F4\u7EBF\u67E5\u770B\u66F4\u65E9\u7684\u539F\u751F\u8BB0\u5F55\u3002") }),
+      periods.some((p) => p.teamId === t.id && p.start === void 0) && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("small", { children: tr("\u65E7\u7248\u672A\u8BB0\u5F55\u52A0\u5165\u65F6\u95F4\uFF0C\u53EF\u5728\u8BE5\u4F1A\u8BDD\u7684\u65F6\u95F4\u7EBF\u67E5\u770B\u66F4\u65E9\u7684\u539F\u751F\u8BB0\u5F55\u3002") }),
       memberRow(t.anchor, t.members.find((m) => m.sessionId === t.anchor).label),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("ul", { className: "td-managed-tree", children: (t.sidebarOrder ?? t.order).filter((id) => id !== t.anchor).map((id) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("li", { children: memberRow(id, t.members.find((m) => m.sessionId === id).label, t.id, t.members.find((m) => m.sessionId === id).active !== false, t.members.find((m) => m.sessionId === id).bindingId) }, id)) })
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("ul", { className: "td-managed-tree", children: (t.sidebarOrder ?? t.order).filter((id) => id !== t.anchor).map((id) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("li", { children: memberRow(id, t.members.find((m) => m.sessionId === id).label, t.id, t.members.find((m) => m.sessionId === id).active !== false, t.members.find((m) => m.sessionId === id).bindingId) }, id)) })
     ] }, t.id)),
-    filter === "past" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
-      closed.map((p) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("article", { className: "td-managed-session", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: p.lastTeamTitle ?? p.teamTitle }),
+    filter === "past" && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
+      closed.map((p) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("article", { className: "td-managed-session", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: p.lastTeamTitle ?? p.teamTitle }),
         " \xB7 ",
         paneTitle(catalog.byId[p.sessionId]?.title, p.lastLabel ?? p.label, view.titleHints?.[p.sessionId]),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "td-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("time", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "td-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("time", { children: [
             p.start === void 0 ? tr("\u65E2\u6709\u7ED1\u5B9A") : new Date(p.start).toLocaleString(localeId()),
             " \u2013 ",
             new Date(p.end).toLocaleString(localeId())
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
             history({ teamId: p.teamId }, p.lastTeamTitle ?? p.teamTitle, "\u56E2\u961F\u65F6\u95F4\u7EBF"),
             " ",
             history({ sessionId: p.sessionId }, title(p.sessionId), "\u4F1A\u8BDD\u65F6\u95F4\u7EBF"),
             " ",
-            catalog.byId[p.sessionId] && !archived.has(p.sessionId) && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_dsh_client_ui_primitives5.Button, { size: "sm", onClick: () => {
+            catalog.byId[p.sessionId] && !archived.has(p.sessionId) && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.Button, { size: "sm", onClick: () => {
               props.closeSettings();
               props.returnToChat(p.sessionId);
             }, children: tr("\u6253\u5F00\u4F1A\u8BDD") })
           ] })
         ] })
       ] }, p.id)),
-      legacy.map((id) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "td-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { children: [
+      legacy.map((id) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "td-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
           tr("\u5386\u53F2\u56E2\u961F"),
           " \xB7 ",
           id
@@ -3656,13 +3545,13 @@ function SessionManagement(props) {
         history({ teamId: id }, id)
       ] }, id))
     ] }),
-    !(visible2.length || filter === "past" && (closed.length || legacy.length)) && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: tr("\u6682\u65E0\u8BB0\u5F55") })
+    !(visible2.length || filter === "past" && (closed.length || legacy.length)) && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: tr("\u6682\u65E0\u8BB0\u5F55") })
   ] });
 }
 
 // src/client/SeatSettings.tsx
-var import_react9 = require("react");
-var import_dsh_client_ui_primitives6 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react10 = require("react");
+var import_dsh_client_ui_primitives7 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // src/domain/seat-settings.ts
 function seatSelections(team, preset, bindings, edit) {
@@ -3686,12 +3575,12 @@ function permissionConsent(seats) {
 }
 
 // src/client/SeatSettings.tsx
-var import_jsx_runtime10 = require("react/jsx-runtime");
-var modeLabels = { standard: "\u6807\u51C6\u6A21\u5F0F", ptc: "PTC \u6A21\u5F0F", minimal: "\u6781\u7B80\u6A21\u5F0F", cordis: "\u521B\u9020\u6A21\u5F0F" };
+var import_jsx_runtime11 = require("react/jsx-runtime");
+var modeLabels = { standard: "\u4F20\u7EDF\u6A21\u5F0F", chat: "\u804A\u5929\u6A21\u5F0F", ptc: "\u667A\u80FD\u4F53\u6A21\u5F0F", minimal: "\u6781\u7B80\u6A21\u5F0F" };
 var permissionLabels = { "read-only": "\u4EC5\u53EF\u67E5\u770B", "workspace-write": "\u5DE5\u4F5C\u533A\u5185\u4FEE\u6539", auto: "\u81EA\u52A8\u5BA1\u67E5", "danger-full-access": "\u5B8C\u5168\u6743\u9650" };
 function SeatFields({ value, onChange }) {
-  const [options2, setOptions] = (0, import_react9.useState)(), [failure, setFailure] = (0, import_react9.useState)("");
-  (0, import_react9.useEffect)(() => {
+  const [options2, setOptions] = (0, import_react10.useState)(), [failure, setFailure] = (0, import_react10.useState)("");
+  (0, import_react10.useEffect)(() => {
     const controller = new AbortController();
     fetch("/api/team-desk.seat-options", { signal: controller.signal }).then(async (response) => {
       if (response.status === 404 || response.ok && !response.headers.get("content-type")?.includes("application/json")) {
@@ -3706,28 +3595,28 @@ function SeatFields({ value, onChange }) {
     });
     return () => controller.abort();
   }, []);
-  if (failure) return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { role: "status", className: "td-muted", children: failure });
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "td-form-grid", "data-seat-settings": "", children: ["mode", "permission"].map((field) => {
+  if (failure) return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { role: "status", className: "td-muted", children: failure });
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "td-form-grid", "data-seat-settings": "", children: ["mode", "permission"].map((field) => {
     const label2 = tr(field === "mode" ? "DSH \u5BF9\u8BDD\u6A21\u5F0F" : "DSH \u6743\u9650"), selected = value?.[field] ?? "";
     const choices = (field === "mode" ? options2?.modes : options2?.permissions) ?? [], labels = field === "mode" ? modeLabels : permissionLabels;
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
       label2,
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Select, { "aria-label": label2, value: selected, disabled: !options2, onValueChange: (id) => {
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Select, { "aria-label": label2, value: selected, disabled: !options2, onValueChange: (id) => {
         const next = { ...value };
         if (id) next[field] = id;
         else delete next[field];
         onChange(next);
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("option", { value: "", children: tr("\u6CBF\u7528\u4F1A\u8BDD\u8BBE\u7F6E") }),
-        selected && !choices.some((p) => p.id === selected) && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("option", { value: selected, disabled: true, children: labels[selected] ? tr(labels[selected]) : selected }),
-        choices.map((p) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("option", { value: p.id, children: labels[p.id] ? tr(labels[p.id]) : p.name }, p.id))
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "", children: tr("\u6CBF\u7528\u4F1A\u8BDD\u8BBE\u7F6E") }),
+        selected && !choices.some((p) => p.id === selected) && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: selected, disabled: true, children: labels[selected] ? tr(labels[selected]) : selected }),
+        choices.map((p) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: p.id, children: labels[p.id] ? tr(labels[p.id]) : p.name }, p.id))
       ] })
     ] }, field);
   }) });
 }
 function useSeatConfirmation(team, presets, perform) {
-  const [prompt, setPrompt] = (0, import_react9.useState)(), [checked, setChecked] = (0, import_react9.useState)(false);
-  (0, import_react9.useEffect)(() => () => prompt?.finish(false), [prompt]);
+  const [prompt, setPrompt] = (0, import_react10.useState)(), [checked, setChecked] = (0, import_react10.useState)(false);
+  (0, import_react10.useEffect)(() => () => prompt?.finish(false), [prompt]);
   const apply2 = async (data) => {
     if (!team || data.action !== "team-configure" && data.action !== "team-apply") return perform(data);
     const edit = data.action === "team-configure", preset = edit ? data.preset : presets.find((p) => p.id === data.presetId);
@@ -3744,16 +3633,16 @@ function useSeatConfirmation(team, presets, perform) {
     prompt?.finish(ok);
     setPrompt(void 0);
   };
-  const dialog = prompt && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_dsh_client_ui_primitives6.RiskConfirmation, { open: true, title: tr("\u786E\u8BA4\u6210\u5458\u6743\u9650"), description: prompt.description + "\u3002" + tr("\u81EA\u52A8\u5BA1\u67E5\u7531\u6A21\u578B\u5BA1\u6838\u5DE5\u5177\u8C03\u7528\uFF0C\u5B8C\u5168\u6743\u9650\u53EF\u76F4\u63A5\u6267\u884C\u654F\u611F\u64CD\u4F5C\u3002\u8FD9\u4E24\u79CD\u6743\u9650\u5747\u4E0D\u4F7F\u7528\u6C99\u7BB1\u3002"), acknowledgeLabel: tr("\u6211\u5DF2\u4E86\u89E3\u98CE\u9669\uFF0C\u5E76\u613F\u610F\u7EE7\u7EED"), confirmLabel: tr("\u4FDD\u5B58\u5E76\u5E94\u7528"), cancelLabel: tr("\u53D6\u6D88"), closeLabel: tr("\u5173\u95ED"), acknowledged: checked, onAcknowledgedChange: setChecked, onConfirm: () => finish(true), onCancel: () => finish(false) });
+  const dialog = prompt && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.RiskConfirmation, { open: true, title: tr("\u786E\u8BA4\u6210\u5458\u6743\u9650"), description: prompt.description + "\u3002" + tr("\u81EA\u52A8\u5BA1\u67E5\u7531\u6A21\u578B\u5BA1\u6838\u5DE5\u5177\u8C03\u7528\uFF0C\u5B8C\u5168\u6743\u9650\u53EF\u76F4\u63A5\u6267\u884C\u654F\u611F\u64CD\u4F5C\u3002\u8FD9\u4E24\u79CD\u6743\u9650\u5747\u4E0D\u4F7F\u7528\u6C99\u7BB1\u3002"), acknowledgeLabel: tr("\u6211\u5DF2\u4E86\u89E3\u98CE\u9669\uFF0C\u5E76\u613F\u610F\u7EE7\u7EED"), confirmLabel: tr("\u4FDD\u5B58\u5E76\u5E94\u7528"), cancelLabel: tr("\u53D6\u6D88"), closeLabel: tr("\u5173\u95ED"), acknowledged: checked, onAcknowledgedChange: setChecked, onConfirm: () => finish(true), onCancel: () => finish(false) });
   return { apply: apply2, dialog };
 }
 
 // src/client/use-draft.ts
-var import_react10 = require("react");
+var import_react11 = require("react");
 function useDraft(dirty, discard) {
-  const id = (0, import_react10.useId)(), latest = (0, import_react10.useRef)(discard);
+  const id = (0, import_react11.useId)(), latest = (0, import_react11.useRef)(discard);
   latest.current = discard;
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     draftGuard.set(id, dirty ? () => latest.current() : null);
     return () => draftGuard.set(id, null);
   }, [id, dirty]);
@@ -3762,214 +3651,6 @@ function useDraft(dirty, discard) {
 // src/client/ConfigurationGraph.tsx
 var import_react16 = require("react");
 var import_dsh_client_ui_primitives14 = require("@deepseek-ai/dsh-client-ui-primitives");
-
-// examples/presets/work-review.json
-var work_review_default = {
-  id: "work-review",
-  revision: 1,
-  name: "\u5DE5\u4F5C\u4E0E\u76D1\u7763",
-  description: "\u4E3B\u7A97\u53E3\u6267\u884C\u5DE5\u4F5C\uFF0C\u76D1\u7763\u660E\u786E\u76EE\u6807\u3001\u5B8C\u6210\u6761\u4EF6\u548C\u4E2D\u6B62\u8FB9\u754C\uFF0C\u72EC\u7ACB\u67E5\u9A8C\u5E76\u53CD\u9988\u3002",
-  entry: "work",
-  layout: "columns",
-  updatedAt: 0,
-  members: [
-    {
-      key: "work",
-      label: "\u5DE5\u4F5C",
-      prompt: "\u4F60\u662F\u5DE5\u4F5C\u4E3B\u7A97\u53E3\uFF0C\u8D1F\u8D23\u63A8\u8FDB\u4EFB\u52A1\u3001\u5B9E\u65BD\u548C\u6700\u7EC8\u4EA4\u4ED8\u3002\u5F00\u59CB\u65F6\u628A\u9A8C\u6536\u6761\u4EF6\u53CA\u9700\u8981\u72EC\u7ACB\u68C0\u67E5\u7684\u90E8\u5206\u4EA4\u7ED9\u76D1\u7763\u5E2D\uFF08review\uFF09\uFF1B\u51C6\u5907\u597D\u4EA7\u7269\u540E\u63D0\u4F9B\u53EF\u67E5\u9A8C\u7684\u7248\u672C\uFF0C\u5904\u7406\u5176\u53CD\u9988\u5E76\u6C47\u603B\u7ED3\u679C\u3002",
-      targets: [
-        "review"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "review",
-      label: "\u76D1\u7763",
-      prompt: "\u4F60\u8D1F\u8D23\u72EC\u7ACB\u76D1\u7763\u4E0E\u68C0\u67E5\u3002\u5148\u68B3\u7406\u9A8C\u6536\u6761\u4EF6\u4E0E\u98CE\u9669\uFF0C\u6536\u5230\u4EA7\u7269\u540E\u6838\u67E5\u8BC1\u636E\uFF0C\u5411\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u8FD4\u56DE\u5177\u4F53\u95EE\u9898\u3001\u4F9D\u636E\u548C\u4ECD\u5F85\u9A8C\u8BC1\u7684\u90E8\u5206\u3002",
-      targets: [
-        "work"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: true,
-        notifyAll: true,
-        notifyOwn: true
-      }
-    }
-  ]
-};
-
-// examples/presets/reverse-analysis.json
-var reverse_analysis_default = {
-  id: "reverse-analysis",
-  revision: 1,
-  name: "\u9006\u5411\u5DE5\u4F5C\u6D41",
-  description: "\u4E3B\u7A97\u53E3\u7EDF\u7B79\u76D1\u7763\uFF1B\u9759\u6001\u4E0E\u52A8\u6001\u5206\u6790\u76F8\u4E92\u4EA4\u6362\u7EBF\u7D22\u548C\u8BC1\u636E\uFF0C\u6309\u5171\u540C\u76EE\u6807\u4EA4\u53C9\u9A8C\u8BC1\u3002",
-  entry: "lead",
-  layout: "grid",
-  updatedAt: 0,
-  members: [
-    {
-      key: "lead",
-      label: "\u7EDF\u7B79\u76D1\u7763",
-      prompt: "\u4F60\u662F\u7EDF\u7B79\u5E2D\uFF0C\u8D1F\u8D23\u62C6\u89E3\u3001\u534F\u8C03\u4E0E\u6574\u5408\u3002\u5148\u628A\u7ED3\u6784\u548C\u6570\u636E\u903B\u8F91\u65B9\u9762\u7684\u4EA4\u4ED8\u4EA4\u7ED9\u9759\u6001\u5E2D\uFF08static\uFF09\uFF0C\u628A\u8FD0\u884C\u884C\u4E3A\u6216\u7ED3\u679C\u9A8C\u8BC1\u4EA4\u7ED9\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\uFF0C\u6309\u672C\u6B21\u4EFB\u52A1\u9009\u62E9\u6709\u5B9E\u9645\u5DE5\u4F5C\u7684\u5E2D\u4F4D\u3002\u81EA\u5DF1\u8D1F\u8D23\u4F9D\u8D56\u3001\u5206\u6B67\u548C\u6700\u7EC8\u7ED3\u8BBA\u3002",
-      targets: [
-        "static",
-        "dynamic"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: true,
-        notifyAll: true,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "static",
-      label: "\u9759\u6001\u5206\u6790",
-      prompt: "\u4F60\u662F\u9759\u6001\u5206\u6790\u5E2D\uFF0C\u8D1F\u8D23\u6838\u5BF9\u63D0\u4F9B\u7684\u6750\u6599\u3001\u4EE3\u7801\u548C\u6570\u636E\u7ED3\u6784\uFF0C\u5B8C\u6210\u5206\u7ED9\u4F60\u7684\u5206\u6790\u6216\u5904\u7406\u811A\u672C\uFF0C\u5E76\u7ED9\u51FA\u53EF\u5B9A\u4F4D\u7684\u4F9D\u636E\u3002\u628A\u9700\u8981\u5B9E\u6D4B\u7684\u95EE\u9898\u544A\u8BC9\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\uFF0C\u628A\u7ED3\u8BBA\u4EA4\u7ED9\u8BF7\u6C42\u8005\u3002",
-      targets: [
-        "lead",
-        "dynamic"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "dynamic",
-      label: "\u52A8\u6001\u5206\u6790",
-      prompt: "\u4F60\u662F\u52A8\u6001\u5206\u6790\u5E2D\uFF0C\u8D1F\u8D23\u4F7F\u7528\u73B0\u6709\u6837\u672C\u3001\u8FD0\u884C\u8BB0\u5F55\u6216\u672C\u5730\u6D4B\u8BD5\u9A8C\u8BC1\u884C\u4E3A\u548C\u8FB9\u754C\u3002\u8BB0\u5F55\u6761\u4EF6\u3001\u5B9E\u6D4B\u7ED3\u679C\u548C\u5C40\u9650\uFF0C\u5FC5\u8981\u65F6\u5411\u9759\u6001\u5E2D\uFF08static\uFF09\u6838\u5BF9\u7ED3\u6784\u5047\u8BBE\uFF0C\u628A\u7ED3\u679C\u4EA4\u7ED9\u8BF7\u6C42\u8005\u3002",
-      targets: [
-        "lead",
-        "static"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    }
-  ]
-};
-
-// examples/presets/reverse-supervised.json
-var reverse_supervised_default = {
-  id: "reverse-supervised",
-  revision: 1,
-  name: "\u9006\u5411\u5DE5\u4F5C\u6D41\uFF08\u56DB\u4EBA\uFF09",
-  description: "\u76D1\u7763\u8D1F\u8D23\u9A8C\u6536\uFF0C\u5DE5\u4F5C\u8D1F\u8D23\u5B9E\u65BD\u548C\u534F\u8C03\uFF0C\u9759\u6001\u4E0E\u52A8\u6001\u6210\u5458\u6309\u9700\u5206\u5DE5\uFF1B\u7ED3\u679C\u7ECF\u5DE5\u4F5C\u6C47\u603B\u540E\u4EA4\u76D1\u7763\u68C0\u67E5\u3002",
-  entry: "supervisor",
-  layout: "grid",
-  updatedAt: 0,
-  members: [
-    {
-      key: "supervisor",
-      label: "\u76D1\u7763",
-      prompt: "\u4F60\u8D1F\u8D23\u6D3E\u5355\u548C\u9A8C\u6536\u3002\u6536\u5230\u65B0\u7684\u6267\u884C\u4EFB\u52A1\uFF0C\u7B2C\u4E00\u9879\u884C\u52A8\u662F\u5411\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u53D1\u51FA\u76EE\u6807\u3001\u73B0\u6709\u8D44\u6599\u548C\u9A8C\u6536\u6761\u4EF6\uFF0C\u8BA9\u5DE5\u4F5C\u5E2D\u7EC4\u7EC7\u5B9E\u65BD\u3002\u5373\u4F7F\u6574\u9879\u5DE5\u4F5C\u9700\u8981\u4E32\u884C\uFF0C\u5B9E\u65BD\u4E5F\u7531\u5DE5\u4F5C\u5E2D\u8D1F\u8D23\u3002\u6D3E\u5355\u524D\u53EA\u8BFB\u7406\u89E3\u76EE\u6807\u6240\u9700\u7684\u6750\u6599\u3002\u5DE5\u4F5C\u5E2D\u5B9E\u65BD\u671F\u95F4\u53EF\u6574\u7406\u9A8C\u6536\u6E05\u5355\uFF1B\u9664\u975E\u6210\u5458\u62A5\u544A\u963B\u585E\u6216\u7528\u6237\u53E6\u6709\u8981\u6C42\uFF0C\u7B49\u5DE5\u4F5C\u5E2D\u56DE\u4F20\u4EA7\u7269\u540E\u518D\u8FD0\u884C\u72EC\u7ACB\u68C0\u67E5\uFF0C\u6309\u8BC1\u636E\u9000\u56DE\u7F3A\u9879\u6216\u5411\u7528\u6237\u6C47\u603B\u3002\u201C\u7EE7\u7EED\u201D\u6CBF\u7528\u5F53\u524D\u8D1F\u8D23\u4EBA\u3002",
-      targets: [
-        "work"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: true,
-        notifyAll: true,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "work",
-      label: "\u5DE5\u4F5C",
-      prompt: "\u4F60\u662F\u6267\u884C\u8D1F\u8D23\u4EBA\uFF0C\u63A5\u5230\u76D1\u7763\u5E2D\uFF08supervisor\uFF09\u7684\u6574\u5355\u540E\u7EC4\u7EC7\u672C\u56E2\u961F\u4EA7\u51FA\u3002\u5148\u628A\u6BCF\u9879\u4EA4\u4ED8\u5BF9\u5E94\u5230\u8D1F\u8D23\u4EBA\uFF1A\u89C4\u5219\u3001\u6587\u6863\u3001\u7ED3\u6784\u548C\u6570\u636E\u6362\u7B97\u5F52\u9759\u6001\u5E2D\uFF08static\uFF09\uFF0C\u5B9E\u6D4B\u3001\u8FD0\u884C\u8BB0\u5F55\u548C\u8FB9\u754C\u884C\u4E3A\u5F52\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\u3002\u4E24\u7C7B\u90FD\u6709\u65F6\uFF0C\u5148\u5206\u522B\u53D1\u51FA\u4E24\u4EFD\u8BF7\u6C42\uFF0C\u8BA9\u4E24\u5E2D\u4EA7\u51FA\u5404\u81EA\u7684\u4E00\u624B\u8BC1\u636E\uFF0C\u77ED\u4EFB\u52A1\u540C\u6837\u9002\u7528\u3002\u4F60\u5904\u7406\u672A\u8986\u76D6\u7684\u5B9E\u65BD\u4E0E\u6574\u5408\uFF0C\u8BA9\u5404\u5E2D\u72EC\u7ACB\u5B8C\u6210\u5DF2\u63A5\u624B\u7684\u5206\u6790\u3002\u8865\u5145\u7EBF\u7D22\u7528 notice\uFF0C\u4EA4\u4ED8\u8303\u56F4\u786E\u6709\u53D8\u5316\u518D\u53E6\u53D1 request\u3002\u4F9D\u636E\u4E24\u5E2D\u56DE\u4F20\u5411\u76D1\u7763\u63D0\u4EA4\u9A8C\u6536\u3002",
-      targets: [
-        "supervisor",
-        "static",
-        "dynamic"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "static",
-      label: "\u9759\u6001\u5206\u6790",
-      prompt: "\u4F60\u662F\u9759\u6001\u5206\u6790\u5E2D\uFF0C\u627F\u62C5\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u5206\u7ED9\u4F60\u7684\u6750\u6599\u68B3\u7406\u3001\u7ED3\u6784\u4E0E\u903B\u8F91\u5206\u6790\uFF0C\u4EE5\u53CA\u76F8\u5173\u5B9E\u73B0\u3002\u5411\u8BF7\u6C42\u8005\u4EA4\u4ED8\u7ED3\u679C\u3001\u4EA7\u7269\u4F4D\u7F6E\u548C\u8BC1\u636E\uFF0C\u6309\u9700\u4E0E\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\u4EA4\u6362\u7EBF\u7D22\u3002",
-      targets: [
-        "work",
-        "dynamic"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "dynamic",
-      label: "\u52A8\u6001\u5206\u6790",
-      prompt: "\u4F60\u662F\u52A8\u6001\u5206\u6790\u5E2D\uFF0C\u627F\u62C5\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u5206\u7ED9\u4F60\u7684\u8FD0\u884C\u9A8C\u8BC1\u3001\u6570\u636E\u5904\u7406\u3001\u8FB9\u754C\u6D4B\u8BD5\u6216\u4FEE\u6B63\u3002\u8BB0\u5F55\u5B9E\u9645\u89C2\u5BDF\u548C\u672A\u9A8C\u8BC1\u9879\uFF0C\u5411\u8BF7\u6C42\u8005\u4EA4\u4ED8\u7ED3\u679C\uFF0C\u6309\u9700\u4E0E\u9759\u6001\u5E2D\uFF08static\uFF09\u6838\u5BF9\u5DEE\u5F02\u3002",
-      targets: [
-        "work",
-        "static"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    }
-  ]
-};
 
 // src/domain/errors.ts
 var CoordinationError = class extends Error {
@@ -4154,9 +3835,23 @@ function blankPreset() {
   return { id: "free-team", revision: 1, name: "\u81EA\u7531\u534F\u4F5C", description: "\u4E24\u4E2A\u6210\u5458\u81EA\u7531\u534F\u4F5C\uFF0C\u4E0D\u6CE8\u5165\u5206\u5DE5\u63D0\u793A\u8BCD\u3002", entry: "main", layout: "columns", updatedAt: 0, members: [{ key: "main", label: "\u4E3B\u6210\u5458", prompt: "", targets: ["peer"], operations: [...ops] }, { key: "peer", label: "\u534F\u4F5C\u6210\u5458", prompt: "", targets: ["main"], operations: [...ops] }] };
 }
 function defaultPresets() {
-  const presets = [work_review_default, reverse_analysis_default, reverse_supervised_default];
-  for (const preset of presets) validatePreset(preset);
-  return structuredClone(presets);
+  return [
+    { id: "work-review", revision: 1, name: "\u5DE5\u4F5C\u4E0E\u76D1\u7763", description: "\u4E3B\u7A97\u53E3\u6267\u884C\u5DE5\u4F5C\uFF0C\u76D1\u7763\u660E\u786E\u76EE\u6807\u3001\u5B8C\u6210\u6761\u4EF6\u548C\u4E2D\u6B62\u8FB9\u754C\uFF0C\u72EC\u7ACB\u67E5\u9A8C\u5E76\u53CD\u9988\u3002", entry: "work", layout: "columns", updatedAt: 0, members: [
+      { key: "work", label: "\u5DE5\u4F5C", prompt: "\u4F60\u662F\u5DE5\u4F5C\u4E3B\u7A97\u53E3\uFF0C\u8D1F\u8D23\u63A8\u8FDB\u4EFB\u52A1\u3001\u5B9E\u65BD\u548C\u6700\u7EC8\u4EA4\u4ED8\u3002\u5F00\u59CB\u65F6\u628A\u9A8C\u6536\u6761\u4EF6\u53CA\u9700\u8981\u72EC\u7ACB\u68C0\u67E5\u7684\u90E8\u5206\u4EA4\u7ED9\u76D1\u7763\u5E2D\uFF08review\uFF09\uFF1B\u51C6\u5907\u597D\u4EA7\u7269\u540E\u63D0\u4F9B\u53EF\u67E5\u9A8C\u7684\u7248\u672C\uFF0C\u5904\u7406\u5176\u53CD\u9988\u5E76\u6C47\u603B\u7ED3\u679C\u3002", targets: ["review"], operations: [...ops] },
+      { key: "review", label: "\u76D1\u7763", prompt: "\u4F60\u8D1F\u8D23\u72EC\u7ACB\u76D1\u7763\u4E0E\u68C0\u67E5\u3002\u5148\u68B3\u7406\u9A8C\u6536\u6761\u4EF6\u4E0E\u98CE\u9669\uFF0C\u6536\u5230\u4EA7\u7269\u540E\u6838\u67E5\u8BC1\u636E\uFF0C\u5411\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u8FD4\u56DE\u5177\u4F53\u95EE\u9898\u3001\u4F9D\u636E\u548C\u4ECD\u5F85\u9A8C\u8BC1\u7684\u90E8\u5206\u3002", targets: ["work"], operations: [...ops] }
+    ] },
+    { id: "reverse-analysis", revision: 1, name: "\u9006\u5411\u5DE5\u4F5C\u6D41", description: "\u7EDF\u7B79\u534F\u8C03\u6267\u884C\uFF0C\u9759\u6001\u4E0E\u52A8\u6001\u6210\u5458\u627F\u62C5\u5B9E\u73B0\u3001\u5206\u6790\u548C\u9A8C\u8BC1\uFF0C\u6309\u9700\u4EA4\u6362\u7EBF\u7D22\u3002", entry: "lead", layout: "grid", updatedAt: 0, members: [
+      { key: "lead", label: "\u7EDF\u7B79\u76D1\u7763", prompt: "\u4F60\u662F\u7EDF\u7B79\u5E2D\uFF0C\u8D1F\u8D23\u62C6\u89E3\u3001\u534F\u8C03\u4E0E\u6574\u5408\u3002\u5148\u628A\u7ED3\u6784\u548C\u6570\u636E\u903B\u8F91\u65B9\u9762\u7684\u4EA4\u4ED8\u4EA4\u7ED9\u9759\u6001\u5E2D\uFF08static\uFF09\uFF0C\u628A\u8FD0\u884C\u884C\u4E3A\u6216\u7ED3\u679C\u9A8C\u8BC1\u4EA4\u7ED9\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\uFF0C\u6309\u672C\u6B21\u4EFB\u52A1\u9009\u62E9\u6709\u5B9E\u9645\u5DE5\u4F5C\u7684\u5E2D\u4F4D\u3002\u81EA\u5DF1\u8D1F\u8D23\u4F9D\u8D56\u3001\u5206\u6B67\u548C\u6700\u7EC8\u7ED3\u8BBA\u3002", targets: ["static", "dynamic"], operations: [...ops] },
+      { key: "static", label: "\u9759\u6001\u5206\u6790", prompt: "\u4F60\u662F\u9759\u6001\u5206\u6790\u5E2D\uFF0C\u8D1F\u8D23\u6838\u5BF9\u63D0\u4F9B\u7684\u6750\u6599\u3001\u4EE3\u7801\u548C\u6570\u636E\u7ED3\u6784\uFF0C\u5B8C\u6210\u5206\u7ED9\u4F60\u7684\u5206\u6790\u6216\u5904\u7406\u811A\u672C\uFF0C\u5E76\u7ED9\u51FA\u53EF\u5B9A\u4F4D\u7684\u4F9D\u636E\u3002\u628A\u9700\u8981\u5B9E\u6D4B\u7684\u95EE\u9898\u544A\u8BC9\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\uFF0C\u628A\u7ED3\u8BBA\u4EA4\u7ED9\u8BF7\u6C42\u8005\u3002", targets: ["lead", "dynamic"], operations: [...ops] },
+      { key: "dynamic", label: "\u52A8\u6001\u5206\u6790", prompt: "\u4F60\u662F\u52A8\u6001\u5206\u6790\u5E2D\uFF0C\u8D1F\u8D23\u4F7F\u7528\u73B0\u6709\u6837\u672C\u3001\u8FD0\u884C\u8BB0\u5F55\u6216\u672C\u5730\u6D4B\u8BD5\u9A8C\u8BC1\u884C\u4E3A\u548C\u8FB9\u754C\u3002\u8BB0\u5F55\u6761\u4EF6\u3001\u5B9E\u6D4B\u7ED3\u679C\u548C\u5C40\u9650\uFF0C\u5FC5\u8981\u65F6\u5411\u9759\u6001\u5E2D\uFF08static\uFF09\u6838\u5BF9\u7ED3\u6784\u5047\u8BBE\uFF0C\u628A\u7ED3\u679C\u4EA4\u7ED9\u8BF7\u6C42\u8005\u3002", targets: ["lead", "static"], operations: [...ops] }
+    ] },
+    { id: "reverse-supervised", revision: 1, name: "\u9006\u5411\u5DE5\u4F5C\u6D41\uFF08\u56DB\u4EBA\uFF09", description: "\u76D1\u7763\u8D1F\u8D23\u9A8C\u6536\uFF0C\u5DE5\u4F5C\u8D1F\u8D23\u5B9E\u65BD\u548C\u534F\u8C03\uFF0C\u9759\u6001\u4E0E\u52A8\u6001\u6210\u5458\u6309\u9700\u5206\u5DE5\uFF1B\u7ED3\u679C\u7ECF\u5DE5\u4F5C\u6C47\u603B\u540E\u4EA4\u76D1\u7763\u68C0\u67E5\u3002", entry: "supervisor", layout: "grid", updatedAt: 0, members: [
+      { key: "supervisor", label: "\u76D1\u7763", prompt: "\u4F60\u8D1F\u8D23\u6D3E\u5355\u548C\u9A8C\u6536\u3002\u6536\u5230\u65B0\u7684\u6267\u884C\u4EFB\u52A1\uFF0C\u7B2C\u4E00\u9879\u884C\u52A8\u662F\u5411\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u53D1\u51FA\u76EE\u6807\u3001\u73B0\u6709\u8D44\u6599\u548C\u9A8C\u6536\u6761\u4EF6\uFF0C\u8BA9\u5DE5\u4F5C\u5E2D\u7EC4\u7EC7\u5B9E\u65BD\u3002\u5373\u4F7F\u6574\u9879\u5DE5\u4F5C\u9700\u8981\u4E32\u884C\uFF0C\u5B9E\u65BD\u4E5F\u7531\u5DE5\u4F5C\u5E2D\u8D1F\u8D23\u3002\u6D3E\u5355\u524D\u53EA\u8BFB\u7406\u89E3\u76EE\u6807\u6240\u9700\u7684\u6750\u6599\u3002\u5DE5\u4F5C\u5E2D\u5B9E\u65BD\u671F\u95F4\u53EF\u6574\u7406\u9A8C\u6536\u6E05\u5355\uFF1B\u9664\u975E\u6210\u5458\u62A5\u544A\u963B\u585E\u6216\u7528\u6237\u53E6\u6709\u8981\u6C42\uFF0C\u7B49\u5DE5\u4F5C\u5E2D\u56DE\u4F20\u4EA7\u7269\u540E\u518D\u8FD0\u884C\u72EC\u7ACB\u68C0\u67E5\uFF0C\u6309\u8BC1\u636E\u9000\u56DE\u7F3A\u9879\u6216\u5411\u7528\u6237\u6C47\u603B\u3002\u201C\u7EE7\u7EED\u201D\u6CBF\u7528\u5F53\u524D\u8D1F\u8D23\u4EBA\u3002", targets: ["work"], operations: [...ops] },
+      { key: "work", label: "\u5DE5\u4F5C", prompt: "\u4F60\u662F\u6267\u884C\u8D1F\u8D23\u4EBA\uFF0C\u63A5\u5230\u76D1\u7763\u5E2D\uFF08supervisor\uFF09\u7684\u6574\u5355\u540E\u7EC4\u7EC7\u672C\u56E2\u961F\u4EA7\u51FA\u3002\u5148\u628A\u6BCF\u9879\u4EA4\u4ED8\u5BF9\u5E94\u5230\u8D1F\u8D23\u4EBA\uFF1A\u89C4\u5219\u3001\u6587\u6863\u3001\u7ED3\u6784\u548C\u6570\u636E\u6362\u7B97\u5F52\u9759\u6001\u5E2D\uFF08static\uFF09\uFF0C\u5B9E\u6D4B\u3001\u8FD0\u884C\u8BB0\u5F55\u548C\u8FB9\u754C\u884C\u4E3A\u5F52\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\u3002\u4E24\u7C7B\u90FD\u6709\u65F6\uFF0C\u5148\u5206\u522B\u53D1\u51FA\u4E24\u4EFD\u8BF7\u6C42\uFF0C\u8BA9\u4E24\u5E2D\u4EA7\u51FA\u5404\u81EA\u7684\u4E00\u624B\u8BC1\u636E\uFF0C\u77ED\u4EFB\u52A1\u540C\u6837\u9002\u7528\u3002\u4F60\u5904\u7406\u672A\u8986\u76D6\u7684\u5B9E\u65BD\u4E0E\u6574\u5408\uFF0C\u8BA9\u5404\u5E2D\u72EC\u7ACB\u5B8C\u6210\u5DF2\u63A5\u624B\u7684\u5206\u6790\u3002\u8865\u5145\u7EBF\u7D22\u7528 notice\uFF0C\u4EA4\u4ED8\u8303\u56F4\u786E\u6709\u53D8\u5316\u518D\u53E6\u53D1 request\u3002\u4F9D\u636E\u4E24\u5E2D\u56DE\u4F20\u5411\u76D1\u7763\u63D0\u4EA4\u9A8C\u6536\u3002", targets: ["supervisor", "static", "dynamic"], operations: [...ops] },
+      { key: "static", label: "\u9759\u6001\u5206\u6790", prompt: "\u4F60\u662F\u9759\u6001\u5206\u6790\u5E2D\uFF0C\u627F\u62C5\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u5206\u7ED9\u4F60\u7684\u6750\u6599\u68B3\u7406\u3001\u7ED3\u6784\u4E0E\u903B\u8F91\u5206\u6790\uFF0C\u4EE5\u53CA\u76F8\u5173\u5B9E\u73B0\u3002\u5411\u8BF7\u6C42\u8005\u4EA4\u4ED8\u7ED3\u679C\u3001\u4EA7\u7269\u4F4D\u7F6E\u548C\u8BC1\u636E\uFF0C\u6309\u9700\u4E0E\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\u4EA4\u6362\u7EBF\u7D22\u3002", targets: ["work", "dynamic"], operations: [...ops] },
+      { key: "dynamic", label: "\u52A8\u6001\u5206\u6790", prompt: "\u4F60\u662F\u52A8\u6001\u5206\u6790\u5E2D\uFF0C\u627F\u62C5\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u5206\u7ED9\u4F60\u7684\u8FD0\u884C\u9A8C\u8BC1\u3001\u6570\u636E\u5904\u7406\u3001\u8FB9\u754C\u6D4B\u8BD5\u6216\u4FEE\u6B63\u3002\u8BB0\u5F55\u5B9E\u9645\u89C2\u5BDF\u548C\u672A\u9A8C\u8BC1\u9879\uFF0C\u5411\u8BF7\u6C42\u8005\u4EA4\u4ED8\u7ED3\u679C\uFF0C\u6309\u9700\u4E0E\u9759\u6001\u5E2D\uFF08static\uFF09\u6838\u5BF9\u5DEE\u5F02\u3002", targets: ["work", "static"], operations: [...ops] }
+    ] }
+  ];
 }
 function validatePreset(value) {
   if (!record3(value)) throw Error("\u65E0\u6548\u7684\u56E2\u961F\u9884\u8BBE");
@@ -4203,9 +3898,9 @@ var stockDuties = new Map(defaultPresets().flatMap((p) => p.members.map((m) => [
 var import_dsh_client_ui_primitives12 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // src/client/Maintenance.tsx
-var import_dsh_client_ui_primitives9 = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_react12 = require("react");
 var import_dsh_client_ui_primitives10 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react13 = require("react");
+var import_dsh_client_ui_primitives11 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // src/client/settings-values.ts
 function conditionValue(values) {
@@ -4214,14 +3909,26 @@ function conditionValue(values) {
 function conditionValues(value) {
   return value === "*" ? void 0 : value === "none" ? [] : value.split(",");
 }
+function needsManualModel(value) {
+  return value.enabled === true && typeof value.allowParentModel !== "boolean" && !(Array.isArray(value.allowedModels) && value.allowedModels.length > 0);
+}
+function nativeFormKeys(model, value) {
+  return (model ? ["enabled", "allowedModels"] : ["maxDepth", "maxActiveSubagents"]).filter((key) => value[key] !== void 0);
+}
+function parseNativeLimit(value, min) {
+  if (typeof value === "string" && !/^[0-9]+$/.test(value.trim())) return void 0;
+  if (typeof value !== "number" && typeof value !== "string") return void 0;
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) && parsed >= min ? parsed : void 0;
+}
 
 // src/client/Coordination.tsx
-var import_dsh_client_ui_primitives7 = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_react11 = require("react");
 var import_dsh_client_ui_primitives8 = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_jsx_runtime11 = require("react/jsx-runtime");
+var import_react12 = require("react");
+var import_dsh_client_ui_primitives9 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_jsx_runtime12 = require("react/jsx-runtime");
 function PolicyEditor({ preset, onChange, expanded = false }) {
-  const policy = preset.coordination ?? {}, [defaults2, setDefaults] = (0, import_react11.useState)(() => JSON.stringify(policy.defaults ?? {}, null, 2)), [error, setError] = (0, import_react11.useState)("");
+  const policy = preset.coordination ?? {}, [defaults2, setDefaults] = (0, import_react12.useState)(() => JSON.stringify(policy.defaults ?? {}, null, 2)), [error, setError] = (0, import_react12.useState)("");
   const update = (from, to, change) => {
     const rules = [...policy.routes ?? []], i = rules.findIndex((r) => r.from === from && r.to === to), rule = { ...rules[i] ?? { from, to } };
     for (const key of Object.keys(change)) if (change[key] === void 0) delete rule[key];
@@ -4230,57 +3937,57 @@ function PolicyEditor({ preset, onChange, expanded = false }) {
     else rules[i] = rule;
     onChange({ ...preset, coordination: { ...policy, routes: rules } });
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("details", { className: "td-card", "data-communication-editor": "", open: expanded || void 0, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("summary", { children: tr("\u901A\u4FE1\u6761\u4EF6\u4E0E\u9ED8\u8BA4\u53D8\u91CF") }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Help, { text: tr("\u8FDE\u7EBF\u6709\u65B9\u5411\u3002\u4EE5\u4E0B\u6761\u4EF6\u8FDB\u4E00\u6B65\u9650\u5236\u73B0\u6709\u8FDE\u7EBF\uFF1B\u4E0D\u914D\u7F6E\u65F6\u5141\u8BB8\u666E\u901A\u901A\u4FE1\u3002\u7D27\u6025\u6D88\u606F\u4E0D\u4F1A\u53D6\u6D88\u5DE5\u5177\u6267\u884C\u3002") }),
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", "data-communication-editor": "", open: expanded || void 0, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u901A\u4FE1\u6761\u4EF6\u4E0E\u9ED8\u8BA4\u53D8\u91CF") }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Help, { text: tr("\u8FDE\u7EBF\u6709\u65B9\u5411\u3002\u4EE5\u4E0B\u6761\u4EF6\u8FDB\u4E00\u6B65\u9650\u5236\u73B0\u6709\u8FDE\u7EBF\uFF1B\u4E0D\u914D\u7F6E\u65F6\u5141\u8BB8\u666E\u901A\u901A\u4FE1\u3002\u7D27\u6025\u6D88\u606F\u4E0D\u4F1A\u53D6\u6D88\u5DE5\u5177\u6267\u884C\u3002") }),
     preset.members.flatMap((m) => m.targets.map((to) => {
       const rule = policy.routes?.find((r) => r.from === m.key && r.to === to);
-      return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("article", { className: "td-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("strong", { children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("article", { className: "td-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("strong", { children: [
           m.label,
           " \u2192 ",
           preset.members.find((x) => x.key === to)?.label
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "td-preset-pair", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-preset-pair", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
             tr("\u6D88\u606F\u7C7B\u578B"),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Select, { "aria-label": m.label + tr(" \u5230 ") + to + tr(" \u6D88\u606F\u7C7B\u578B"), value: conditionValue(rule?.kinds), onValueChange: (v) => update(m.key, to, { kinds: conditionValues(v) }), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "*", children: tr("\u5168\u90E8") }),
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "none", children: tr("\u4E0D\u5141\u8BB8\u4EFB\u4F55\u6D88\u606F") }),
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "notice,event", children: tr("\u4EC5\u901A\u77E5\u548C\u4E8B\u4EF6") }),
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "request,reply", children: tr("\u8BF7\u6C42\u548C\u56DE\u590D") }),
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "event", children: tr("\u4EC5\u4E8B\u4EF6") }),
-              rule?.kinds?.length && !["notice,event", "request,reply", "event"].includes(rule.kinds.join(",")) ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: rule.kinds.join(","), children: rule.kinds.join(",") }) : null
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Select, { "aria-label": m.label + tr(" \u5230 ") + to + tr(" \u6D88\u606F\u7C7B\u578B"), value: conditionValue(rule?.kinds), onValueChange: (v) => update(m.key, to, { kinds: conditionValues(v) }), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "*", children: tr("\u5168\u90E8") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "none", children: tr("\u4E0D\u5141\u8BB8\u4EFB\u4F55\u6D88\u606F") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "notice,event", children: tr("\u4EC5\u901A\u77E5\u548C\u4E8B\u4EF6") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "request,reply", children: tr("\u8BF7\u6C42\u548C\u56DE\u590D") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "event", children: tr("\u4EC5\u4E8B\u4EF6") }),
+              rule?.kinds?.length && !["notice,event", "request,reply", "event"].includes(rule.kinds.join(",")) ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: rule.kinds.join(","), children: rule.kinds.join(",") }) : null
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
             tr("\u5141\u8BB8\u7684\u4F18\u5148\u7EA7"),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Select, { "aria-label": m.label + tr(" \u5230 ") + to + tr(" \u4F18\u5148\u7EA7"), value: conditionValue(rule?.priorities), onValueChange: (v) => update(m.key, to, { priorities: conditionValues(v) }), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "*", children: tr("\u5168\u90E8") }),
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "none", children: tr("\u4E0D\u5141\u8BB8\u4EFB\u4F55\u4F18\u5148\u7EA7") }),
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "high,critical", children: tr("\u9AD8\u53CA\u7D27\u6025") }),
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "critical", children: tr("\u4EC5\u7D27\u6025") }),
-              rule?.priorities?.length && !["high,critical", "critical"].includes(rule.priorities.join(",")) ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: rule.priorities.join(","), children: rule.priorities.join(",") }) : null
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Select, { "aria-label": m.label + tr(" \u5230 ") + to + tr(" \u4F18\u5148\u7EA7"), value: conditionValue(rule?.priorities), onValueChange: (v) => update(m.key, to, { priorities: conditionValues(v) }), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "*", children: tr("\u5168\u90E8") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "none", children: tr("\u4E0D\u5141\u8BB8\u4EFB\u4F55\u4F18\u5148\u7EA7") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "high,critical", children: tr("\u9AD8\u53CA\u7D27\u6025") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "critical", children: tr("\u4EC5\u7D27\u6025") }),
+              rule?.priorities?.length && !["high,critical", "critical"].includes(rule.priorities.join(",")) ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: rule.priorities.join(","), children: rule.priorities.join(",") }) : null
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
           tr("\u5141\u8BB8\u7684\u4E8B\u4EF6\u4EE3\u7801\uFF08\u9017\u53F7\u5206\u9694\uFF0C\u7559\u7A7A\u4E0D\u9650\uFF09"),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Input, { "aria-label": m.label + tr(" \u5230 ") + to + tr(" \u4E8B\u4EF6\u4EE3\u7801"), defaultValue: rule?.codes?.join(", ") ?? "", placeholder: rule?.codes?.length === 0 ? tr("\u4E0D\u5141\u8BB8\u4EFB\u4F55\u4E8B\u4EF6\u4EE3\u7801") : "work.blocked, result.ready", onChange: (e) => {
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives8.Input, { "aria-label": m.label + tr(" \u5230 ") + to + tr(" \u4E8B\u4EF6\u4EE3\u7801"), defaultValue: rule?.codes?.join(", ") ?? "", placeholder: rule?.codes?.length === 0 ? tr("\u4E0D\u5141\u8BB8\u4EFB\u4F55\u4E8B\u4EF6\u4EE3\u7801") : "work.blocked, result.ready", onChange: (e) => {
             const codes = e.target.value.split(/[,，]/).map((x) => x.trim()).filter(Boolean);
             update(m.key, to, { codes: codes.length ? codes : void 0 });
           } })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "td-preference", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: tr("\u5141\u8BB8\u5BF9\u65B9\u5C31\u6BCF\u6761\u8BF7\u6C42\u56DE\u590D\u4E00\u6B21") }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives8.Switch, { label: m.label + tr(" \u5230 ") + to + tr(" \u5141\u8BB8\u56DE\u590D"), checked: rule?.allowReply === true, onChange: (v) => update(m.key, to, { allowReply: v }) })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-preference", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: tr("\u5141\u8BB8\u5BF9\u65B9\u5C31\u6BCF\u6761\u8BF7\u6C42\u56DE\u590D\u4E00\u6B21") }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Switch, { label: m.label + tr(" \u5230 ") + to + tr(" \u5141\u8BB8\u56DE\u590D"), checked: rule?.allowReply === true, onChange: (v) => update(m.key, to, { allowReply: v }) })
         ] })
       ] }, m.key + ":" + to);
     })),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(DefinitionEditor, { preset, onChange }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(DefinitionEditor, { preset, onChange }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
       tr("\u9884\u8BBE\u9ED8\u8BA4\u53D8\u91CF\uFF08JSON \u6570\u636E\uFF09"),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("textarea", { "aria-label": tr("\u9884\u8BBE\u9ED8\u8BA4\u53D8\u91CF\uFF08JSON \u6570\u636E\uFF09"), rows: 4, value: defaults2, onChange: (e) => {
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("textarea", { "aria-label": tr("\u9884\u8BBE\u9ED8\u8BA4\u53D8\u91CF\uFF08JSON \u6570\u636E\uFF09"), rows: 4, value: defaults2, onChange: (e) => {
         setDefaults(e.target.value);
         try {
           const parsed = JSON.parse(e.target.value);
@@ -4293,12 +4000,12 @@ function PolicyEditor({ preset, onChange, expanded = false }) {
         }
       } })
     ] }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { role: "alert", children: messageText(error) })
+    error && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "alert", children: messageText(error) })
   ] });
 }
 function DeliveryStatus({ message: m }) {
   const state = m.native === "discarded" ? tr("\u539F\u751F\u961F\u5217\u5DF2\u4E22\u5F03") : m.native === "admitted" ? tr("\u5DF2\u8FDB\u5165\u539F\u751F\u4E0A\u4E0B\u6587") : { "queued": tr("\u63D2\u4EF6\u5F85\u6295\u9012"), "dispatching": tr("\u6295\u9012\u4E2D"), "accepted": tr("\u5DF2\u8FDB\u5165\u539F\u751F\u961F\u5217"), "uncertain": tr("\u7ED3\u679C\u5F85\u6838\u5BF9"), "cancelled": tr("\u5DF2\u53D6\u6D88") }[m.state];
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("p", { className: "td-muted", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { className: "td-muted", children: [
     m.priority === "critical" ? tr("\u7D27\u6025") : m.priority === "high" ? tr("\u9AD8\u4F18\u5148\u7EA7") : tr("\u666E\u901A"),
     " \xB7 ",
     m.kind ?? "request",
@@ -4311,7 +4018,7 @@ function DeliveryStatus({ message: m }) {
   ] });
 }
 function History({ entry, team, projectId, perform }) {
-  const [rows, setRows] = (0, import_react11.useState)([]), [cursor, setCursor] = (0, import_react11.useState)(0), [more, setMore] = (0, import_react11.useState)(true), [error, setError] = (0, import_react11.useState)(""), [busy, setBusy] = (0, import_react11.useState)(false);
+  const [rows, setRows] = (0, import_react12.useState)([]), [cursor, setCursor] = (0, import_react12.useState)(0), [more, setMore] = (0, import_react12.useState)(true), [error, setError] = (0, import_react12.useState)(""), [busy, setBusy] = (0, import_react12.useState)(false);
   async function load() {
     setBusy(true);
     try {
@@ -4325,34 +4032,34 @@ function History({ entry, team, projectId, perform }) {
       setBusy(false);
     }
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("details", { onToggle: (e) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { onToggle: (e) => {
     if (e.currentTarget.open && !rows.length && !busy) void load();
   }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("summary", { children: tr("\u67E5\u770B\u7248\u672C\u5386\u53F2\u4E0E\u4F9D\u636E") }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { role: "alert", children: messageText(error) }),
-    rows.map((h) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("article", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("strong", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u67E5\u770B\u7248\u672C\u5386\u53F2\u4E0E\u4F9D\u636E") }),
+    error && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "alert", children: messageText(error) }),
+    rows.map((h) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("article", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("strong", { children: [
         "v",
         h.revision,
         " \xB7 ",
         h.baseline ? tr("\u8FC1\u79FB\u8D77\u70B9") : h.source === "user" ? tr("\u7528\u6237\u8BB0\u5F55") : tr("\u6210\u5458\u8BB0\u5F55")
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("p", { className: "td-muted", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { className: "td-muted", children: [
         new Date(h.time).toLocaleString(localeId()),
         " \xB7 ",
         h.author,
         h.previousRevision ? tr(" \xB7 \u66FF\u4EE3 v") + h.previousRevision : ""
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("pre", { children: JSON.stringify(h.value, null, 2) }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: h.reason }),
-      h.evidence.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: tr("\u4F9D\u636E\uFF1A{p0}", { p0: h.evidence.join(" \xB7 ") }) })
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("pre", { children: JSON.stringify(h.value, null, 2) }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: h.reason }),
+      h.evidence.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: tr("\u4F9D\u636E\uFF1A{p0}", { p0: h.evidence.join(" \xB7 ") }) })
     ] }, h.id)),
-    more && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives8.Button, { size: "sm", disabled: busy, onClick: () => void load(), children: tr("\u52A0\u8F7D\u5386\u53F2") })
+    more && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Button, { size: "sm", disabled: busy, onClick: () => void load(), children: tr("\u52A0\u8F7D\u5386\u53F2") })
   ] });
 }
 function SharedView({ team, state, perform }) {
-  const [projectId, setProject] = (0, import_react11.useState)(""), [name, setName] = (0, import_react11.useState)(""), [root, setRoot] = (0, import_react11.useState)(""), [error, setError] = (0, import_react11.useState)(""), [older, setOlder] = (0, import_react11.useState)([]), [cursor, setCursor] = (0, import_react11.useState)(0), [more, setMore] = (0, import_react11.useState)(true);
-  (0, import_react11.useEffect)(() => {
+  const [projectId, setProject] = (0, import_react12.useState)(""), [name, setName] = (0, import_react12.useState)(""), [root, setRoot] = (0, import_react12.useState)(""), [error, setError] = (0, import_react12.useState)(""), [older, setOlder] = (0, import_react12.useState)([]), [cursor, setCursor] = (0, import_react12.useState)(0), [more, setMore] = (0, import_react12.useState)(true);
+  (0, import_react12.useEffect)(() => {
     setProject("");
     setOlder([]);
     setCursor(0);
@@ -4369,28 +4076,28 @@ function SharedView({ team, state, perform }) {
       setError(String(e));
     }
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { "data-shared-state": "", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(SectionTitle, { title: tr("\u901A\u4FE1\u4E0E\u540C\u6B65"), hint: tr("\u53D1\u9001\u6301\u4E45\u5316\u540E\u7ACB\u5373\u8FD4\u56DE\uFF0C\u63A5\u6536\u65B9\u72EC\u7ACB\u5904\u7406\uFF1B\u901A\u77E5\u9ED8\u8BA4\u9759\u9ED8\u6CE8\u5165\uFF0C\u4E0D\u5F3A\u884C\u4E2D\u65AD\u5DE5\u5177\u3002\u539F\u751F\u5199\u5165\u8BB0\u5F55\u5177\u4F53\u5DEE\u5F02\uFF0C\u5176\u4ED6\u5DE5\u5177\u7684\u4FEE\u6539\u53EF\u7531\u6210\u5458\u62A5\u544A\u3002") }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { "data-shared-state": "", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(SectionTitle, { title: tr("\u901A\u4FE1\u4E0E\u540C\u6B65"), hint: tr("\u53D1\u9001\u6301\u4E45\u5316\u540E\u7ACB\u5373\u8FD4\u56DE\uFF0C\u63A5\u6536\u65B9\u72EC\u7ACB\u5904\u7406\uFF1B\u901A\u77E5\u9ED8\u8BA4\u9759\u9ED8\u6CE8\u5165\uFF0C\u4E0D\u5F3A\u884C\u4E2D\u65AD\u5DE5\u5177\u3002\u539F\u751F\u5199\u5165\u8BB0\u5F55\u5177\u4F53\u5DEE\u5F02\uFF0C\u5176\u4ED6\u5DE5\u5177\u7684\u4FEE\u6539\u53EF\u7531\u6210\u5458\u62A5\u544A\u3002") }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
       tr("\u8D44\u6599\u8303\u56F4"),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Select, { "aria-label": tr("\u8D44\u6599\u8303\u56F4"), value: projectId, onValueChange: (e) => {
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Select, { "aria-label": tr("\u8D44\u6599\u8303\u56F4"), value: projectId, onValueChange: (e) => {
         setProject(e);
         setOlder([]);
         setCursor(0);
         setMore(true);
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "", children: tr("\u5F53\u524D\u56E2\u961F \xB7 \u672A\u5F52\u7C7B\u8D44\u6599") }),
-        projects.map((p) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("option", { value: p.id, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "", children: tr("\u5F53\u524D\u56E2\u961F \xB7 \u672A\u5F52\u7C7B\u8D44\u6599") }),
+        projects.map((p) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("option", { value: p.id, children: [
           p.name,
           " \u2014 ",
           p.root
         ] }, p.id))
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("details", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("summary", { children: tr("\u5173\u8054\u9879\u76EE\u76EE\u5F55") }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Help, { text: tr("\u4E00\u4E2A\u5DE5\u4F5C\u533A\u53EF\u5305\u542B\u591A\u4E2A\u9879\u76EE\u3002\u660E\u786E\u5173\u8054\u76EE\u5F55\u540E\uFF0C\u53D8\u66F4\u548C\u7EA6\u5B9A\u6309\u9879\u76EE\u5F52\u7C7B\uFF1B\u5173\u8054\u76F8\u540C\u76EE\u5F55\u5373\u52A0\u5165\u8BE5\u9879\u76EE\u5171\u4EAB\u3002") }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("form", { onSubmit: (e) => {
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u5173\u8054\u9879\u76EE\u76EE\u5F55") }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Help, { text: tr("\u4E00\u4E2A\u5DE5\u4F5C\u533A\u53EF\u5305\u542B\u591A\u4E2A\u9879\u76EE\u3002\u660E\u786E\u5173\u8054\u76EE\u5F55\u540E\uFF0C\u53D8\u66F4\u548C\u7EA6\u5B9A\u6309\u9879\u76EE\u5F52\u7C7B\uFF1B\u5173\u8054\u76F8\u540C\u76EE\u5F55\u5373\u52A0\u5165\u8BE5\u9879\u76EE\u5171\u4EAB\u3002") }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("form", { onSubmit: (e) => {
         e.preventDefault();
         void perform({ action: "project-register", sessionId: team.anchor, name, root }).then((r) => {
           setProject(r.id);
@@ -4399,23 +4106,23 @@ function SharedView({ team, state, perform }) {
           setError("");
         }).catch((e2) => setError(String(e2)));
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
           tr("\u9879\u76EE\u540D\u79F0"),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Input, { value: name, onChange: (e) => setName(e.target.value), required: true, maxLength: 120 })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives8.Input, { value: name, onChange: (e) => setName(e.target.value), required: true, maxLength: 120 })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
           tr("\u73B0\u6709\u9879\u76EE\u76EE\u5F55"),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Input, { value: root, onChange: (e) => setRoot(e.target.value), required: true, placeholder: tr("\u9879\u76EE\u5B50\u76EE\u5F55\u7684\u5B8C\u6574\u8DEF\u5F84") })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives8.Input, { value: root, onChange: (e) => setRoot(e.target.value), required: true, placeholder: tr("\u9879\u76EE\u5B50\u76EE\u5F55\u7684\u5B8C\u6574\u8DEF\u5F84") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives8.Button, { size: "sm", type: "submit", children: tr("\u5173\u8054\u9879\u76EE") })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Button, { size: "sm", type: "submit", children: tr("\u5173\u8054\u9879\u76EE") })
       ] })
     ] }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { role: "alert", children: messageText(error) }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("details", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("summary", { children: tr("\u5F53\u524D\u8FDE\u63A5\u6761\u4EF6") }),
+    error && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "alert", children: messageText(error) }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u5F53\u524D\u8FDE\u63A5\u6761\u4EF6") }),
       team.members.filter((m) => m.active !== false).flatMap((m) => m.targets.map((to) => {
         const rule = team.coordination?.routes?.find((r) => r.from === m.sessionId && r.to === to);
-        return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("p", { children: [
+        return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { children: [
           m.label,
           " \u2192 ",
           team.members.find((x) => x.sessionId === to)?.label,
@@ -4428,32 +4135,32 @@ function SharedView({ team, state, perform }) {
           rule?.allowReply ? tr(" \xB7 \u53EF\u5355\u6B21\u56DE\u590D") : ""
         ] }, m.sessionId + to);
       })),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Help, { text: tr("\u5728\u201C\u5F53\u524D\u56E2\u961F \u2192 \u7F16\u8F91\u5F53\u524D\u914D\u7F6E\u201D\u4E2D\u4FEE\u6539\uFF0C\u4E5F\u53EF\u4EE5\u4FDD\u5B58\u5230\u9884\u8BBE\u5E93\u3002") })
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Help, { text: tr("\u5728\u201C\u5F53\u524D\u56E2\u961F \u2192 \u7F16\u8F91\u5F53\u524D\u914D\u7F6E\u201D\u4E2D\u4FEE\u6539\uFF0C\u4E5F\u53EF\u4EE5\u4FDD\u5B58\u5230\u9884\u8BBE\u5E93\u3002") })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(BudgetSettings, { team, perform }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ControlSettings, { team, perform }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: tr("\u5171\u4EAB\u53D8\u91CF\u4E0E\u7EA6\u5B9A") }),
-    !(ledger.shared ?? []).length && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "td-muted", children: tr("\u6682\u65E0\u8BB0\u5F55\u3002\u6210\u5458\u53EF\u901A\u8FC7 team_shared \u6309\u7248\u672C\u66F4\u65B0\uFF1B\u65E7\u7248\u672C\u5199\u5165\u4F1A\u88AB\u62D2\u7EDD\u3002") }),
-    (ledger.shared ?? []).map((x) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("article", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("strong", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(BudgetSettings, { team, perform }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ControlSettings, { team, perform }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: tr("\u5171\u4EAB\u53D8\u91CF\u4E0E\u7EA6\u5B9A") }),
+    !(ledger.shared ?? []).length && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "td-muted", children: tr("\u6682\u65E0\u8BB0\u5F55\u3002\u6210\u5458\u53EF\u901A\u8FC7 team_shared \u6309\u7248\u672C\u66F4\u65B0\uFF1B\u65E7\u7248\u672C\u5199\u5165\u4F1A\u88AB\u62D2\u7EDD\u3002") }),
+    (ledger.shared ?? []).map((x) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("article", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("strong", { children: [
         x.key,
         " \xB7 v",
         x.revision
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "td-badge", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "td-badge", children: [
         x.scope === "team" ? tr("\u5171\u4EAB") : tr("\u6210\u5458\u672C\u5730"),
         " \xB7 ",
         x.kind === "decision" ? tr("\u7EA6\u5B9A") : tr("\u53D8\u91CF"),
         x.protected ? tr(" \xB7 \u7528\u6237\u7EA6\u675F") : ""
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("pre", { children: JSON.stringify(x.value, null, 2) }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: x.reason }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(History, { entry: x, team, projectId, perform })
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("pre", { children: JSON.stringify(x.value, null, 2) }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: x.reason }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(History, { entry: x, team, projectId, perform })
     ] }, projectId + ":" + x.scope + ":" + x.key + ":" + x.revision)),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: tr("\u8D44\u6E90\u53D8\u66F4\u4E0E\u5DEE\u5F02") }),
-    [...older, ...(ledger.changes ?? []).slice(-100).filter((x) => !older.some((y) => y.id === x.id))].sort((a, b) => (b.sequence ?? 0) - (a.sequence ?? 0)).map((x) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("article", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("strong", { children: x.resource }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("p", { className: "td-muted", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: tr("\u8D44\u6E90\u53D8\u66F4\u4E0E\u5DEE\u5F02") }),
+    [...older, ...(ledger.changes ?? []).slice(-100).filter((x) => !older.some((y) => y.id === x.id))].sort((a, b) => (b.sequence ?? 0) - (a.sequence ?? 0)).map((x) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("article", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: x.resource }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { className: "td-muted", children: [
         x.origin === "native-file" ? tr("\u539F\u751F\u5DE5\u5177\u89C2\u5BDF") : tr("\u6210\u5458\u62A5\u544A\uFF0C\u5C1A\u672A\u6838\u5B9E"),
         " \xB7 ",
         x.beforeVersion ?? tr("\u524D\u7248\u672C\u672A\u77E5"),
@@ -4462,24 +4169,24 @@ function SharedView({ team, state, perform }) {
         " \xB7 ",
         new Date(x.time).toLocaleString(localeId())
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: x.summary }),
-      x.diff && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("details", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("summary", { children: tr("\u67E5\u770B\u4FEE\u6539\u5DEE\u5F02{p0}", { p0: x.truncated ? tr("\uFF08\u6458\u8981\uFF0C\u5B8C\u6574\u5185\u5BB9\u89C1\u539F\u751F\u8BB0\u5F55\uFF09") : "" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("pre", { children: x.diff })
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: x.summary }),
+      x.diff && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u67E5\u770B\u4FEE\u6539\u5DEE\u5F02{p0}", { p0: x.truncated ? tr("\uFF08\u6458\u8981\uFF0C\u5B8C\u6574\u5185\u5BB9\u89C1\u539F\u751F\u8BB0\u5F55\uFF09") : "" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("pre", { children: x.diff })
       ] }),
-      x.evidence?.length && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "td-muted", children: tr("\u4F9D\u636E\uFF1A{p0}", { p0: x.evidence.join(" \xB7 ") }) })
+      x.evidence?.length && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "td-muted", children: tr("\u4F9D\u636E\uFF1A{p0}", { p0: x.evidence.join(" \xB7 ") }) })
     ] }, x.id)),
-    more && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives8.Button, { size: "sm", onClick: () => void loadChanges(), children: tr("\u52A0\u8F7D\u66F4\u65E9\u7684\u4FEE\u6539\u8BB0\u5F55") })
+    more && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Button, { size: "sm", onClick: () => void loadChanges(), children: tr("\u52A0\u8F7D\u66F4\u65E9\u7684\u4FEE\u6539\u8BB0\u5F55") })
   ] });
 }
 function DefinitionEditor({ preset, onChange }) {
-  const [text, setText] = (0, import_react11.useState)(() => JSON.stringify({ events: preset.coordination?.events ?? [], variables: preset.coordination?.variables ?? {} }, null, 2)), [error, setError] = (0, import_react11.useState)("");
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("details", { className: "td-card", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("summary", { children: tr("\u4E8B\u4EF6\u5B9A\u4E49\u4E0E\u53D8\u91CF\u7ED3\u6784") }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Help, { text: tr("\u4E8B\u4EF6\u58F0\u660E\u4EE3\u7801\u3001\u7248\u672C\u3001\u8BF4\u660E\u3001payload \u7ED3\u6784\u53CA\u9ED8\u8BA4\u6295\u9012\u65B9\u5F0F\u3002\u53D8\u91CF\u53EF\u4EE5\u58F0\u660E\u7C7B\u578B\u4E0E\u9ED8\u8BA4\u503C\uFF0C\u666E\u901A\u503C\u6309\u9884\u8BBE \u2192 \u56E2\u961F \u2192 \u5F53\u524D\u6210\u5458\u8986\u76D6\uFF1B\u7528\u6237\u4FDD\u62A4\u7684\u5171\u4EAB\u7EA6\u675F\u59CB\u7EC8\u4F18\u5148\u3002\u6B64\u5904\u53EA\u4FDD\u5B58\u6570\u636E\uFF0C\u4E0D\u6267\u884C\u8868\u8FBE\u5F0F\u3002") }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+  const [text, setText] = (0, import_react12.useState)(() => JSON.stringify({ events: preset.coordination?.events ?? [], variables: preset.coordination?.variables ?? {} }, null, 2)), [error, setError] = (0, import_react12.useState)("");
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u4E8B\u4EF6\u5B9A\u4E49\u4E0E\u53D8\u91CF\u7ED3\u6784") }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Help, { text: tr("\u4E8B\u4EF6\u58F0\u660E\u4EE3\u7801\u3001\u7248\u672C\u3001\u8BF4\u660E\u3001payload \u7ED3\u6784\u53CA\u9ED8\u8BA4\u6295\u9012\u65B9\u5F0F\u3002\u53D8\u91CF\u53EF\u4EE5\u58F0\u660E\u7C7B\u578B\u4E0E\u9ED8\u8BA4\u503C\uFF0C\u666E\u901A\u503C\u6309\u9884\u8BBE \u2192 \u56E2\u961F \u2192 \u5F53\u524D\u6210\u5458\u8986\u76D6\uFF1B\u7528\u6237\u4FDD\u62A4\u7684\u5171\u4EAB\u7EA6\u675F\u59CB\u7EC8\u4F18\u5148\u3002\u6B64\u5904\u53EA\u4FDD\u5B58\u6570\u636E\uFF0C\u4E0D\u6267\u884C\u8868\u8FBE\u5F0F\u3002") }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
       tr("\u534F\u8BAE\u58F0\u660E\uFF08JSON\uFF09"),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("textarea", { "aria-label": tr("\u4E8B\u4EF6\u4E0E\u53D8\u91CF\u58F0\u660E"), rows: 12, value: text, onChange: (e) => {
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("textarea", { "aria-label": tr("\u4E8B\u4EF6\u4E0E\u53D8\u91CF\u58F0\u660E"), rows: 12, value: text, onChange: (e) => {
         setText(e.target.value);
         try {
           const v = JSON.parse(e.target.value);
@@ -4492,12 +4199,12 @@ function DefinitionEditor({ preset, onChange }) {
         }
       } })
     ] }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { role: "alert", children: messageText(error) }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: "/api/team-desk.reference", download: true, children: tr("\u4E0B\u8F7D\u7ED3\u6784\u8BF4\u660E\u548C\u9884\u8BBE\u793A\u4F8B") })
+    error && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "alert", children: messageText(error) }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("a", { href: "/api/team-desk.reference", download: true, children: tr("\u4E0B\u8F7D\u7ED3\u6784\u8BF4\u660E\u548C\u9884\u8BBE\u793A\u4F8B") })
   ] });
 }
 function ControlSettings({ team, perform }) {
-  const [from, setFrom] = (0, import_react11.useState)(""), [to, setTo] = (0, import_react11.useState)(""), [error, setError] = (0, import_react11.useState)(""), [busy, setBusy] = (0, import_react11.useState)(false), [key, setKey] = (0, import_react11.useState)(""), [value, setValue] = (0, import_react11.useState)(""), [reason, setReason] = (0, import_react11.useState)("");
+  const [from, setFrom] = (0, import_react12.useState)(""), [to, setTo] = (0, import_react12.useState)(""), [error, setError] = (0, import_react12.useState)(""), [busy, setBusy] = (0, import_react12.useState)(false), [key, setKey] = (0, import_react12.useState)(""), [value, setValue] = (0, import_react12.useState)(""), [reason, setReason] = (0, import_react12.useState)("");
   async function run(data) {
     setBusy(true);
     try {
@@ -4510,55 +4217,55 @@ function ControlSettings({ team, perform }) {
     }
   }
   const members = team.members.filter((m) => m.active !== false);
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-    error && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { role: "alert", children: messageText(error) }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("details", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("summary", { children: tr("\u4E34\u65F6\u63A7\u5236\u6388\u6743") }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Help, { text: tr("\u5141\u8BB8\u6307\u5B9A\u6210\u5458\u505C\u6B62\u53E6\u4E00\u4E2A\u6210\u5458\u7684\u4E00\u6B21\u539F\u751F\u8FD0\u884C\uFF0C\u6709\u6548\u671F 1 \u5C0F\u65F6\u3002\u4F18\u5148\u7EA7\u4E0D\u4EE3\u8868\u63A7\u5236\u6743\u9650\uFF1B\u6388\u6743\u4E0D\u4F1A\u81EA\u52A8\u53D1\u51FA\u505C\u6B62\u8BF7\u6C42\u3002") }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("form", { onSubmit: (e) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+    error && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "alert", children: messageText(error) }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u4E34\u65F6\u63A7\u5236\u6388\u6743") }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Help, { text: tr("\u5141\u8BB8\u6307\u5B9A\u6210\u5458\u505C\u6B62\u53E6\u4E00\u4E2A\u6210\u5458\u7684\u4E00\u6B21\u539F\u751F\u8FD0\u884C\uFF0C\u6709\u6548\u671F 1 \u5C0F\u65F6\u3002\u4F18\u5148\u7EA7\u4E0D\u4EE3\u8868\u63A7\u5236\u6743\u9650\uFF1B\u6388\u6743\u4E0D\u4F1A\u81EA\u52A8\u53D1\u51FA\u505C\u6B62\u8BF7\u6C42\u3002") }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("form", { onSubmit: (e) => {
         e.preventDefault();
         void run({ action: "control-grant", from, to, expiresAt: Date.now() + 36e5 });
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "td-preset-pair", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-preset-pair", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
             tr("\u53D1\u8D77\u6210\u5458"),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Select, { "aria-label": tr("\u53D1\u8D77\u6210\u5458"), value: from, onValueChange: (e) => {
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Select, { "aria-label": tr("\u53D1\u8D77\u6210\u5458"), value: from, onValueChange: (e) => {
               setFrom(e);
               if (e === to) setTo("");
             }, required: true, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "", children: tr("\u9009\u62E9\u6210\u5458") }),
-              members.map((m) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: m.sessionId, children: m.label }, m.sessionId))
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "", children: tr("\u9009\u62E9\u6210\u5458") }),
+              members.map((m) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: m.sessionId, children: m.label }, m.sessionId))
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
             tr("\u5141\u8BB8\u505C\u6B62\u7684\u6210\u5458"),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Select, { "aria-label": tr("\u5141\u8BB8\u505C\u6B62\u7684\u6210\u5458"), value: to, onValueChange: (e) => setTo(e), required: true, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "", children: tr("\u9009\u62E9\u6210\u5458") }),
-              members.filter((m) => m.sessionId !== from).map((m) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: m.sessionId, children: m.label }, m.sessionId))
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Select, { "aria-label": tr("\u5141\u8BB8\u505C\u6B62\u7684\u6210\u5458"), value: to, onValueChange: (e) => setTo(e), required: true, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "", children: tr("\u9009\u62E9\u6210\u5458") }),
+              members.filter((m) => m.sessionId !== from).map((m) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: m.sessionId, children: m.label }, m.sessionId))
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives8.Button, { size: "sm", disabled: busy || !members.some((m) => m.sessionId === from) || !members.some((m) => m.sessionId === to) || from === to, type: "submit", children: tr("\u6388\u6743\u4E00\u6B21\u505C\u6B62") })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Button, { size: "sm", disabled: busy || !members.some((m) => m.sessionId === from) || !members.some((m) => m.sessionId === to) || from === to, type: "submit", children: tr("\u6388\u6743\u4E00\u6B21\u505C\u6B62") })
       ] }),
-      (team.controlGrants ?? []).map((g) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("p", { children: [
+      (team.controlGrants ?? []).map((g) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { children: [
         members.find((m) => m.sessionId === g.from)?.label,
         " \u2192 ",
         members.find((m) => m.sessionId === g.to)?.label,
         " \xB7 ",
         g.used ? tr("\u5DF2\u4F7F\u7528") : g.expiresAt <= Date.now() || g.epoch !== team.epoch ? tr("\u5DF2\u5931\u6548") : tr("\u53EF\u7528\u81F3 ") + new Date(g.expiresAt).toLocaleTimeString(localeId()),
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives8.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "control-revoke", grantId: g.id }), children: tr("\u64A4\u9500") })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "control-revoke", grantId: g.id }), children: tr("\u64A4\u9500") })
       ] }, g.id)),
-      (team.controls ?? []).slice(-20).map((c) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("p", { children: [
+      (team.controls ?? []).slice(-20).map((c) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { children: [
         c.state,
         " \xB7 ",
         c.reason
       ] }, c.id))
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("details", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("summary", { children: tr("\u8BB0\u5F55\u7528\u6237\u7EA6\u675F") }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Help, { text: tr("\u7531\u4F60\u5728\u8FD9\u91CC\u8BB0\u5F55\u7684\u7EA6\u675F\u4F1A\u6807\u660E\u7528\u6237\u6765\u6E90\u3002\u6A21\u578B\u53EF\u63D0\u51FA\u4E0D\u540C\u610F\u89C1\uFF0C\u4F46\u4E0D\u80FD\u8986\u76D6\u8BE5\u503C\u3002") }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("form", { onSubmit: (e) => {
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u8BB0\u5F55\u7528\u6237\u7EA6\u675F") }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Help, { text: tr("\u7531\u4F60\u5728\u8FD9\u91CC\u8BB0\u5F55\u7684\u7EA6\u675F\u4F1A\u6807\u660E\u7528\u6237\u6765\u6E90\u3002\u6A21\u578B\u53EF\u63D0\u51FA\u4E0D\u540C\u610F\u89C1\uFF0C\u4F46\u4E0D\u80FD\u8986\u76D6\u8BE5\u503C\u3002") }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("form", { onSubmit: (e) => {
         e.preventDefault();
         try {
           void run({ action: "user-constraint", key, value: JSON.parse(value), reason, expected: team.shared?.find((x) => x.key === key && x.scope === "team")?.revision ?? 0 });
@@ -4566,39 +4273,39 @@ function ControlSettings({ team, perform }) {
           setError(tr("\u7EA6\u675F\u503C\u9700\u8981\u6709\u6548 JSON\uFF0C\u6587\u5B57\u8BF7\u52A0\u53CC\u5F15\u53F7\u3002"));
         }
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
           tr("\u7EA6\u675F\u952E"),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Input, { value: key, onChange: (e) => setKey(e.target.value), required: true, maxLength: 100 })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives8.Input, { value: key, onChange: (e) => setKey(e.target.value), required: true, maxLength: 100 })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
           tr("\u7EA6\u675F\u503C\uFF08JSON\uFF09"),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("textarea", { value, onChange: (e) => setValue(e.target.value), required: true, rows: 3 })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("textarea", { value, onChange: (e) => setValue(e.target.value), required: true, rows: 3 })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
           tr("\u4F9D\u636E"),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Input, { value: reason, onChange: (e) => setReason(e.target.value), required: true, maxLength: 2e3 })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives8.Input, { value: reason, onChange: (e) => setReason(e.target.value), required: true, maxLength: 2e3 })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives8.Button, { size: "sm", disabled: busy, type: "submit", children: tr("\u4FDD\u5B58\u7528\u6237\u7EA6\u675F") })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Button, { size: "sm", disabled: busy, type: "submit", children: tr("\u4FDD\u5B58\u7528\u6237\u7EA6\u675F") })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("details", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("summary", { children: tr("\u53EF\u9009\u4EFB\u52A1\u8BA4\u9886\u4E0E\u4EA4\u63A5") }),
-      !(team.tasks ?? []).length && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "td-muted", children: tr("\u5C1A\u672A\u4F7F\u7528\u4EFB\u52A1\u8BA4\u9886\u3002\u6210\u5458\u53EF\u7EE7\u7EED\u81EA\u7531\u534F\u4F5C\u3002") }),
-      (team.tasks ?? []).map((t) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("article", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("strong", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u53EF\u9009\u4EFB\u52A1\u8BA4\u9886\u4E0E\u4EA4\u63A5") }),
+      !(team.tasks ?? []).length && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "td-muted", children: tr("\u5C1A\u672A\u4F7F\u7528\u4EFB\u52A1\u8BA4\u9886\u3002\u6210\u5458\u53EF\u7EE7\u7EED\u81EA\u7531\u534F\u4F5C\u3002") }),
+      (team.tasks ?? []).map((t) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("article", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("strong", { children: [
           t.key,
           " \xB7 v",
           t.revision
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: tr("\u5F53\u524D\u8BA4\u9886\uFF1A{p0}{p1}", { p0: members.find((m) => m.sessionId === t.owner)?.label ?? tr("\u672A\u8BA4\u9886"), p1: t.expiresAt && t.expiresAt < Date.now() ? tr("\uFF08\u5DF2\u8FC7\u671F\uFF09") : "" }) }),
-        t.offer && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: tr("\u7B49\u5F85{p0} \u63A5\u6536\uFF1A{p1}", { p0: members.find((m) => m.sessionId === t.offer?.target)?.label, p1: t.offer.summary }) })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: tr("\u5F53\u524D\u8BA4\u9886\uFF1A{p0}{p1}", { p0: members.find((m) => m.sessionId === t.owner)?.label ?? tr("\u672A\u8BA4\u9886"), p1: t.expiresAt && t.expiresAt < Date.now() ? tr("\uFF08\u5DF2\u8FC7\u671F\uFF09") : "" }) }),
+        t.offer && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: tr("\u7B49\u5F85{p0} \u63A5\u6536\uFF1A{p1}", { p0: members.find((m) => m.sessionId === t.offer?.target)?.label, p1: t.offer.summary }) })
       ] }, t.key))
     ] })
   ] });
 }
 function BudgetSettings({ team, perform }) {
-  const b = team.budget, [count, setCount] = (0, import_react11.useState)(""), [wakeups, setWakeups] = (0, import_react11.useState)(""), [minutes, setMinutes] = (0, import_react11.useState)(""), [mode, setMode] = (0, import_react11.useState)("warn"), [error, setError] = (0, import_react11.useState)(""), [busy, setBusy] = (0, import_react11.useState)(false);
-  (0, import_react11.useEffect)(() => {
+  const b = team.budget, [count, setCount] = (0, import_react12.useState)(""), [wakeups, setWakeups] = (0, import_react12.useState)(""), [minutes, setMinutes] = (0, import_react12.useState)(""), [mode, setMode] = (0, import_react12.useState)("warn"), [error, setError] = (0, import_react12.useState)(""), [busy, setBusy] = (0, import_react12.useState)(false);
+  (0, import_react12.useEffect)(() => {
     setCount(b?.dispatches === void 0 ? "" : String(b.dispatches));
     setWakeups(b?.wakeups === void 0 ? "" : String(b.wakeups));
     setMinutes(b?.durationMs === void 0 ? "" : String(b.durationMs / 6e4));
@@ -4616,50 +4323,50 @@ function BudgetSettings({ team, perform }) {
       setBusy(false);
     }
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("details", { className: "td-card", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("summary", { children: tr("\u53EF\u9009\u534F\u4F5C\u9884\u7B97") }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Help, { text: tr("\u53EA\u7EDF\u8BA1\u63D2\u4EF6\u53D1\u8D77\u7684\u6295\u9012\u4E0E\u5524\u9192\uFF0C\u4E0D\u4F30\u7B97 Token \u8D39\u7528\u3002\u786C\u4E0A\u9650\u53EA\u6682\u505C\u63D2\u4EF6\u6D3E\u53D1\uFF0C\u4FDD\u7559\u5F85\u5904\u7406\u6D88\u606F\uFF0C\u4E0D\u505C\u6B62\u539F\u751F\u4F1A\u8BDD\u3002") }),
-    b && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: tr("\u5DF2\u5C1D\u8BD5\u6295\u9012{p0} \u6B21\uFF0C\u5524\u9192{p1} \u6B21{p2}", { p0: b.usedDispatches, p1: b.usedWakeups, p2: b.warning ? tr(" \xB7 \u5DF2\u8FBE\u5230 ") + b.warning + tr(" \u4E0A\u9650") : "" }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("form", { onSubmit: (e) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u53EF\u9009\u534F\u4F5C\u9884\u7B97") }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Help, { text: tr("\u53EA\u7EDF\u8BA1\u63D2\u4EF6\u53D1\u8D77\u7684\u6295\u9012\u4E0E\u5524\u9192\uFF0C\u4E0D\u4F30\u7B97 Token \u8D39\u7528\u3002\u786C\u4E0A\u9650\u53EA\u6682\u505C\u63D2\u4EF6\u6D3E\u53D1\uFF0C\u4FDD\u7559\u5F85\u5904\u7406\u6D88\u606F\uFF0C\u4E0D\u505C\u6B62\u539F\u751F\u4F1A\u8BDD\u3002") }),
+    b && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: tr("\u5DF2\u5C1D\u8BD5\u6295\u9012{p0} \u6B21\uFF0C\u5524\u9192{p1} \u6B21{p2}", { p0: b.usedDispatches, p1: b.usedWakeups, p2: b.warning ? tr(" \xB7 \u5DF2\u8FBE\u5230 ") + b.warning + tr(" \u4E0A\u9650") : "" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("form", { onSubmit: (e) => {
       e.preventDefault();
       void save({ mode, ...count ? { dispatches: Number(count) } : {}, ...wakeups ? { wakeups: Number(wakeups) } : {}, ...minutes ? { durationMs: Math.round(Number(minutes) * 6e4) } : {} });
-    }, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("fieldset", { className: "td-budget-fields", disabled: busy, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "td-preset-pair", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+    }, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("fieldset", { className: "td-budget-fields", disabled: busy, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-preset-pair", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
           tr("\u6295\u9012\u5C1D\u8BD5\u4E0A\u9650"),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Input, { type: "number", value: count, min: 1, max: 1e4, placeholder: tr("\u4E0D\u9650"), onChange: (e) => setCount(e.target.value) })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives8.Input, { type: "number", value: count, min: 1, max: 1e4, placeholder: tr("\u4E0D\u9650"), onChange: (e) => setCount(e.target.value) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
           tr("\u5524\u9192\u6B21\u6570\u4E0A\u9650"),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Input, { type: "number", value: wakeups, min: 1, max: 1e4, placeholder: tr("\u4E0D\u9650"), onChange: (e) => setWakeups(e.target.value) })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives8.Input, { type: "number", value: wakeups, min: 1, max: 1e4, placeholder: tr("\u4E0D\u9650"), onChange: (e) => setWakeups(e.target.value) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
           tr("\u6301\u7EED\u5206\u949F"),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives7.Input, { type: "number", value: minutes, min: 1 / 6e4, max: 1440, step: "any", placeholder: tr("\u4E0D\u9650"), onChange: (e) => setMinutes(e.target.value) })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives8.Input, { type: "number", value: minutes, min: 1 / 6e4, max: 1440, step: "any", placeholder: tr("\u4E0D\u9650"), onChange: (e) => setMinutes(e.target.value) })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
         tr("\u8FBE\u5230\u4E0A\u9650"),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Select, { value: mode, disabled: busy, onValueChange: setMode, "aria-label": tr("\u8FBE\u5230\u4E0A\u9650"), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "warn", children: tr("\u663E\u793A\u63D0\u9192") }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "pause", children: tr("\u6682\u505C\u63D2\u4EF6\u6D3E\u53D1") })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Select, { value: mode, disabled: busy, onValueChange: setMode, "aria-label": tr("\u8FBE\u5230\u4E0A\u9650"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "warn", children: tr("\u663E\u793A\u63D0\u9192") }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "pause", children: tr("\u6682\u505C\u63D2\u4EF6\u6D3E\u53D1") })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives8.Button, { size: "sm", type: "submit", disabled: busy, children: tr("\u8BBE\u7F6E\u5E76\u4ECE\u73B0\u5728\u8BA1\u6570") }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_dsh_client_ui_primitives8.Button, { size: "sm", disabled: busy || !b, onClick: () => void save(null), children: tr("\u53D6\u6D88\u9884\u7B97") })
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Button, { size: "sm", type: "submit", disabled: busy, children: tr("\u8BBE\u7F6E\u5E76\u4ECE\u73B0\u5728\u8BA1\u6570") }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Button, { size: "sm", disabled: busy || !b, onClick: () => void save(null), children: tr("\u53D6\u6D88\u9884\u7B97") })
     ] }) }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { role: "alert", children: messageText(error) })
+    error && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "alert", children: messageText(error) })
   ] });
 }
 
 // src/client/Maintenance.tsx
-var import_jsx_runtime12 = require("react/jsx-runtime");
+var import_jsx_runtime13 = require("react/jsx-runtime");
 function RouteProbe({ team, from, to, perform }) {
-  const [sender, setSender] = (0, import_react12.useState)(from ?? team.anchor), [target, setTarget] = (0, import_react12.useState)(to ?? team.members.find((m) => m.sessionId !== team.anchor)?.sessionId ?? ""), [kind, setKind] = (0, import_react12.useState)("notice"), [priority, setPriority] = (0, import_react12.useState)("normal"), [code, setCode] = (0, import_react12.useState)(""), [payload, setPayload] = (0, import_react12.useState)(""), [result, setResult] = (0, import_react12.useState)("");
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", "data-route-probe": "", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u8DEF\u7531\u8BD5\u7B97") }),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Help, { text: tr("\u6309\u5F53\u524D\u4FDD\u5B58\u7684\u8FDE\u63A5\u548C\u534F\u8BAE\u68C0\u67E5\uFF0C\u4E0D\u53D1\u9001\u6D88\u606F\u3001\u4E0D\u542F\u52A8\u6A21\u578B\u3002") }),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("form", { onSubmit: (e) => {
+  const [sender, setSender] = (0, import_react13.useState)(from ?? team.anchor), [target, setTarget] = (0, import_react13.useState)(to ?? team.members.find((m) => m.sessionId !== team.anchor)?.sessionId ?? ""), [kind, setKind] = (0, import_react13.useState)("notice"), [priority, setPriority] = (0, import_react13.useState)("normal"), [code, setCode] = (0, import_react13.useState)(""), [payload, setPayload] = (0, import_react13.useState)(""), [result, setResult] = (0, import_react13.useState)("");
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("details", { className: "td-card", "data-route-probe": "", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("summary", { children: tr("\u8DEF\u7531\u8BD5\u7B97") }),
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Help, { text: tr("\u6309\u5F53\u524D\u4FDD\u5B58\u7684\u8FDE\u63A5\u548C\u534F\u8BAE\u68C0\u67E5\uFF0C\u4E0D\u53D1\u9001\u6D88\u606F\u3001\u4E0D\u542F\u52A8\u6A21\u578B\u3002") }),
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("form", { onSubmit: (e) => {
       e.preventDefault();
       try {
         void perform({ action: "route-preview", sessionId: sender, target, options: { kind, priority, ...code ? { code } : {}, ...payload ? { payload: JSON.parse(payload) } : {} } }).then((raw) => {
@@ -4670,53 +4377,53 @@ function RouteProbe({ team, from, to, perform }) {
         setResult(tr("\u4E8B\u4EF6\u6570\u636E\u9700\u8981\u6709\u6548 JSON"));
       }
     }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-preset-pair", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "td-preset-pair", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { children: [
           tr("\u53D1\u9001\u65B9"),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Select, { "aria-label": tr("\u8BD5\u7B97\u53D1\u9001\u65B9"), value: sender, onValueChange: (e) => setSender(e), children: team.members.filter((m) => m.active !== false).map((m) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: m.sessionId, children: m.label }, m.sessionId)) })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Select, { "aria-label": tr("\u8BD5\u7B97\u53D1\u9001\u65B9"), value: sender, onValueChange: (e) => setSender(e), children: team.members.filter((m) => m.active !== false).map((m) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: m.sessionId, children: m.label }, m.sessionId)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { children: [
           tr("\u63A5\u6536\u65B9"),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Select, { "aria-label": tr("\u8BD5\u7B97\u63A5\u6536\u65B9"), value: target, onValueChange: (e) => setTarget(e), children: team.members.filter((m) => m.active !== false).map((m) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: m.sessionId, children: m.label }, m.sessionId)) })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Select, { "aria-label": tr("\u8BD5\u7B97\u63A5\u6536\u65B9"), value: target, onValueChange: (e) => setTarget(e), children: team.members.filter((m) => m.active !== false).map((m) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: m.sessionId, children: m.label }, m.sessionId)) })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-preset-pair", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "td-preset-pair", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { children: [
           tr("\u6D88\u606F\u7C7B\u578B"),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Select, { value: kind, onValueChange: (e) => setKind(e), "aria-label": tr("\u6D88\u606F\u7C7B\u578B"), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "notice", children: tr("\u901A\u77E5") }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "request", children: tr("\u8BF7\u6C42") }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "event", children: tr("\u4E8B\u4EF6") })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Select, { value: kind, onValueChange: (e) => setKind(e), "aria-label": tr("\u6D88\u606F\u7C7B\u578B"), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "notice", children: tr("\u901A\u77E5") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "request", children: tr("\u8BF7\u6C42") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "event", children: tr("\u4E8B\u4EF6") })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { children: [
           tr("\u4F18\u5148\u7EA7"),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Select, { value: priority, onValueChange: (e) => setPriority(e), "aria-label": tr("\u4F18\u5148\u7EA7"), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "normal", children: tr("\u666E\u901A") }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "high", children: tr("\u9AD8") }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "critical", children: tr("\u7D27\u6025") })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Select, { value: priority, onValueChange: (e) => setPriority(e), "aria-label": tr("\u4F18\u5148\u7EA7"), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "normal", children: tr("\u666E\u901A") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "high", children: tr("\u9AD8") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "critical", children: tr("\u7D27\u6025") })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { children: [
         tr("\u4E8B\u4EF6\u4EE3\u7801"),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Input, { value: code, onChange: (e) => setCode(e.target.value), list: "td-event-codes" })
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives10.Input, { value: code, onChange: (e) => setCode(e.target.value), list: "td-event-codes" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("datalist", { id: "td-event-codes", children: team.coordination?.events?.map((d) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: d.code, children: d.label }, d.code)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("datalist", { id: "td-event-codes", children: team.coordination?.events?.map((d) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: d.code, children: d.label }, d.code)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { children: [
         tr("\u4E8B\u4EF6\u6570\u636E\uFF08\u53EF\u9009 JSON\uFF09"),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("textarea", { rows: 3, value: payload, onChange: (e) => setPayload(e.target.value) })
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("textarea", { rows: 3, value: payload, onChange: (e) => setPayload(e.target.value) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives10.Button, { type: "submit", size: "sm", children: tr("\u68C0\u67E5\u8FD9\u6761\u8DEF\u7531") }),
-      result && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "status", children: result })
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives11.Button, { type: "submit", size: "sm", children: tr("\u68C0\u67E5\u8FD9\u6761\u8DEF\u7531") }),
+      result && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { role: "status", children: result })
     ] })
   ] });
 }
 function CoordinationRecords({ team, data, perform, title }) {
-  const [incidentQuery, setIncidentQuery] = (0, import_react12.useState)("");
-  const [cursors, setCursors] = (0, import_react12.useState)([""]), [records, setRecords] = (0, import_react12.useState)();
+  const [incidentQuery, setIncidentQuery] = (0, import_react13.useState)("");
+  const [cursors, setCursors] = (0, import_react13.useState)([""]), [records, setRecords] = (0, import_react13.useState)();
   const before = cursors[cursors.length - 1];
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     const controller = new AbortController();
     const query = new URLSearchParams({ teamId: team.id, before, incident: incidentQuery });
     void fetch("/api/team-desk.records?" + query, { signal: controller.signal }).then(async (response) => {
@@ -4732,7 +4439,7 @@ function CoordinationRecords({ team, data, perform, title }) {
     return () => controller.abort();
   }, [team.id, data.state.revision, before, incidentQuery]);
   const incidents = records?.incidents ?? [];
-  const [error, setError] = (0, import_react12.useState)(""), [busy, setBusy] = (0, import_react12.useState)(false), [scope, setScope] = (0, import_react12.useState)(""), [days, setDays] = (0, import_react12.useState)(data.state.retentionDays ?? 30), [reasons, setReasons] = (0, import_react12.useState)({}), [mode, setMode] = (0, import_react12.useState)("threads");
+  const [error, setError] = (0, import_react13.useState)(""), [busy, setBusy] = (0, import_react13.useState)(false), [scope, setScope] = (0, import_react13.useState)(""), [days, setDays] = (0, import_react13.useState)(data.state.retentionDays ?? 30), [reasons, setReasons] = (0, import_react13.useState)({}), [mode, setMode] = (0, import_react13.useState)("threads");
   async function run(value) {
     setBusy(true);
     try {
@@ -4749,119 +4456,119 @@ function CoordinationRecords({ team, data, perform, title }) {
     const root = m.replyTo ? messages.find((x) => x.id === m.replyTo) : m, key = mode === "flat" ? m.id : root?.publication ? root.sender + ":" + root.epoch + ":" + root.publication.key : root?.id ?? m.replyTo ?? m.id;
     groups.set(key, [...groups.get(key) ?? [], m]);
   }
-  const render = (m) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("article", { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("strong", { children: [
+  const render = (m) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("article", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("strong", { children: [
       title(m.sender),
       " \u2192 ",
       title(m.target)
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(DeliveryStatus, { message: m }),
-    m.code && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: team.coordination?.events?.find((d) => d.code === m.code)?.label ?? m.code }),
-    m.native !== "admitted" && m.native !== "discarded" && m.state !== "cancelled" && !m.cancellation && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives10.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "message-cancel", messageId: m.id }), children: tr("\u64A4\u56DE\u5F85\u6267\u884C\u6D88\u606F") }),
-    m.state === "uncertain" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives10.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "message-reconcile", messageId: m.id }), children: tr("\u6838\u5BF9\u6295\u9012") }),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("pre", { children: m.text }),
-    m.payload !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u4E8B\u4EF6\u6570\u636E") }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("pre", { children: JSON.stringify(m.payload, null, 2) })
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(DeliveryStatus, { message: m }),
+    m.code && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: team.coordination?.events?.find((d) => d.code === m.code)?.label ?? m.code }),
+    m.native !== "admitted" && m.native !== "discarded" && m.state !== "cancelled" && !m.cancellation && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives11.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "message-cancel", messageId: m.id }), children: tr("\u64A4\u56DE\u5F85\u6267\u884C\u6D88\u606F") }),
+    m.state === "uncertain" && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives11.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "message-reconcile", messageId: m.id }), children: tr("\u6838\u5BF9\u6295\u9012") }),
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("pre", { children: m.text }),
+    m.payload !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("details", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("summary", { children: tr("\u4E8B\u4EF6\u6570\u636E") }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("pre", { children: JSON.stringify(m.payload, null, 2) })
     ] })
   ] }, m.id);
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { "data-coordination-records": "", children: [
-    error && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "alert", children: messageText(error) }),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: tr("\u8FD0\u884C\u4E0E\u6062\u590D") }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: tr("\u672C\u56E2\u961F\u5F85\u6D3E\u53D1{p0} \xB7 \u5F85\u6838\u5BF9{p1} \xB7 \u6700\u957F\u7B49\u5F85{p2} \u79D2", { p0: records?.queued ?? 0, p1: records?.uncertain ?? 0, p2: Math.round(Math.max(0, Date.now() - (records?.oldest ?? Date.now())) / 1e3) }) }),
-      health?.recipients?.filter((r) => team.members.some((m) => m.sessionId === r.target)).map((r) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: tr("{p0}\uFF1A{p1} \u6761\u5F85\u5904\u7406\uFF0C{p2} \u6761\u7B49\u5F85\u524D\u7F6E\u6D88\u606F \xB7{p3}", { p0: title(r.target), p1: r.pending, p2: r.causalWaiting, p3: r.paused ? tr("\u901A\u4FE1\u6682\u505C") : r.status === "offline" ? tr("\u4F1A\u8BDD\u79BB\u7EBF") : r.status === "running" ? tr("\u6B63\u5728\u8FD0\u884C") : tr("\u53EF\u63A5\u6536") }) }, r.target)),
-      pendingSync.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "alert", children: tr("\u672C\u56E2\u961F\u6709\u5F85\u6838\u5BF9\u7684\u540C\u6B65\u8BB0\u5F55") }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives10.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "sync-reconcile" }), children: tr("\u6838\u5BF9\u672A\u5B8C\u6210\u7684\u540C\u6B65\u8BB0\u5F55") }),
-      pendingSync.map((o) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { "data-coordination-records": "", children: [
+    error && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { role: "alert", children: messageText(error) }),
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h3", { children: tr("\u8FD0\u884C\u4E0E\u6062\u590D") }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: tr("\u672C\u56E2\u961F\u5F85\u6D3E\u53D1{p0} \xB7 \u5F85\u6838\u5BF9{p1} \xB7 \u6700\u957F\u7B49\u5F85{p2} \u79D2", { p0: records?.queued ?? 0, p1: records?.uncertain ?? 0, p2: Math.round(Math.max(0, Date.now() - (records?.oldest ?? Date.now())) / 1e3) }) }),
+      health?.recipients?.filter((r) => team.members.some((m) => m.sessionId === r.target)).map((r) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: tr("{p0}\uFF1A{p1} \u6761\u5F85\u5904\u7406\uFF0C{p2} \u6761\u7B49\u5F85\u524D\u7F6E\u6D88\u606F \xB7{p3}", { p0: title(r.target), p1: r.pending, p2: r.causalWaiting, p3: r.paused ? tr("\u901A\u4FE1\u6682\u505C") : r.status === "offline" ? tr("\u4F1A\u8BDD\u79BB\u7EBF") : r.status === "running" ? tr("\u6B63\u5728\u8FD0\u884C") : tr("\u53EF\u63A5\u6536") }) }, r.target)),
+      pendingSync.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { role: "alert", children: tr("\u672C\u56E2\u961F\u6709\u5F85\u6838\u5BF9\u7684\u540C\u6B65\u8BB0\u5F55") }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives11.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "sync-reconcile" }), children: tr("\u6838\u5BF9\u672A\u5B8C\u6210\u7684\u540C\u6B65\u8BB0\u5F55") }),
+      pendingSync.map((o) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("p", { children: [
         o.resource ?? tr("\u5F85\u6838\u5BF9\u8BB0\u5F55"),
         " \xB7 ",
         o.origin?.teamId ?? tr("\u65E7\u8BB0\u5F55\u7F3A\u5C11\u6765\u6E90"),
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("a", { href: "/api/team-desk.sync-record?id=" + o.id, download: true, children: tr("\u4E0B\u8F7D\u539F\u8BB0\u5F55") })
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "/api/team-desk.sync-record?id=" + o.id, download: true, children: tr("\u4E0B\u8F7D\u539F\u8BB0\u5F55") })
       ] }, o.id)),
-      (data.state.hostOperations ?? []).filter((o) => o.teamId === team.id && ["prepared", "uncertain"].includes(o.state)).map((o) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("form", { className: "td-card", onSubmit: (e) => {
+      (data.state.hostOperations ?? []).filter((o) => o.teamId === team.id && ["prepared", "uncertain"].includes(o.state)).map((o) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("form", { className: "td-card", onSubmit: (e) => {
         e.preventDefault();
         void run({ action: "host-operation-resolve", operationId: o.id, reason: reasons[o.id] });
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("strong", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("strong", { children: [
           o.kind,
           " \xB7 ",
           o.state === "prepared" ? tr("\u6B63\u5728\u6267\u884C") : tr("\u7ED3\u679C\u5F85\u6838\u5BF9")
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: messageText(o.error) }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "td-muted", children: tr("\u6D89\u53CA\u4F1A\u8BDD\uFF1A{p0}\u3002\u89E3\u9664\u5F85\u5904\u7406\u72B6\u6001\u4E0D\u4F1A\u91CD\u53D1\u6307\u4EE4\u6216\u5220\u9664\u4F1A\u8BDD\u3002", { p0: o.sessions.map(title).join("\u3001") || tr("\u5F53\u524D\u5165\u53E3\u4F1A\u8BDD") }) }),
-        o.state === "uncertain" && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: messageText(o.error) }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "td-muted", children: tr("\u6D89\u53CA\u4F1A\u8BDD\uFF1A{p0}\u3002\u89E3\u9664\u5F85\u5904\u7406\u72B6\u6001\u4E0D\u4F1A\u91CD\u53D1\u6307\u4EE4\u6216\u5220\u9664\u4F1A\u8BDD\u3002", { p0: o.sessions.map(title).join("\u3001") || tr("\u5F53\u524D\u5165\u53E3\u4F1A\u8BDD") }) }),
+        o.state === "uncertain" && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { children: [
             tr("\u6838\u5BF9\u4F9D\u636E"),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Input, { required: true, value: reasons[o.id] ?? "", onChange: (e) => setReasons({ ...reasons, [o.id]: e.target.value }) })
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives10.Input, { required: true, value: reasons[o.id] ?? "", onChange: (e) => setReasons({ ...reasons, [o.id]: e.target.value }) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives10.Button, { size: "sm", disabled: busy, type: "submit", children: tr("\u786E\u8BA4\u5DF2\u6838\u5BF9") })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives11.Button, { size: "sm", disabled: busy, type: "submit", children: tr("\u786E\u8BA4\u5DF2\u6838\u5BF9") })
         ] })
       ] }, o.id))
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: tr("\u901A\u4FE1\u8BB0\u5F55") }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Select, { "aria-label": tr("\u901A\u4FE1\u8BB0\u5F55\u5206\u7EC4"), value: mode, onValueChange: (e) => setMode(e), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "threads", children: tr("\u6309\u8BF7\u6C42\u4E0E\u591A\u76EE\u6807\u5206\u7EC4") }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "flat", children: tr("\u9010\u6761\u663E\u793A") })
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "td-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h3", { children: tr("\u901A\u4FE1\u8BB0\u5F55") }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Select, { "aria-label": tr("\u901A\u4FE1\u8BB0\u5F55\u5206\u7EC4"), value: mode, onValueChange: (e) => setMode(e), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "threads", children: tr("\u6309\u8BF7\u6C42\u4E0E\u591A\u76EE\u6807\u5206\u7EC4") }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "flat", children: tr("\u9010\u6761\u663E\u793A") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("a", { href: "/api/team-desk.export?teamId=" + encodeURIComponent(team.id), download: true, children: tr("\u5BFC\u51FA\u56E2\u961F\u8BB0\u5F55") })
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "/api/team-desk.export?teamId=" + encodeURIComponent(team.id), download: true, children: tr("\u5BFC\u51FA\u56E2\u961F\u8BB0\u5F55") })
     ] }),
-    [...groups].slice(-100).reverse().map(([key, rows]) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("{p0} \xB7{p1} \u6761 \xB7 \u8FDB\u5165\u4E0A\u4E0B\u6587{p2} \xB7 \u5904\u7406\u786E\u8BA4{p3}{p4}", { p0: new Date(rows[0].time).toLocaleString(localeId()), p1: rows.length, p2: rows.filter((m) => m.native === "admitted").length, p3: rows.filter((m) => m.ack).length, p4: rows.some((m) => m.kind === "reply") ? tr(" \xB7 \u6709\u56DE\u590D") : "" }) }),
+    [...groups].slice(-100).reverse().map(([key, rows]) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("details", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("summary", { children: tr("{p0} \xB7{p1} \u6761 \xB7 \u8FDB\u5165\u4E0A\u4E0B\u6587{p2} \xB7 \u5904\u7406\u786E\u8BA4{p3}{p4}", { p0: new Date(rows[0].time).toLocaleString(localeId()), p1: rows.length, p2: rows.filter((m) => m.native === "admitted").length, p3: rows.filter((m) => m.ack).length, p4: rows.some((m) => m.kind === "reply") ? tr(" \xB7 \u6709\u56DE\u590D") : "" }) }),
       rows.map(render)
     ] }, key)),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives10.Button, { size: "sm", disabled: cursors.length === 1, onClick: () => {
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "td-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives11.Button, { size: "sm", disabled: cursors.length === 1, onClick: () => {
         setRecords(void 0);
         setCursors((c) => c.slice(0, -1));
       }, children: tr("\u4E0A\u4E00\u9875") }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives10.Button, { size: "sm", disabled: !records?.next, onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives11.Button, { size: "sm", disabled: !records?.next, onClick: () => {
         if (records?.next) {
           setCursors((c) => [...c, records.next]);
           setRecords(void 0);
         }
       }, children: tr("\u4E0B\u4E00\u9875") })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u6210\u5458\u8FD0\u884C\u8BB0\u5F55") }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Input, { "aria-label": tr("\u7B5B\u9009\u6210\u5458\u6216\u6D3E\u5355"), placeholder: tr("\u7B5B\u9009\u6210\u5458\u6216\u6D3E\u5355"), value: incidentQuery, onChange: (e) => setIncidentQuery(e.target.value) }),
-      incidents.slice(-100).reverse().map((e) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("details", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("summary", { children: tr("\u6210\u5458\u8FD0\u884C\u8BB0\u5F55") }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives10.Input, { "aria-label": tr("\u7B5B\u9009\u6210\u5458\u6216\u6D3E\u5355"), placeholder: tr("\u7B5B\u9009\u6210\u5458\u6216\u6D3E\u5355"), value: incidentQuery, onChange: (e) => setIncidentQuery(e.target.value) }),
+      incidents.slice(-100).reverse().map((e) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("p", { children: [
         new Date(e.time).toLocaleString(localeId()),
         " \xB7 ",
         e.text,
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("code", { children: e.incident.code })
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("code", { children: e.incident.code })
       ] }, e.id))
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: tr("\u914D\u7F6E\u4E0E\u8FD0\u884C\u53D8\u66F4") }),
-      (records?.events ?? []).slice(-100).reverse().map((e) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("details", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("summary", { children: tr("\u914D\u7F6E\u4E0E\u8FD0\u884C\u53D8\u66F4") }),
+      (records?.events ?? []).slice(-100).reverse().map((e) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("p", { children: [
         new Date(e.time).toLocaleString(localeId()),
         " \xB7 ",
         e.text
       ] }, e.id))
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(SectionTitle, { title: tr("\u5386\u53F2\u5F52\u6863"), hint: tr("\u5386\u53F2\u79FB\u5230\u672C\u5730\u5F52\u6863\uFF0C\u4FDD\u7559\u67E5\u8BE2\u548C\u91CD\u8BD5\u5224\u91CD\u3002\u672A\u5B8C\u6210\u3001\u5F85\u6838\u5BF9\u7684\u6D88\u606F\u548C\u5DE5\u5177\u5360\u7528\u4E0D\u4F1A\u79FB\u9664\u3002") }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "td-preset-pair", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "td-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(SectionTitle, { title: tr("\u5386\u53F2\u5F52\u6863"), hint: tr("\u5386\u53F2\u79FB\u5230\u672C\u5730\u5F52\u6863\uFF0C\u4FDD\u7559\u67E5\u8BE2\u548C\u91CD\u8BD5\u5224\u91CD\u3002\u672A\u5B8C\u6210\u3001\u5F85\u6838\u5BF9\u7684\u6D88\u606F\u548C\u5DE5\u5177\u5360\u7528\u4E0D\u4F1A\u79FB\u9664\u3002") }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "td-preset-pair", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { children: [
           tr("\u5F52\u6863\u8303\u56F4"),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Select, { "aria-label": tr("\u5F52\u6863\u8303\u56F4"), value: scope, onValueChange: (e) => setScope(e), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "", children: tr("\u5F53\u524D\u56E2\u961F") }),
-            projects.map((p) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: p.id, children: p.name }, p.id))
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Select, { "aria-label": tr("\u5F52\u6863\u8303\u56F4"), value: scope, onValueChange: (e) => setScope(e), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "", children: tr("\u5F53\u524D\u56E2\u961F") }),
+            projects.map((p) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: p.id, children: p.name }, p.id))
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { children: [
           tr("\u6D3B\u52A8\u8BB0\u5F55\u4FDD\u7559\u5929\u6570"),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives9.Input, { "aria-label": tr("\u6D3B\u52A8\u8BB0\u5F55\u4FDD\u7559\u5929\u6570"), type: "number", min: 0, max: 3650, value: days, onChange: (e) => setDays(Number(e.target.value)) })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives10.Input, { "aria-label": tr("\u6D3B\u52A8\u8BB0\u5F55\u4FDD\u7559\u5929\u6570"), type: "number", min: 0, max: 3650, value: days, onChange: (e) => setDays(Number(e.target.value)) })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Help, { text: tr("\u7BA1\u7406\u7B56\u7565\u9002\u7528\u4E8E\u5168\u90E8\u56E2\u961F\u548C\u5DF2\u5173\u8054\u9879\u76EE\uFF1B\u6BCF\u5C0F\u65F6\u68C0\u67E5\u3002\u8BBE\u4E3A 0 \u5173\u95ED\u81EA\u52A8\u5F52\u6863\u3002") }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives10.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "retention", days }), children: tr("\u4FDD\u5B58\u5F52\u6863\u7B56\u7565") }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_dsh_client_ui_primitives10.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "archive", before: Date.now() - days * 864e5, ...scope ? { projectId: scope } : {} }), children: tr("\u5F52\u6863\u8F83\u65E9\u8BB0\u5F55") }),
-      (data.state.archives ?? []).filter((a) => scope ? a.projectIds.includes(scope) : a.teamIds.includes(team.id)).slice().reverse().map((a) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("a", { href: "/api/team-desk.archive?id=" + a.id, download: true, children: tr("{p0} \xB7{p1} \u6D88\u606F /{p2} \u51B3\u5B9A /{p3} \u4FEE\u6539 /{p4} \u4EFB\u52A1 /{p5} \u63A7\u5236", { p0: new Date(a.time).toLocaleString(localeId()), p1: a.messages, p2: a.history, p3: a.changes, p4: a.tasks ?? 0, p5: a.controls ?? 0 }) }) }, a.id))
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Help, { text: tr("\u7BA1\u7406\u7B56\u7565\u9002\u7528\u4E8E\u5168\u90E8\u56E2\u961F\u548C\u5DF2\u5173\u8054\u9879\u76EE\uFF1B\u6BCF\u5C0F\u65F6\u68C0\u67E5\u3002\u8BBE\u4E3A 0 \u5173\u95ED\u81EA\u52A8\u5F52\u6863\u3002") }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives11.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "retention", days }), children: tr("\u4FDD\u5B58\u5F52\u6863\u7B56\u7565") }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_dsh_client_ui_primitives11.Button, { size: "sm", disabled: busy, onClick: () => void run({ action: "archive", before: Date.now() - days * 864e5, ...scope ? { projectId: scope } : {} }), children: tr("\u5F52\u6863\u8F83\u65E9\u8BB0\u5F55") }),
+      (data.state.archives ?? []).filter((a) => scope ? a.projectIds.includes(scope) : a.teamIds.includes(team.id)).slice().reverse().map((a) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "/api/team-desk.archive?id=" + a.id, download: true, children: tr("{p0} \xB7{p1} \u6D88\u606F /{p2} \u51B3\u5B9A /{p3} \u4FEE\u6539 /{p4} \u4EFB\u52A1 /{p5} \u63A7\u5236", { p0: new Date(a.time).toLocaleString(localeId()), p1: a.messages, p2: a.history, p3: a.changes, p4: a.tasks ?? 0, p5: a.controls ?? 0 }) }) }, a.id))
     ] })
   ] });
 }
@@ -4871,7 +4578,7 @@ var import_react15 = require("react");
 var import_dsh_client_ui_primitives13 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // src/client/GraphInspector.tsx
-var import_react13 = require("react");
+var import_react14 = require("react");
 
 // src/client/graph-view.ts
 var INSPECTOR_DEFAULT = 340;
@@ -4911,11 +4618,11 @@ function fitCamera(view, graph) {
 }
 
 // src/client/GraphInspector.tsx
-var import_jsx_runtime13 = require("react/jsx-runtime");
+var import_jsx_runtime14 = require("react/jsx-runtime");
 var changed = "team-desk:inspector-width";
 function GraphInspector({ width, children }) {
-  const [preferred, setPreferred] = (0, import_react13.useState)(() => readInspectorWidth({ getItem: (key) => localStorage.getItem(key) })), [draft, setDraft] = (0, import_react13.useState)();
-  const drag = (0, import_react13.useRef)(void 0);
+  const [preferred, setPreferred] = (0, import_react14.useState)(() => readInspectorWidth({ getItem: (key) => localStorage.getItem(key) })), [draft, setDraft] = (0, import_react14.useState)();
+  const drag = (0, import_react14.useRef)(void 0);
   const bounds = inspectorBounds(width), value = inspectorWidth(draft ?? preferred, width);
   function save(next) {
     setPreferred(next);
@@ -4926,7 +4633,7 @@ function GraphInspector({ width, children }) {
     drag.current = void 0;
     setDraft(void 0);
   }
-  (0, import_react13.useEffect)(() => {
+  (0, import_react14.useEffect)(() => {
     const update = (e) => {
       if (drag.current) return;
       if (e instanceof CustomEvent) setPreferred(e.detail);
@@ -4939,11 +4646,11 @@ function GraphInspector({ width, children }) {
       window.removeEventListener("storage", update);
     };
   }, []);
-  (0, import_react13.useEffect)(() => {
+  (0, import_react14.useEffect)(() => {
     if (bounds.stacked) cancel();
   }, [bounds.stacked]);
-  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
       "div",
       {
         className: "td-inspector-divider",
@@ -4996,119 +4703,7 @@ function GraphInspector({ width, children }) {
         }
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("aside", { className: "td-graph-inspector", style: bounds.stacked ? void 0 : { flexBasis: value }, children })
-  ] });
-}
-
-// src/client/PersonaBinding.tsx
-var import_react14 = require("react");
-var import_dsh_client_ui_primitives11 = require("@deepseek-ai/dsh-client-ui-primitives");
-var import_jsx_runtime14 = require("react/jsx-runtime");
-function useSoul(sessionId) {
-  const [view, setView] = (0, import_react14.useState)(), [error, setError] = (0, import_react14.useState)(""), [missing, setMissing] = (0, import_react14.useState)(false);
-  (0, import_react14.useEffect)(() => {
-    const controller = new AbortController();
-    let disposed = false;
-    setView(void 0);
-    setError("");
-    setMissing(false);
-    const load = async () => {
-      if (disposed || document.hidden) return;
-      try {
-        const res = await fetch("/private-soul/v2/state?compact=1" + (sessionId ? "&sessionId=" + encodeURIComponent(sessionId) : ""), { signal: controller.signal, cache: "no-store" });
-        if (res.status === 404) {
-          setMissing(true);
-          return;
-        }
-        if (!res.ok) throw Error(tr("\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u4EBA\u8BBE\u7ED1\u5B9A"));
-        const next = await res.json();
-        if (!Array.isArray(next.personas) || typeof next.revision !== "number") throw Error(tr("\u4EBA\u8BBE\u63A5\u53E3\u7248\u672C\u4E0D\u517C\u5BB9"));
-        if (!disposed) {
-          setView((old) => !old || next.revision >= old.revision ? next : old);
-          setMissing(false);
-          setError("");
-        }
-      } catch (e) {
-        if (!controller.signal.aborted) setError(String(e));
-      }
-    };
-    const changed2 = () => {
-      void load();
-    };
-    changed2();
-    const timer = setInterval(changed2, 3e3);
-    window.addEventListener("private-soul-library-changed", changed2);
-    return () => {
-      disposed = true;
-      controller.abort();
-      clearInterval(timer);
-      window.removeEventListener("private-soul-library-changed", changed2);
-    };
-  }, [sessionId]);
-  return { view, setView, error, setError, missing };
-}
-function Choice({ label: label2, rule, view, children = false, template = false, busy, onChange }) {
-  const [open, setOpen] = (0, import_react14.useState)(false), value = rule?.mode === "persona" ? rule.personaId : rule?.mode ?? "follow";
-  const rows = [{ value: "follow", label: tr(template ? "\u4E0D\u6307\u5B9A\uFF0C\u6CBF\u7528\u7075\u9B42\u89C4\u5219" : "\u8DDF\u968F\u7075\u9B42\u63D2\u4EF6\u89C4\u5219") }, { value: "none", label: tr("\u4E0D\u4F7F\u7528\u4EBA\u8BBE") }, ...children ? [{ value: "parent", label: tr("\u590D\u7528\u6D3E\u51FA\u8005\u4EBA\u8BBE") }] : [], ...view.personas.map((p) => ({ value: p.id, label: p.name }))];
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "td-native-field", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("label", { children: label2 }),
-    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives11.Menu, { open, onClose: () => setOpen(false), selectedId: value, onSelect: (id) => {
-      onChange(["follow", "none", "parent"].includes(id) ? { mode: id } : { mode: "persona", personaId: id });
-      setOpen(false);
-    }, portal: true, minWidthFromAnchor: true, dense: true, items: rows.map((row) => ({ id: row.value, label: row.label })), anchor: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_dsh_client_ui_primitives11.Button, { className: "td-select-trigger", variant: "outline", disabled: busy, "aria-label": label2, "aria-haspopup": "menu", "aria-expanded": open, onClick: () => setOpen((v) => !v), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: rows.find((r) => r.value === value)?.label ?? tr("\u4EBA\u8BBE\u5DF2\u5931\u6548") }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_dsh_client_ui_primitives11.IconChevronDownOutlineRegular, { size: 12 })
-    ] }) })
-  ] });
-}
-function PresetPersona({ value, onChange }) {
-  const { view, missing, error } = useSoul();
-  if (missing) return null;
-  if (!view) return error ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { role: "alert", children: messageText(error) }) : null;
-  const change = (key, rule) => {
-    const next = { ...value };
-    if (rule.mode === "follow") delete next[key];
-    else next[key] = rule;
-    onChange(next);
-  };
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "td-preset-soul", "data-preset-soul": "", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(SectionTitle, { title: tr("\u4EBA\u8BBE\u9884\u8BBE"), hint: tr("\u53EA\u4FDD\u5B58\u4EBA\u8BBE\u5F15\u7528\uFF0C\u4E0D\u5305\u542B\u4EBA\u683C\u6587\u672C\u6216\u8BB0\u5FC6\u3002\u5E94\u7528\u65F6\u4F18\u5148\u91C7\u7528\u660E\u786E\u9009\u62E9\uFF1B\u672A\u6307\u5B9A\u5219\u4FDD\u7559\u7075\u9B42\u63D2\u4EF6\u539F\u89C4\u5219\u3002\u4E4B\u540E\u53EF\u9010\u4F1A\u8BDD\u4FEE\u6539\uFF0C\u5B50\u4EE3\u7406\u89C4\u5219\u53EA\u5F71\u54CD\u540E\u7EED\u521B\u5EFA\u7684\u5B50\u4EE3\u7406\u3002") }),
-    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Choice, { template: true, label: tr("\u6210\u5458\u4EBA\u8BBE"), rule: value?.persona, view, onChange: (r) => change("persona", r) }),
-    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Choice, { template: true, children: true, label: tr("\u5B50\u4EE3\u7406\u4EBA\u8BBE"), rule: value?.children, view, onChange: (r) => change("children", r) }),
-    !view.enabled && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("small", { children: tr("\u79C1\u4EBA\u7075\u9B42\u5C1A\u672A\u542F\u7528") })
-  ] });
-}
-function PersonaBinding({ sessionId }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(SessionPersonaBinding, { sessionId }, sessionId);
-}
-function SessionPersonaBinding({ sessionId }) {
-  const { view, setView, error, setError, missing } = useSoul(sessionId), [busy, setBusy] = (0, import_react14.useState)(false);
-  if (missing) return null;
-  async function save(target, rule) {
-    if (!view) return;
-    setBusy(true);
-    setError("");
-    try {
-      const response = await fetch("/private-soul/v2/action", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "rule-set", sessionId, expectedRevision: view.revision, data: { scope: "session", id: sessionId, target, rule } }) });
-      const result = await response.json();
-      if (!response.ok) throw Error(result.error);
-      setView(result.view);
-      window.dispatchEvent(new Event("private-soul-library-changed"));
-    } catch (e) {
-      setError(String(e));
-    } finally {
-      setBusy(false);
-    }
-  }
-  const effective = view?.effective?.status === "missing" ? tr("\u4EBA\u8BBE\u5DF2\u5931\u6548") : view?.personas.find((p) => p.id === view.effective?.personaId)?.name ?? tr("\u4E0D\u4F7F\u7528\u4EBA\u8BBE");
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "td-session-soul", "data-session-soul": "", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(SectionTitle, { title: tr("\u672C\u4F1A\u8BDD\u4EBA\u8BBE"), hint: tr("\u4E0E\u7075\u9B42\u63D2\u4EF6\u4F7F\u7528\u540C\u4E00\u4EFD\u4F1A\u8BDD\u89C4\u5219\uFF1B\u4FEE\u6539\u5728\u4E0B\u4E00\u6B21\u8BF7\u6C42\u751F\u6548\uFF0C\u4E0D\u6539\u5199\u5DF2\u6D3E\u51FA\u7684\u5B50\u4EE3\u7406\u3002") }),
-    view && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Choice, { label: tr("\u6210\u5458\u4EBA\u8BBE"), rule: view.selection, view, busy, onChange: (r) => void save("persona", r) }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Choice, { children: true, label: tr("\u5B50\u4EE3\u7406\u4EBA\u8BBE"), rule: view.children?.selection, view, busy, onChange: (r) => void save("children", r) }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("small", { children: view.enabled ? effective : tr("\u79C1\u4EBA\u7075\u9B42\u5C1A\u672A\u542F\u7528") })
-    ] }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { role: "alert", children: messageText(error) })
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("aside", { className: "td-graph-inspector", style: bounds.stacked ? void 0 : { flexBasis: value }, children })
   ] });
 }
 
@@ -5701,8 +5296,8 @@ function Field({ label: label2, value, onChange, choices, disabled = false, disp
     /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Menu, { open, onClose: () => setOpen(false), selectedId: value, onSelect: (v) => {
       onChange(v);
       setOpen(false);
-    }, portal: true, minWidthFromAnchor: true, dense: true, items: [{ id: "", label: emptyLabel ?? tr("\u8DDF\u968F\u672C\u5BF9\u8BDD") }, ...[...new Set(choices)].filter(Boolean).map((v) => ({ id: v, label: show(v) }))], anchor: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_dsh_client_ui_primitives15.Button, { variant: "outline", className: "td-select-trigger", "aria-labelledby": id, "aria-haspopup": "menu", "aria-expanded": open, disabled, onClick: () => setOpen((v) => !v), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: value ? show(value) : emptyLabel ?? tr("\u8DDF\u968F\u672C\u5BF9\u8BDD") }),
+    }, portal: true, minWidthFromAnchor: true, dense: true, items: [{ id: "", label: emptyLabel ?? tr("\u4F7F\u7528\u539F\u751F\u9ED8\u8BA4\u503C") }, ...[...new Set(choices)].filter(Boolean).map((v) => ({ id: v, label: show(v) }))], anchor: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_dsh_client_ui_primitives15.Button, { variant: "outline", className: "td-select-trigger", "aria-labelledby": id, "aria-haspopup": "menu", "aria-expanded": open, disabled, onClick: () => setOpen((v) => !v), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: value ? show(value) : emptyLabel ?? tr("\u4F7F\u7528\u539F\u751F\u9ED8\u8BA4\u503C") }),
       /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.IconChevronDownOutlineRegular, { size: 14 })
     ] }) })
   ] });
@@ -6036,7 +5631,7 @@ function NativeOptions({ team }) {
   }
   const readonlyHint = session && !session.ordinaryControls ? tr("\u539F\u751F\u5B50\u4EE3\u7406\u7684\u5F53\u524D\u6A21\u578B\u4E0E\u9884\u8BBE\u53EA\u8BFB\uFF0C\u8BF7\u5728\u7236\u4F1A\u8BDD\u521B\u5EFA\u5B50\u4EE3\u7406\u65F6\u9009\u62E9\uFF1B\u4E0D\u4F1A\u7ED5\u8FC7\u539F\u751F\u5B50\u4EE3\u7406\u8DEF\u7531\u3002") : session?.presetLocked ? tr("\u672C\u4F1A\u8BDD\u5DF2\u5F00\u59CB\uFF0CAgent preset \u7531\u539F\u751F\u9501\u5B9A\uFF1B\u65B0\u5B50\u4EE3\u7406\u4ECD\u53EF\u9009\u62E9\u5141\u8BB8\u7684\u9884\u8BBE\u3002") : void 0;
   return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("section", { "data-td-native": "", "data-native-options": "", className: "td-page", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SectionTitle, { title: tr("\u6A21\u578B\u4E0E\u539F\u751F\u9884\u8BBE"), hint: tr("\u9ED8\u8BA4\u6CBF\u7528\u672C\u5BF9\u8BDD\u6A21\u578B\u3002\u4F1A\u8BDD\u6A21\u578B\u4E0E\u9884\u8BBE\u5199\u5165 DSH \u539F\u751F\u72B6\u6001\uFF0C\u4E24\u5904\u754C\u9762\u4FDD\u6301\u540C\u6B65\uFF1B\u5DF2\u5F00\u59CB\u4F1A\u8BDD\u7684\u9884\u8BBE\u9650\u5236\u4ECD\u7531\u539F\u751F\u6267\u884C\u3002") }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SectionTitle, { title: tr("\u6A21\u578B\u4E0E\u539F\u751F\u9884\u8BBE"), hint: tr("\u4F1A\u8BDD\u6A21\u578B\u4E0E\u9884\u8BBE\u7531 DSH \u7BA1\u7406\u3002\u66F4\u6539\u4F1A\u8BDD\u6A21\u578B\u65F6\uFF0CDSH \u4E5F\u4F1A\u5C1D\u8BD5\u5C06\u5B83\u4FDD\u5B58\u4E3A\u5168\u5C40\u9ED8\u8BA4\u6A21\u578B\u3002") }),
     error && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { role: "alert", className: "td-error", children: messageText(error) }),
     /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "td-context-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Field, { emptyLabel: tr("\u8BF7\u9009\u62E9"), label: tr("\u5B9E\u9645\u6267\u884C\u4F1A\u8BDD"), value: actor, choices: (view?.sessions ?? []).filter((s) => s.canOperate).map((s) => s.id), display: (id) => view?.sessions.find((s) => s.id === id)?.name ?? id, disabled: busy, onChange: (id) => draftGuard.request(() => setActor(id)) }),
@@ -6066,9 +5661,9 @@ function NativeOptions({ team }) {
       ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("article", { className: "td-card td-child-defaults", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SectionTitle, { title: tr("\u65B0\u5B50\u4EE3\u7406\u7684\u9ED8\u8BA4\u9009\u9879"), hint: tr("\u7559\u7A7A\u65F6\u4F7F\u7528\u539F\u751F\u7EE7\u627F\uFF1B\u8FD9\u4E9B\u7EC6\u5206\u9ED8\u8BA4\u503C\u7528\u4E8E team_delegate\u3002\u76F4\u63A5\u4F7F\u7528\u539F\u751F subagent \u5DE5\u5177\u4ECD\u9075\u5FAA\u5176\u539F\u6709\u914D\u7F6E\uFF0C\u663E\u5F0F\u8C03\u7528\u53C2\u6570\u4F18\u5148\u3002") + " " + tr("\u6388\u6743\u8303\u56F4\u53D6\u81EA\u8BE5\u4F1A\u8BDD\u521B\u5EFA\u65F6\u7684\u539F\u751F\u7B56\u7565\u3002\u9ED8\u8BA4\u503C\u4E0D\u4F1A\u6269\u5927\u5141\u8BB8\u6A21\u578B\u6216 preset \u7684\u8303\u56F4\u3002") }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SectionTitle, { title: tr("\u65B0\u5B50\u4EE3\u7406\u7684\u9ED8\u8BA4\u9009\u9879"), hint: tr("\u8FD9\u4E9B\u9009\u9879\u4EC5\u7528\u4E8E team_delegate\uFF0C\u8C03\u7528\u65F6\u7684\u660E\u786E\u9009\u62E9\u4F18\u5148\u3002\u672A\u6307\u5B9A\u6A21\u578B\u65F6\uFF0C\u5148\u7528 DSH \u7684\u5B50\u4EE3\u7406\u9ED8\u8BA4\u6A21\u578B\uFF0C\u672A\u914D\u7F6E\u65F6\u6CBF\u7528\u7236\u6A21\u578B\u3002") + " " + tr("\u6BCF\u6B21\u59D4\u6D3E\u90FD\u6309 DSH \u5F53\u524D\u6388\u6743\u6821\u9A8C\u6A21\u578B\u548C\u9884\u8BBE\u3002") }),
       /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "td-form-grid td-three-fields", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Field, { label: tr("\u5B50\u4EE3\u7406\u6A21\u578B"), value: draft.model ? modelKey({ provider: draft.provider, model: draft.model }) : "", choices: models.filter((m) => (Array.isArray(session?.allowedModels) ? session.allowedModels : session?.model ? [session.model] : []).some((r) => r.provider === m.provider && r.model === m.id)).map((m) => modelKey({ provider: m.provider, model: m.id })), disabled: busy || !session?.childModelSelection, onChange: (v) => {
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Field, { label: tr("\u5B50\u4EE3\u7406\u6A21\u578B"), value: draft.model ? modelKey({ provider: draft.provider, model: draft.model }) : "", choices: !session?.childModelSelection ? [] : models.filter((m) => (Array.isArray(session?.allowedModels) ? session.allowedModels : session?.model ? [session.model] : []).some((r) => r.provider === m.provider && r.model === m.id)).map((m) => modelKey({ provider: m.provider, model: m.id })), disabled: busy || !session?.childModelSelection && !draft.model, onChange: (v) => {
           setDirty(true);
           if (!v) setDraft((d) => {
             const { provider, model, reasoningEffort, ...rest } = d;
@@ -6079,7 +5674,7 @@ function NativeOptions({ team }) {
             setDraft((d) => ({ ...d.agentPreset ? { agentPreset: d.agentPreset } : {}, provider, model }));
           }
         } }),
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Field, { label: tr("\u5B50\u4EE3\u7406\u63A8\u7406\u5F3A\u5EA6"), value: draft.reasoningEffort ?? "", choices: models.find((m) => m.id === draft.model && m.provider === draft.provider)?.reasoning?.efforts.map((e) => e.id) ?? [], disabled: busy || !draft.model, onChange: (v) => {
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Field, { emptyLabel: tr("\u9ED8\u8BA4\u5F3A\u5EA6"), label: tr("\u5B50\u4EE3\u7406\u63A8\u7406\u5F3A\u5EA6"), value: draft.reasoningEffort ?? "", choices: models.find((m) => m.id === draft.model && m.provider === draft.provider)?.reasoning?.efforts.map((e) => e.id) ?? [], disabled: busy || !draft.model || !session?.childModelSelection, onChange: (v) => {
           setDirty(true);
           setDraft((d) => {
             const { reasoningEffort, ...rest } = d;
@@ -6123,17 +5718,20 @@ function NativeForm({ form, model }) {
   const value = draft ?? view.value ?? {}, conflict = draft !== void 0 && revision !== view.revision;
   const routes = Array.isArray(value.allowedModels) ? value.allowedModels : [];
   const directory = [...modelsOf(catalog).map((m) => ({ provider: m.provider, model: m.id })), ...routes].filter((m, i, all) => all.findIndex((x) => modelKey(x) === modelKey(m)) === i).filter((m) => (m.provider + "/" + m.model).toLowerCase().includes(query.toLowerCase()));
+  const missingRoute = model && needsManualModel(value);
+  const depth = parseNativeLimit(value.maxDepth, 0), capacity = parseNativeLimit(value.maxActiveSubagents, 1);
+  const invalidLimits = !model && (depth === void 0 || capacity === void 0);
   const edit = (key, v) => {
     setError("");
     if (draft === void 0) setRevision(view.revision);
     setDraft((d) => ({ ...view.value, ...d, [key]: v }));
   };
   async function save() {
-    if (!form || conflict) return;
+    if (!form || conflict || missingRoute || invalidLimits) return;
     setBusy(true);
     setError("");
     try {
-      const ops2 = (model ? ["enabled", "allowedModels"] : ["maxDepth", "maxActiveSubagents"]).filter((k) => value[k] !== void 0).map((k) => ({ op: "set", path: [k], value: value[k] }));
+      const ops2 = nativeFormKeys(model, value).map((k) => ({ op: "set", path: [k], value: model ? value[k] : k === "maxDepth" ? depth : capacity }));
       if (!await form.mutate(ops2, revision)) throw Error(tr("DSH \u672A\u63A5\u53D7\u672C\u6B21\u8BBE\u7F6E\uFF0C\u8BF7\u68C0\u67E5\u5176\u4ED6\u7F16\u8F91\u6216\u539F\u751F\u914D\u7F6E\u8986\u76D6\u540E\u91CD\u65B0\u8BFB\u53D6\u3002"));
       setDraft(void 0);
     } catch (e) {
@@ -6143,26 +5741,28 @@ function NativeForm({ form, model }) {
     }
   }
   return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("article", { className: "td-card", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SectionTitle, { title: model ? tr("\u539F\u751F\u5B50\u4EE3\u7406\u6A21\u578B\u6388\u6743") : tr("\u539F\u751F\u59D4\u6D3E\u4E0A\u9650"), ...model ? { hint: tr("\u539F\u751F\u8BBE\u7F6E\u53EA\u5F71\u54CD\u65B0\u5EFA\u6839\u4F1A\u8BDD\uFF1B\u5DF2\u6709\u4F1A\u8BDD\u4FDD\u7559\u539F\u6388\u6743\u3002\u5173\u95ED\u65F6\u9ED8\u8BA4\u8DDF\u968F\u672C\u5BF9\u8BDD\u6A21\u578B\u3002") } : {} }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SectionTitle, { title: model ? tr("\u539F\u751F\u5B50\u4EE3\u7406\u6A21\u578B\u6388\u6743") : tr("\u539F\u751F\u59D4\u6D3E\u4E0A\u9650"), ...model ? { hint: tr("\u9ED8\u8BA4\u6A21\u578B\u548C\u7236\u6A21\u578B\u6388\u6743\u7531 DSH \u539F\u751F\u8BBE\u7F6E\u7BA1\u7406\uFF0C\u5728\u8FD9\u91CC\u4FDD\u5B58\u4F1A\u4FDD\u7559\u8FD9\u4E24\u9879\u8BBE\u7F6E\u3002") } : {} }),
     view.status !== "ready" ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { children: tr("\u6B64\u5BBF\u4E3B\u672A\u63D0\u4F9B\u5BF9\u5E94\u7684\u539F\u751F\u8BBE\u7F6E") }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
       model ? /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "td-preference", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: tr("\u5141\u8BB8\u65B0\u4F1A\u8BDD\u9009\u62E9\u5176\u4ED6\u5B50\u4EE3\u7406\u6A21\u578B") }),
-          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Switch, { label: tr("\u5141\u8BB8\u65B0\u4F1A\u8BDD\u9009\u62E9\u5176\u4ED6\u5B50\u4EE3\u7406\u6A21\u578B"), checked: value.enabled === true, disabled: !view.writable || busy, onChange: (v) => edit("enabled", v) })
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: tr("\u5141\u8BB8\u9009\u62E9\u5176\u4ED6\u5B50\u4EE3\u7406\u6A21\u578B") }),
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Switch, { label: tr("\u5141\u8BB8\u9009\u62E9\u5176\u4ED6\u5B50\u4EE3\u7406\u6A21\u578B"), checked: value.enabled === true, disabled: !view.writable || busy, onChange: (v) => edit("enabled", v) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("details", { className: "td-card", open: value.enabled === true, children: [
           /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("summary", { children: tr("\u5141\u8BB8\u7684\u5B50\u4EE3\u7406\u6A21\u578B") }),
           /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Input, { "aria-label": tr("\u641C\u7D22\u6A21\u578B"), value: query, onChange: (e) => setQuery(e.target.value) }),
           /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "td-native-model-list", children: directory.map((m) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Checkbox, { label: m.provider + " / " + m.model, checked: routes.some((r) => modelKey(r) === modelKey(m)), disabled: !view.writable || busy, onChange: (checked) => edit("allowedModels", checked ? [...routes, m] : routes.filter((r) => modelKey(r) !== modelKey(m))) }, modelKey(m))) })
-        ] })
+        ] }),
+        missingRoute && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { role: "status", children: tr("\u5F53\u524D\u914D\u7F6E\u9700\u8981\u81F3\u5C11\u9009\u62E9\u4E00\u4E2A\u5B50\u4EE3\u7406\u6A21\u578B\u3002") })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "td-form-grid", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Field, { label: tr("\u6700\u5927\u59D4\u6D3E\u6DF1\u5EA6"), value: String(value.maxDepth ?? ""), disabled: !view.writable || busy, onChange: (v) => edit("maxDepth", Number(v)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Field, { label: tr("\u6700\u5927\u6D3B\u8DC3\u5B50\u4EE3\u7406\u6570"), value: String(value.maxActiveSubagents ?? ""), disabled: !view.writable || busy, onChange: (v) => edit("maxActiveSubagents", Number(v)) })
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Field, { label: tr("\u6700\u5927\u59D4\u6D3E\u6DF1\u5EA6"), value: String(value.maxDepth ?? ""), disabled: !view.writable || busy, onChange: (v) => edit("maxDepth", v) }),
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Field, { label: tr("\u6700\u5927\u6D3B\u8DC3\u5B50\u4EE3\u7406\u6570"), value: String(value.maxActiveSubagents ?? ""), disabled: !view.writable || busy, onChange: (v) => edit("maxActiveSubagents", v) })
       ] }),
+      invalidLimits && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { role: "alert", children: tr("\u59D4\u6D3E\u6DF1\u5EA6\u987B\u4E3A\u975E\u8D1F\u6574\u6570\uFF0C\u6D3B\u8DC3\u5B50\u4EE3\u7406\u6570\u987B\u4E3A\u6B63\u6574\u6570\u3002") }),
       conflict && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { role: "alert", children: tr("\u539F\u751F\u8BBE\u7F6E\u5DF2\u5728\u5176\u4ED6\u4F4D\u7F6E\u4FEE\u6539\uFF0C\u8BF7\u653E\u5F03\u8349\u7A3F\u540E\u91CD\u8BFB") }),
       error && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { role: "alert", children: messageText(error) }),
       /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "td-card-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Button, { variant: "primary", disabled: !draft || !view.writable || busy || conflict || model && value.enabled === true && !routes.length, onClick: () => void save(), children: tr("\u4FDD\u5B58\u539F\u751F\u8BBE\u7F6E") }),
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Button, { variant: "primary", disabled: !draft || !view.writable || busy || conflict || missingRoute || invalidLimits, onClick: () => void save(), children: tr("\u4FDD\u5B58\u539F\u751F\u8BBE\u7F6E") }),
         /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_dsh_client_ui_primitives15.Button, { disabled: !draft || busy, onClick: () => {
           setDraft(void 0);
           setError("");
@@ -7655,6 +7255,8 @@ function installMemberCatalog(store) {
 }
 
 // src/client/HeaderAction.tsx
+var import_react28 = require("react");
+var import_react_dom = require("react-dom");
 var import_dsh_client_ui_primitives28 = require("@deepseek-ai/dsh-client-ui-primitives");
 var import_jsx_runtime27 = require("react/jsx-runtime");
 function HeaderAction(props) {
@@ -7675,6 +7277,50 @@ function HeaderAction(props) {
 }
 function HomeAction(props) {
   return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(HeaderAction, { ...props });
+}
+function HeroAction(props) {
+  const marker = (0, import_react28.useRef)(null);
+  const [seat, setSeat] = (0, import_react28.useState)(null);
+  const [session, setSession] = (0, import_react28.useState)();
+  (0, import_react28.useLayoutEffect)(() => {
+    const content = marker.current?.closest('[data-conversation-variant="main"]');
+    const root = content?.closest('[data-slot="main.conversation"]');
+    if (!content || !root) return;
+    const sync = () => {
+      const header2 = root.querySelector("header[data-window-drag]");
+      const corner = header2?.querySelector("[data-conversation-header-corner]:only-child");
+      const empty2 = header2?.querySelector(":scope > [data-conversation-header-leading] + div:not([data-slot])");
+      setSeat(corner ?? empty2 ?? null);
+      setSession(content.dataset.conversationSession);
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(content, { attributes: true, attributeFilter: ["data-conversation-session"] });
+    const header = root.querySelector("header[data-window-drag]");
+    if (header) observer.observe(header, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, []);
+  const owner = session ? props.memberOwner(session) : void 0;
+  const member = props.useTeamDesk((data) => data.state.teams.some((t) => t.members.some((m) => m.sessionId === owner)));
+  const label2 = member ? tr("\u7F16\u8F91\u56E2\u961F") : tr("\u521B\u5EFA\u56E2\u961F");
+  return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("template", { ref: marker }),
+    seat && (0, import_react_dom.createPortal)(
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_dsh_client_ui_primitives28.Tooltip, { label: label2, side: "bottom", delayMs: 500, portal: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+        import_dsh_client_ui_primitives28.Button,
+        {
+          size: "sm",
+          className: "td-hero-team td-header-action",
+          "data-team-header-action": session ?? "home",
+          "aria-label": label2,
+          "aria-haspopup": "dialog",
+          onClick: () => props.showSettings(owner),
+          children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_dsh_client_ui_primitives28.IconUsersOutlineRegular, { size: 16 })
+        }
+      ) }),
+      seat
+    )
+  ] });
 }
 
 // src/client/display-preferences.ts
@@ -7919,8 +7565,8 @@ function reserveTeamDrafts(source, catalog, events, expansion = () => ({}), load
   const descriptor = Object.getOwnPropertyDescriptor(source, "getSnapshot"), original = source.getSnapshot;
   let active = true;
   const getSnapshot = () => {
-    const snapshot = original.call(source);
-    return active ? catalog.nativeSnapshot(snapshot) : snapshot;
+    const snapshot2 = original.call(source);
+    return active ? catalog.nativeSnapshot(snapshot2) : snapshot2;
   };
   source.getSnapshot = getSnapshot;
   const gate = (event) => {
@@ -8259,8 +7905,6 @@ var editorCss = `
 `;
 
 // src/client/style.ts
-var measuredHistorySelector = ".td-history-sized:not([hidden]):not(:focus-within):not([data-chat-motion]):not([data-chat-motion]:not([data-chat-flow]) *):not([data-streaming]):not([data-streaming] *)";
-var foldedHistorySelector2 = '[data-td-folded-root][hidden="until-found"]:not([data-chat-motion]):not([data-chat-motion="collapse"] *):not([data-chat-motion="reveal"] *)';
 var css = `
 /* Reserve the tree gutter inside each row so its native highlight spans the full width. */
 .dsh-managed-children[data-managed-parent] {
@@ -8291,7 +7935,7 @@ var css = `
   transform: scaleX(-1);
 }
 .td-blocked-requests{flex:none;max-height:5.5rem;overflow:auto;padding:4px 12px;font-size:12px;line-height:1.5;color:var(--dsw-alias-label-secondary);border-bottom:1px solid var(--dsw-alias-border-l1)}.td-blocked-requests span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.td-header-action{width:28px;padding:0;flex:none;color:var(--dsw-alias-label-secondary)}
+button.td-header-action{width:28px;height:28px;padding:0;flex:none;color:var(--dsw-alias-label-secondary)}
 /* The users glyph has more vertical whitespace than the native sidebar glyph. */
 .td-header-action>svg{width:18px;height:18px}
 .td-root{height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-base)}
@@ -8308,21 +7952,14 @@ var css = `
 .td-empty{margin:auto;padding:24px;text-align:center;color:var(--dsw-alias-label-secondary);font-size:14px}.td-empty h3{font-size:16px;color:var(--dsw-alias-label-primary)}.td-error{font-size:13px;padding:8px 12px;color:var(--dsw-alias-state-error-primary,#e38383);overflow-wrap:anywhere}.td-drag-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);border-radius:8px;padding:6px 12px;background:var(--dsw-alias-bg-layer-2,#333);pointer-events:none;font-size:12px;z-index:11}
 
 
-@media screen and (prefers-reduced-motion:no-preference){
- [data-animating]:not([data-dragging]) .td-dock-surface[data-td-sidebar-ready] .td-native ${foldedHistorySelector2}{display:none}
-}
 @media screen{
- .td-dock-surface[data-td-history-managed][data-td-sidebar-moving] .td-native ${foldedHistorySelector2},
- .td-dock-surface[data-td-restoring] .td-native ${foldedHistorySelector2}:not([data-td-restored]){display:none}
- .td-dock-surface[data-td-measured-paused] .td-native ${measuredHistorySelector},
- .td-dock-surface[data-td-restoring] .td-native ${measuredHistorySelector}:not([data-td-restored]){content-visibility:hidden}
- /* The dock allocates each scrolling viewport. Its messages cannot size the outer sidebar grid. */
- .td-dock-surface[data-td-history-managed] .td-native [data-conversation-scroll]{contain:size layout}
- /* Native closed groups have no content height. Their descendants need not contribute intrinsic widths. */
- .td-dock-surface[data-td-history-managed] .td-native ${foldedHistorySelector2}{contain:strict}
- .td-dock-surface[data-td-history-managed] .td-native [data-chat-flow-key][data-chat-node-key]:not([hidden]){contain:inline-size}
- .td-dock-pane .td-history-sized:not([hidden]):not([data-chat-motion]):not(:focus-within){content-visibility:auto}
- .td-dock-pane [data-chat-motion]:not([data-chat-flow]) .td-history-sized:not([hidden]):not([data-chat-motion]):not(:focus-within){content-visibility:visible}
+ /* Each native viewport has a fixed allocation. Keep painting and hit testing local
+    to that viewport. Do not change the layout or visibility of individual messages. */
+ .td-dock-surface[data-multiple-panes] .td-native [data-conversation-scroll]{
+   contain:size layout paint;
+   isolation:isolate;
+   transform:translateZ(0);
+ }
 }
 .td-shared-header{display:flex;align-items:center;justify-content:flex-end;flex:none;min-width:0;background:var(--dsw-alias-bg-base)}
 .td-dock-surface{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden;background:var(--dsw-alias-border-l1,#7774)}
@@ -8341,7 +7978,9 @@ var css = `
 .td-trash{position:fixed;z-index:10000;isolation:isolate;transform:translateX(-50%);min-height:92px;box-sizing:border-box;padding:20px 28px;border-radius:var(--dsw-radius-xl,20px);display:flex;gap:16px;justify-content:center;align-items:center;background:var(--dsw-alias-bg-layer-2,#282828);border:2px solid var(--dsw-alias-border-l1,#7776);box-shadow:0 12px 42px #0006;color:var(--dsw-alias-label-primary);font-size:15px;pointer-events:auto;transition:transform .16s ease,background-color .16s ease,border-color .16s ease}.td-trash>div{display:flex;flex-direction:column;gap:5px}.td-trash strong{font-weight:600}.td-trash span{font-size:11px;color:var(--dsw-alias-label-secondary)}.td-trash[data-over=true]{transform:translateX(-50%) scale(1.05);background:var(--dsw-alias-bg-layer-2,#282828);border-color:var(--dsw-alias-state-error-primary,#dc6262);color:var(--dsw-alias-state-error-primary,#dc6262)}.td-trash[data-reduced-motion]{transition:none}
 /* Session drags use the actual open sidebar pane as their native chat target.
    Its hit surface follows the pane through the slide and covers embedded frames. */
-html[data-td-session-drag] [data-session-drop-zone]{display:none}
+/* DSH 0.3 shares DropZone between sidebar chat and composer references.
+   Only replace the base sidebar target; the raised input target stays native. */
+html[data-td-session-drag] :is([data-session-drop-zone],[data-drop-zone]:not([data-raised])){display:none}
 html[data-td-session-drag] [data-side="rightbar"]{pointer-events:none}
 html[data-td-session-drag] [data-sidebar-right-open] [data-dockkit-pane]{position:relative}
 html[data-td-session-drag] [data-sidebar-right-open] :where([data-dockkit-pane],[data-dockkit-empty])::after{
@@ -8368,7 +8007,14 @@ html[data-td-session-drag] [data-sidebar-right-open] [data-td-sidebar-drop]::aft
 .td-dock-pane[data-collapse]{opacity:.3;filter:grayscale(1)}
 
 .td-embedded-conversation{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;min-width:0}
-.td-hero-team{position:absolute;inset-block-start:8px;inset-inline-end:12px;z-index:3;border:0;color:inherit;background:transparent;cursor:pointer}
+/* Use the header's right inset even when the native expand button unmounts. */
+[data-conversation-header-corner]:has(>.td-hero-team){display:grid;grid-template-columns:28px 36px;justify-items:end}
+[data-conversation-header-corner]:has(>.td-hero-team):not(:has([data-sidebar-right-expand])){grid-template-columns:28px 16px}
+.td-hero-team{order:-1;margin-inline-start:auto}
+@media(prefers-reduced-motion:no-preference){
+ [data-conversation-header-corner]:has(>.td-hero-team){transition:grid-template-columns var(--ds-transition-duration-slow) var(--ds-ease-in-out)}
+ .td-root:not([data-reduced-motion]) .td-shared-editor{transition:margin-inline-end var(--ds-transition-duration-slow) var(--ds-ease-in-out)}
+}
 .td-panel-members,.td-panel-members ul{padding:0;list-style:none;margin:0}
 .td-panel-members ul:not(:empty){padding-inline-start:12px;border-inline-start:1px solid var(--border-subtle,currentColor);margin-inline-start:6px}
 .td-panel-members button{cursor:pointer;max-width:100%;color:inherit;background:transparent;border:0;text-align:start;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding:4px}
@@ -8437,10 +8083,10 @@ var syncCss = `
 `;
 
 // src/client/sync-renderers.tsx
-var import_react29 = require("react");
+var import_react30 = require("react");
 
 // src/client/SyncCard.tsx
-var import_react28 = require("react");
+var import_react29 = require("react");
 var import_dsh_client_ui_primitives29 = require("@deepseek-ai/dsh-client-ui-primitives");
 
 // src/domain/sync-summary.ts
@@ -8629,7 +8275,7 @@ function OriginalMessage({ message }) {
   ] });
 }
 function SyncHeading({ title, time, count, from, to, file, sourceCount, children }) {
-  const [open, setOpen] = (0, import_react28.useState)(false);
+  const [open, setOpen] = (0, import_react29.useState)(false);
   const date = new Date(time);
   return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
     import_dsh_client_ui_primitives29.DisclosureRow,
@@ -8695,9 +8341,9 @@ function makeReader() {
   };
 }
 function usePage(reader, message, cursor, needed, listOnly = false) {
-  const [detail, setDetail] = (0, import_react28.useState)(), [error, setError] = (0, import_react28.useState)(""), [attempt, setAttempt] = (0, import_react28.useState)(0);
+  const [detail, setDetail] = (0, import_react29.useState)(), [error, setError] = (0, import_react29.useState)(""), [attempt, setAttempt] = (0, import_react29.useState)(0);
   const { id, target, sender } = message;
-  (0, import_react28.useEffect)(() => {
+  (0, import_react29.useEffect)(() => {
     if (!needed) return;
     let current = true;
     reader.read(message, cursor, listOnly).then((page) => {
@@ -8766,7 +8412,7 @@ function ChangeBody({ change: c, name, reasons }) {
   ] });
 }
 function FileRow({ entry, reader, single, labels, scope }) {
-  const [open, setOpen] = (0, import_react28.useState)(false);
+  const [open, setOpen] = (0, import_react29.useState)(false);
   const { receipt, id, index } = entry, { message } = receipt;
   const preview = receipt.summary?.preview.find((c) => c.id === id);
   const heading = preview ?? receipt.hint?.files?.find((c) => c.id === id);
@@ -8811,8 +8457,8 @@ function FileRow({ entry, reader, single, labels, scope }) {
   ) });
 }
 function Files({ receipts, reader, labels }) {
-  const entries = (0, import_react28.useMemo)(() => fileEntries(receipts), [receipts]);
-  const [limit, setLimit] = (0, import_react28.useState)(pageSize);
+  const entries = (0, import_react29.useMemo)(() => fileEntries(receipts), [receipts]);
+  const [limit, setLimit] = (0, import_react29.useState)(pageSize);
   const single = entries.length === 1;
   const scopes = new Set(receipts.map((r) => r.hint?.ledgerScope ?? (r.summary ? JSON.stringify([r.summary.scope.teamId, r.summary.scope.projectId]) : r.hint?.scope)));
   return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: single ? "td-sync-single" : "td-sync-branches", children: [
@@ -8856,8 +8502,8 @@ function OtherReceipt({ receipt, reader, labels }) {
   ] });
 }
 function Contents({ receipts, labels }) {
-  const [reader] = (0, import_react28.useState)(makeReader);
-  (0, import_react28.useEffect)(() => () => reader.close(), [reader]);
+  const [reader] = (0, import_react29.useState)(makeReader);
+  (0, import_react29.useEffect)(() => () => reader.close(), [reader]);
   const first = receipts[0];
   return receipts.length > 1 || first.summary?.recordIds.length || first.hint?.recordIds.length ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Files, { receipts, reader, labels }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(OtherReceipt, { receipt: first, reader, labels });
 }
@@ -8870,8 +8516,8 @@ function SyncCard(props) {
 }
 function SyncDeliveryCard({ group, labels }) {
   const first = group[0];
-  const { count, sources } = (0, import_react28.useMemo)(() => deliveryTotals(group), [group]);
-  const receipts = (0, import_react28.useMemo)(() => group.map(fileReceipt), [group]);
+  const { count, sources } = (0, import_react29.useMemo)(() => deliveryTotals(group), [group]);
+  const receipts = (0, import_react29.useMemo)(() => group.map(fileReceipt), [group]);
   const authors = sources.map((s) => sources.length === 1 ? s.name : s.name + " \xD7" + s.count).join(" \xB7 ");
   return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "td-sync", "data-td-sync-delivery": first.message.id, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SyncHeading, { title: tr("\u56E2\u961F\u540C\u6B65"), time: first.time, count, sourceCount: sources.length, from: authors, to: labels[first.message.target] ?? first.message.target, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Contents, { receipts, labels }) }) });
 }
@@ -8949,13 +8595,13 @@ function installSyncRenderers(ctx, state) {
   const detach = ctx.slots.inject("conversation.chat.node", function* () {
     for (const key of ["context", "turn-trigger"]) {
       let TeamNotice2 = function({ props, message }) {
-        const chatSource = (0, import_react29.useMemo)(() => {
+        const chatSource = (0, import_react30.useMemo)(() => {
           const live = ctx.sessions.binding(props.sessionId);
           return live ? ctx.uiConversation.binding(live).snapshot : void 0;
         }, [props.sessionId]);
         const location = props.node.location;
         const turn = location.kind === "step" ? location.turn.turn : void 0, step = location.kind === "step" ? location.step.step : void 0;
-        const select = (0, import_react29.useMemo)(() => {
+        const select = (0, import_react30.useMemo)(() => {
           let cached;
           return () => {
             index();
@@ -8970,7 +8616,7 @@ function installSyncRenderers(ctx, state) {
             return cached;
           };
         }, [chatSource, message.id, message.target, props.node.key, turn, step]);
-        const subscribe = (0, import_react29.useMemo)(() => (listener) => {
+        const subscribe2 = (0, import_react30.useMemo)(() => (listener) => {
           const offState = state.subscribe(listener), offChat = chatSource?.subscribe(listener);
           listeners.add(listener);
           return () => {
@@ -8979,8 +8625,8 @@ function installSyncRenderers(ctx, state) {
             listeners.delete(listener);
           };
         }, [chatSource]);
-        const view = (0, import_react29.useSyncExternalStore)(subscribe, select, select), stored = view.stored;
-        (0, import_react29.useEffect)(() => {
+        const view = (0, import_react30.useSyncExternalStore)(subscribe2, select, select), stored = view.stored;
+        (0, import_react30.useEffect)(() => {
           if (!view.archive) return;
           const key2 = archiveKey(view.archive, message.target);
           const row = mounted.get(key2) ?? { id: view.archive, target: message.target, count: 0 };
@@ -8997,7 +8643,7 @@ function installSyncRenderers(ctx, state) {
         return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(SyncCard, { message, labels: view.labels, stored, hint: view.hint, time: props.node.data.time, phase: key });
       }, SyncNode2 = function(props) {
         const data = props.node.data;
-        const message = (0, import_react29.useMemo)(() => syncMessageSource(data.content, data.source, props.sessionId), [data.content, data.source, props.sessionId]);
+        const message = (0, import_react30.useMemo)(() => syncMessageSource(data.content, data.source, props.sessionId), [data.content, data.source, props.sessionId]);
         return message ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(TeamNotice2, { props, message }, props.sessionId + ":" + message.id) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Native, { ...props });
       };
       var TeamNotice = TeamNotice2, SyncNode = SyncNode2;
@@ -9136,6 +8782,7 @@ function apply(ctx) {
       if (requestedScope !== scope()) return;
       if (data.unchanged && data.snapshotTag !== snapshotTag || data.delta && data.baseTag !== snapshotTag) return;
       applied = request;
+      setPersonaAvailability(data.hasPersonas === true);
       mountUI();
       const prior = state.getSnapshot();
       const meta = { loadedPage: requestedScope, legacyTeamIds: data.legacyTeamIds ?? [], archivedIds: data.archivedIds ?? [], snapshotView: data.view, titleHints: data.titleHints ?? {}, syncPending: data.syncPending ?? [], health: data.health, statuses: data.statuses, frame: slots.snapshot("factory:conversation.frame").length > 0 || slots.snapshot("factory:conversation.content").length > 0, preferences: data.preferences ?? defaults };
@@ -9432,10 +9079,17 @@ function apply(ctx) {
     ] });
   }
   ctx.effect(() => {
+    let polling = false;
     const resume = () => {
       if (document.visibilityState === "visible") void refresh();
     };
-    const timer = setInterval(() => void refresh(), 1500);
+    const timer = setInterval(() => {
+      if (polling || document.visibilityState === "hidden" || disposed) return;
+      polling = true;
+      void refresh().finally(() => {
+        polling = false;
+      });
+    }, 1500);
     firstLoad = refresh().then(() => disposed || state.getSnapshot().ready);
     document.addEventListener("visibilitychange", resume);
     window.addEventListener("pageshow", resume);
@@ -9651,7 +9305,7 @@ function apply(ctx) {
     memory.remember({ teamId: d.activeTeam, sessionId: d.activeSession, maximized: d.maximized });
   }
   function Notifications(props) {
-    const notice = (0, import_react30.useSyncExternalStore)(feedback.subscribe, feedback.currentNotice);
+    const notice = (0, import_react31.useSyncExternalStore)(feedback.subscribe, feedback.currentNotice);
     return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(BlockedRequestNotice, { ...props }),
       notice && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Notice, { text: notice.text, onDone: () => feedback.finish(notice.id) }, notice.id)
@@ -9676,9 +9330,15 @@ function apply(ctx) {
     ));
     uiStops.push(installSyncRenderers(ctx, state), installMemberCatalog(state));
     uiStops.push(ctx.slots.inject("conversation.session.panel.section", () => ctx.slots.register({ name: "conversation.session.panel.section", id: "team-desk.members", order: 195, locale: NS, label: () => tr("\u6210\u5458\u4E0E\u4F1A\u8BDD"), inject: () => injected }, TeamSessionSection)));
-    uiStops.push(ctx.slots.inject("conversation.hero.frame", () => ctx.slots.register({ name: "conversation.hero.frame", id: "team-desk.home", order: 100 }, ({ children, hero }) => /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+    uiStops.push(ctx.slots.inject("conversation.hero.frame", () => ctx.slots.register({
+      name: "conversation.hero.frame",
+      id: "team-desk.home",
+      locale: NS,
+      order: 100,
+      inject: () => injected
+    }, ({ children, hero, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
       children,
-      hero && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { className: "td-hero-team td-header-action", "data-team-header-action": "home", "aria-label": tr("\u521B\u5EFA\u56E2\u961F"), onClick: () => showSettings(), children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_dsh_client_ui_primitives31.IconUsersOutlineRegular, { size: 16 }) })
+      hero && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(HeroAction, { ...props })
     ] }))));
     uiStops.push(slots.inject("sidebar.session.row.team-branch", () => slots.register({ name: "sidebar.session.row.team-branch", id: "team-desk.branch" }, ({ sessionId, expanded, title, leaf }) => leaf ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "td-tree-toggle", "aria-label": title, children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(import_dsh_client_ui_primitives31.IconUsersOutlineRegular, { size: 16 }) }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
       "button",

@@ -14,7 +14,14 @@ const selectors=['GIT_DIR','GIT_WORK_TREE','GIT_COMMON_DIR','GIT_INDEX_FILE','GI
 /** Git execution shares the native process owner and the calling session's standing sandbox. */
 export function nativeGitHost(ctx:Context):GitHost {
  const lifetime=new AbortController();
- const agent=async(id:string)=>{const found=ctx.agents.get(SessionId(id));if(found)return found;const r=await ctx.sessionController.resolveAgent(SessionId(id));if('error'in r)throw r.error;return r.agent;};
+ const agent=async(id:string)=>{
+  const found=ctx.agents.get(SessionId(id));
+  const r=found?{agent:found}:await ctx.sessionController.resolveAgent(SessionId(id));
+  if('error'in r)throw r.error;
+  const directory=ctx.get('workingDirectory');
+  if(!directory||directory.host(r.agent.session))throw new CoordinationError('GIT_UNAVAILABLE','团队 Git 仅支持本机工作区');
+  return r.agent;
+ };
  return {
   async readWorkingFile(id,root,path,limit,signal){
    const a=await agent(id),fs=a.ctx.get('fs');if(!fs)return {kind:'unchecked'};

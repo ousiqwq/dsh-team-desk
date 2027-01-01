@@ -120,6 +120,6 @@ export class ManagedSessions extends Service {
         entry.handles.set(id,handle); return handle;
       } finally { entry.pending.delete(promise); }
     };
-    return {create:options=>own(entry.factory.create(options)),resume:options=>own(entry.factory.resume(options))};
+    return {create:(options={sessionId:id})=>own(entry.factory.create(options)),resume:options=>own(entry.factory.resume(options))};
   }
 }

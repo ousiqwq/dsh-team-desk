@@ -5,7 +5,7 @@ import {ToolRegistryUnavailableError} from '@deepseek-ai/dsh-tools';
 import {ToolExecutionPipeline} from '@deepseek-ai/dsh-tools/pipeline';
 import {ToolCallId} from '@deepseek-ai/dsh-llm';
 
-// The selected PTC root exposes bindings(), but rc.2 does not publish its
+// The selected PTC root exposes bindings(), but 0.4.1-alpha.1 does not publish its
 // instance as a Cordis service. Keep that one host dependency local.
 interface ProgramRoot {
   bindings(agent:Agent, step?:ToolRunContext['toolStep']):readonly ToolDefinition[];
@@ -48,19 +48,15 @@ export async function delegateChild(ctx:Context,exec:ToolRunContext,name:string,
   const expected=childDefinition(ctx,agent,name,toolStep);
   if(!expected)throw Error('Native delegation unavailable for this step');
   const callId=ToolCallId('team-delegate-'+crypto.randomUUID());
-  if(!exec.parent){
-    const result=await ctx.tools.execute({calls:[{type:'tool-call',name,id:callId,arguments:JSON.stringify(args)}],
-      agent,signal,maxParallelToolCalls:1,...(toolStep?{toolStep}:{})});
-    for(const context of result.additionalContexts)exec.deferContext(context);
-    if(result.concluded)exec.concludeTurn();
-    return result.results[0]?.result;
-  }
-  // A PTC binding is a nested invocation. Keep the parent host, step and
-  // cancellation. Use the native prepare/dispatch/complete policy pipeline.
+  // The model requested team_delegate. Its generated child ID is not a new
+  // model response. Propagate the real root so native Auto can check the
+  // exact response, and keep ordinary delegation on the direct policy path.
+  // Only an actual PTC invocation has an enclosing program token.
+  if(!exec.parent&&ctx.tools.get(name,agent)!==expected)throw Error('Direct delegation unavailable for this step');
   const pipeline=new ToolExecutionPipeline(ctx,{get:(key,owner,step)=>
     owner===agent&&key===name&&step===toolStep&&childDefinition(ctx,agent,key,step)===expected?expected:undefined});
   const ready=await pipeline.prepare({callId,rootCallId:exec.rootCallId,agent,name,arguments:args,signal,
-    parent:{token:exec.token,host:exec.host},...(toolStep?{toolStep}:{})});
+    ...(exec.parent?{parent:{token:exec.token,host:exec.host}}:{}),...(toolStep?{toolStep}:{})});
   const row=await pipeline.complete(ready.exec,ready.kind==='dispatch'?await pipeline.dispatch(ready.exec):ready);
   for(const context of row.additionalContexts??[])exec.deferContext(context);
   if(row.concludesTurn)exec.concludeTurn();

@@ -33,8 +33,17 @@ export class GitEngine {
   return undefined;
  }
  snapshot(teamId?:string):GitState{
-  const state=structuredClone(this.state);if(!teamId)return state;
-  state.repositories=state.repositories.filter(r=>r.teamIds.includes(teamId));const ids=new Set(state.repositories.map(r=>r.id));state.checkouts=state.checkouts.filter(c=>ids.has(c.repositoryId));state.proposals=state.proposals.filter(p=>p.teamId===teamId);state.operations=state.operations.filter(o=>o.teamId===teamId);state.archives=state.archives?.filter(a=>a.teamId===teamId)??[];state.notices=state.notices?.filter(n=>n.teamId===teamId)??[];return state;
+  const state=this.state;
+  if(!teamId)return structuredClone(state);
+  const repositories=state.repositories.filter(r=>r.teamIds.includes(teamId));
+  const ids=new Set(repositories.map(r=>r.id));
+  return structuredClone({
+   ...state,repositories,checkouts:state.checkouts.filter(c=>ids.has(c.repositoryId)),
+   proposals:state.proposals.filter(p=>p.teamId===teamId),
+   operations:state.operations.filter(o=>o.teamId===teamId),
+   archives:state.archives?.filter(a=>a.teamId===teamId)??[],
+   notices:state.notices?.filter(n=>n.teamId===teamId)??[],
+  });
  }
  private serial<T>(fn:()=>Promise<T>):Promise<T>{const p=this.chain.then(fn);this.chain=p.catch(()=>{});return p;}
  private async change(fn:(s:GitState)=>void){return this.serial(async()=>{if(this.closing)failure('GIT_CLOSED','Git collaboration is stopping');const next=structuredClone(this.state);fn(next);next.revision++;try{await writeJson(this.file,next);}catch(e){if((e as {committed?:boolean}).committed)this.state=next;throw e;}this.state=next;});}

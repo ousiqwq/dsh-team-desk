@@ -14,7 +14,7 @@ import{toolContract}from'./contracts.ts';
 
 /** Global conditional tools remain subject to each native child's preset masks. */
 export function nativeContext(ctx:Context,engine:TeamEngine,reference:(section?:string)=>Promise<string>,git?:GitEngine,bridge?:NativeConnections,scopedTool=toolContract){
- if(!ctx.get('subagents')||typeof ctx.tools.include!=='function')return()=>{};
+ if(typeof ctx.tools.include!=='function')return()=>{};
  const child=(agent:Agent|undefined)=>{const a=resolveNativeActor(ctx,engine,agent);return a&&a.actorSessionId!==a.memberSessionId?a:undefined;};
  const requireChild=(agent:Agent|undefined)=>{const a=child(agent);if(!a)throw new CoordinationError('NATIVE_CHILD_SCOPE','This entry is only available to an active native descendant');return a;};
  const output={schema:{type:'string' as const},render:(_args:object,value:string)=>[{type:'text' as const,text:value}]};
@@ -23,7 +23,10 @@ export function nativeContext(ctx:Context,engine:TeamEngine,reference:(section?:
  stops.push(registry.register(scopedTool(defineTool({name:'team_shared',description:'Shared project context of your verified outer Team Desk member. Does not expose parent private messages, local values or persona. action read, projects, changes, history, set. set writes a TEAM-level value with expected CAS revision and records YOUR actual native identity; no parent-local inheritance. Other cross-root communication goes through your native parent using native send_message.',parameters:{action:{type:'string',required:true},key:{type:'string'},value:{type:'string'},expected:{type:'number'},reason:{type:'string'},kind:{type:'string'},options:{type:'string'}},output,async execute(args,exec){
   const a=requireChild(exec.agent),options=args.options?JSON.parse(args.options):{};if(!record(options))throw Error('Invalid options');const scope=options.projectId===undefined?{}:{projectId:string(options.projectId,'projectId')};
   let value:unknown;
-  if(args.action==='read')value={...engine.shared(a.memberSessionId,args.key,scope),values:engine.shared(a.memberSessionId,args.key,scope).values.filter(v=>v.scope==='team')};
+  if(args.action==='read'){
+   const shared=engine.shared(a.memberSessionId,args.key,scope);
+   value={...shared,values:shared.values.filter(v=>v.scope==='team')};
+  }
   else if(args.action==='projects')value=await engine.projects(a.memberSessionId);
   else if(args.action==='changes')value=await engine.changes(a.memberSessionId,Number(options.cursor??0),scope);
   else if(args.action==='history'){const rows=await engine.history(a.memberSessionId,string(args.key,'key'),scope,Number(options.cursor??0));value={...rows,history:rows.history.filter(r=>r.scope==='team')};}
@@ -36,7 +39,8 @@ export function nativeContext(ctx:Context,engine:TeamEngine,reference:(section?:
  const names=registry.getAll().map(def=>def.name);
  stops.push(mountRegistry(ctx,engine,registry,agent=>child(agent)?names:[]));
  const contexts=new Map<Agent,()=>void>();
- const sync=()=>{for(const agent of ctx.agents.list()){const a=child(agent);if(a&&!contexts.has(agent))contexts.set(agent,agent.ctx.systemPrompt.context({name:'team-desk:native-context',order:126,required:true,interpolate:false,text:()=>{const live=child(agent);return live?'Team Desk native context: '+JSON.stringify({...live,projects:engine.snapshot().projects?.filter(p=>p.teamIds.includes(engine.membership(live.memberSessionId)!.id)).map(({id,name,root})=>({id,name,root}))})+'. Only team-level shared values may be read; no parent private message/persona inheritance. Tools remain subject to your native preset. Use native send_message for your parent and siblings.'+(bridge?.delegationContext(live.actorSessionId,live.memberSessionId)??''):'';}}));else if(!a){contexts.get(agent)?.();contexts.delete(agent);}}};
- stops.push(engine.subscribe(sync));stops.push(ctx.on('agent/created',()=>{sync();return undefined;}));stops.push(ctx.on('agent/disposed',({agent})=>{contexts.get(agent)?.();contexts.delete(agent);}));sync();
+ const refresh=(agent:Agent)=>{const a=child(agent);if(a&&!contexts.has(agent))contexts.set(agent,agent.ctx.systemPrompt.context({name:'team-desk:native-context',order:126,required:true,interpolate:false,text:()=>{const live=child(agent);return live?'Team Desk native context: '+JSON.stringify({...live,projects:engine.projectDescriptions(engine.membership(live.memberSessionId)!.id)})+'. Only team-level shared values may be read; no parent private message/persona inheritance. Tools remain subject to your native preset. Use native send_message for your parent and siblings.'+(bridge?.delegationContext(live.actorSessionId,live.memberSessionId)??''):'';}}));else if(!a){contexts.get(agent)?.();contexts.delete(agent);}};
+ const sync=()=>{for(const agent of ctx.agents.list())refresh(agent);};
+ stops.push(engine.subscribe(sync));stops.push(ctx.on('subagent/start',({id,local})=>{const agent=local&&ctx.agents.get(id);if(agent)refresh(agent);}));stops.push(ctx.on('agent/disposed',({agent})=>{contexts.get(agent)?.();contexts.delete(agent);}));sync();
  return()=>{for(const stop of stops.reverse())stop();for(const stop of contexts.values())stop();contexts.clear();};
 }

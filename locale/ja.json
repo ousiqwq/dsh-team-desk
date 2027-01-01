@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "チーム連携",
+    "description": "複数の会話を並べて表示し、タスクの割り当てやメッセージの送受信、進捗の確認ができます。",
+    "detail": "docs/overview.ja.md"
+  }
+}

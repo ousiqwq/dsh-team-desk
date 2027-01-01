@@ -1,15 +1,27 @@
 import {SectionTitle} from './ui.tsx';
 import {tr,messageText} from './locale.ts';
-import {useEffect,useState} from 'react';
+import {useEffect,useState,useSyncExternalStore} from 'react';
 import {Button,Menu,IconChevronDownOutlineRegular} from '@deepseek-ai/dsh-client-ui-primitives';
 import type {SoulRule,SoulRules} from '../domain/types.ts';
 interface SoulView {revision:number;enabled:boolean;selection:SoulRule;children:{selection:SoulRule};effective?:{personaId?:string|null;status:string;source:{scope:string}};personas:{id:string;name:string}[];}
+// Optional plugin presence travels with the existing Team Desk metadata.
+// Do not poll a missing endpoint for each member of an open panel.
+let available=false;
+const observers=new Set<()=>void>();
+const subscribe=(notify:()=>void)=>{observers.add(notify);return ()=>{observers.delete(notify)}};
+const snapshot=()=>available;
+export function setPersonaAvailability(next:boolean){
+ if(next===available)return;
+ available=next;
+ for(const notify of observers)notify();
+}
 function useSoul(sessionId?:string){
+ const installed=useSyncExternalStore(subscribe,snapshot);
  const [view,setView]=useState<SoulView>(),[error,setError]=useState(''),[missing,setMissing]=useState(false);
- useEffect(()=>{const controller=new AbortController();let disposed=false;setView(undefined);setError('');setMissing(false);
+ useEffect(()=>{if(!installed){setView(undefined);setMissing(true);return;}const controller=new AbortController();let disposed=false;setView(undefined);setError('');setMissing(false);
   const load=async()=>{if(disposed||document.hidden)return;try{const res=await fetch('/private-soul/v2/state?compact=1'+(sessionId?'&sessionId='+encodeURIComponent(sessionId):''),{signal:controller.signal,cache:'no-store'});if(res.status===404){setMissing(true);return;}if(!res.ok)throw Error(tr('暂时无法读取人设绑定'));const next=await res.json();if(!Array.isArray(next.personas)||typeof next.revision!=='number')throw Error(tr('人设接口版本不兼容'));if(!disposed){setView(old=>!old||next.revision>=old.revision?next:old);setMissing(false);setError('');}}catch(e){if(!controller.signal.aborted)setError(String(e));}};
   const changed=()=>{void load();};changed();const timer=setInterval(changed,3000);window.addEventListener('private-soul-library-changed',changed);return()=>{disposed=true;controller.abort();clearInterval(timer);window.removeEventListener('private-soul-library-changed',changed);};
- },[sessionId]);return {view,setView,error,setError,missing};
+ },[sessionId,installed]);return {view,setView,error,setError,missing:!installed||missing};
 }
 function Choice({label,rule,view,children=false,template=false,busy,onChange}:{label:string;rule:SoulRule|undefined;view:SoulView;children?:boolean;template?:boolean;busy?:boolean;onChange:(rule:SoulRule)=>void}){
  const [open,setOpen]=useState(false),value=rule?.mode==='persona'?rule.personaId:rule?.mode??'follow';

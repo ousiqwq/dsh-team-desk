@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-team-desk",
-  "version": "0.15.9",
-  "description": "Native multi-conversation collaboration for DeepSeek Harness",
+  "version": "0.16.0-isolated.6",
+  "description": "View conversations side by side, assign tasks, exchange messages, and track team progress.",
   "type": "module",
   "author": "ousiqwq",
   "license": "MIT",
@@ -11,36 +11,41 @@
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json",
     "./locale/en.json": "./locale/en.json",
-    "./locale/zh.json": "./locale/zh.json"
+    "./locale/zh.json": "./locale/zh.json",
+    "./locale/ja.json": "./locale/ja.json",
+    "./locale/es.json": "./locale/es.json",
+    "./locale/fr.json": "./locale/fr.json",
+    "./locale/de.json": "./locale/de.json",
+    "./locale/ru.json": "./locale/ru.json",
+    "./locale/pt.json": "./locale/pt.json"
   },
   "files": [
     "dist/index.js",
     "dist/client.js",
-    "dist/title-receipt.js",
-    "bin/team-desk.mjs",
     "scripts/adapt-host.mjs",
-    "scripts/host-compatibility.mjs",
-    "scripts/alpha-shared-header.mjs",
-    "scripts/alpha-archive.mjs",
-    "scripts/alpha-legacy-titles.mjs",
-    "scripts/team-mail-review.mjs",
-    "scripts/team-review-history.mjs",
+    "dist/title-receipt.js",
     "cordis.patch.yml",
-    "locale",
-    "examples/presets",
-    "assets/avatar.png",
-    "assets/wordmark.svg",
-    "assets/previews/four-panes.png",
-    "assets/previews/drag-to-split.png",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "docs/INSTALL.md",
+    "docs/TESTING.md",
+    "docs/COORDINATION-IMPLEMENTATION.zh-CN.md",
+    "docs/INTEGRATED-DEVELOPMENT-PLAN-1.2.zh-CN.md",
+    "docs/DEVELOPER-GUIDE.zh-CN.md",
+    "examples/presets",
+    "locale",
+    "docs/FEATURES-AND-STATUS.zh-CN.md",
+    "docs/SESSION-CREATION.zh-CN.md",
+    "dist/adapt-host.mjs",
+    "icon.svg",
+    "docs/overview.*.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "adapt:host": "node scripts/adapt-host.mjs",
     "typecheck": "tsc -p tsconfig.host.json && tsc -p tsconfig.client.json",
     "test": "node scripts/test.mjs",
-    "prepack": "npm run typecheck && npm run build",
-    "adapt:host": "node scripts/adapt-host.mjs"
+    "prepack": "node scripts/prepack.mjs"
   },
   "engines": {
     "node": ">=26.13.1"
@@ -60,99 +65,70 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0",
-    "@deepseek-ai/dsh-agent": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-agent-preset-registry": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-agent-team": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-api-session-controller": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-store": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-chat": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-layout": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-session": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-session-panel": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-workspace": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-experimental-worktree": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-fs": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-llm": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-permission-presets": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-sandbox": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-sandbox-policy": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-scope": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-session": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-session-persistence": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-session-query": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-session-stats": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-session-title": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-subagent": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-subprocess": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-timeline": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-tool-subagent": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-tools": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-working-directory": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-workspace": "0.3.0-rc.2",
+    "@deepseek-ai/cordis": "4.3.1-alpha.1",
+    "@deepseek-ai/dsh-agent": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-agent-preset-registry": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-agent-team": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-api-session-controller": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-connection": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-locale": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-store": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-chat": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-layout": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-session": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-session-panel": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-settings": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-workspace": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-experimental-worktree": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-fs": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-llm": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-permission-presets": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-sandbox": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-sandbox-policy": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-scope": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-session": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-session-persistence": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-session-query": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-session-stats": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-session-title": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-subagent": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-subprocess": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-system-prompt": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-timeline": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-tool-subagent": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-tools": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-working-directory": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-workspace": "0.4.1-alpha.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "esbuild": "^0.28.2",
     "react": "^18.3.1",
     "typescript": "^6.0.3",
-    "@deepseek-ai/dsh-session-store": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-api-settings-controller": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-tool-registry-native": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-session-data-persisted": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-tool-registry-ptc": "0.3.0-rc.2"
+    "@deepseek-ai/dsh-session-store": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-api-settings-controller": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-tool-registry-native": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-session-data-persisted": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-tool-registry-ptc": "0.4.1-alpha.1",
+    "@types/react-dom": "^19.3.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "*",
-    "@deepseek-ai/dsh-agent": "*",
-    "@deepseek-ai/dsh-llm": "*",
-    "@deepseek-ai/dsh-session": "*",
-    "@deepseek-ai/dsh-session-persistence": "*",
-    "@deepseek-ai/dsh-system-prompt": "*",
-    "@deepseek-ai/dsh-tools": "*",
-    "@deepseek-ai/dsh-session-store": "*"
+    "@deepseek-ai/cordis": "4.3.1-alpha.1",
+    "@deepseek-ai/dsh-agent": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-llm": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-session": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-session-persistence": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-system-prompt": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-tools": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-session-store": "0.4.1-alpha.1"
   },
+  "icon": "./icon.svg",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ousiqwq/dsh-team-desk.git"
   },
-  "homepage": "https://github.com/ousiqwq/dsh-team-desk#readme",
-  "icon": "./assets/avatar.png",
-  "bin": {
-    "dsh-team-desk": "bin/team-desk.mjs"
-  },
-  "main": "./dist/index.js",
-  "peerDependenciesMeta": {
-    "@deepseek-ai/cordis": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-agent": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-llm": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-session": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-session-persistence": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-system-prompt": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-tools": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-session-store": {
-      "optional": true
-    }
-  }
+  "homepage": "https://github.com/ousiqwq/dsh-team-desk#readme"
 }

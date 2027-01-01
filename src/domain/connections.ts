@@ -27,7 +27,12 @@ export class ConnectionsStore {
  private state:ConnectionsState={version:1,revision:0,links:[],defaults:[]};private writer:FileHandle|undefined;private chain:Promise<unknown>=Promise.resolve();private closed=false;
  constructor(private file:string){}
  async load(){this.writer=await acquireWriter(this.file+'.lock');try{const value=await readJson(this.file);if(value!==undefined){validateConnections(value);this.state=value;}}catch(e){await this.writer.close();this.writer=undefined;throw e;}}
- snapshot(teamId?:string,members?:string[]){const s=structuredClone(this.state);if(teamId)s.links=s.links.filter(l=>l.teamId===teamId);if(members)s.defaults=s.defaults.filter(d=>members.includes(d.member));return s;}
+ snapshot(teamId?:string,members?:string[]){
+  const visible=members&&new Set(members);
+  const links=teamId?this.state.links.filter(l=>l.teamId===teamId):this.state.links;
+  const defaults=visible?this.state.defaults.filter(d=>visible.has(d.member)):this.state.defaults;
+  return structuredClone({...this.state,links,defaults});
+ }
  savedDefaults(member:string){return this.state.defaults.find(d=>d.member===member);}
  options(member:string){return structuredClone(this.state.defaults.find(d=>d.member===member)?.options??{});}
  private change<T>(fn:(s:ConnectionsState)=>T):Promise<T>{const p=this.chain.then(async()=>{if(this.closed||!this.writer)throw Error('Connections store unavailable');const next=structuredClone(this.state),result=fn(next);next.revision++;validateConnections(next);try{await writeJson(this.file,next);}catch(e){if((e as {committed?:boolean}).committed)this.state=next;throw e;}this.state=next;return structuredClone(result);});this.chain=p.catch(()=>{});return p;}

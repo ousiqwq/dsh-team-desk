@@ -7,9 +7,9 @@ import {record,string} from '../domain/storage.ts';
 export function gitScope(engine:TeamEngine,memberId:string,actorId:string,projectId:string,write=false):GitScope {
  const team=engine.membership(memberId),member=team?.members.find(m=>m.sessionId===memberId&&m.active!==false);
  if(!team||!member||!member.operations.includes(write?'send':'read'))throw new CoordinationError('GIT_SCOPE','Conversation lacks the required collaboration capability');
- const project=engine.snapshot().projects?.find(p=>p.id===projectId&&p.teamIds.includes(team.id));
- if(!project)throw new CoordinationError('PROJECT_SCOPE','Register or join the project before using Git');
- return {actor:actorId,memberSessionId:memberId,teamId:team.id,projectId:project.id,projectRoot:project.root,...(team.epoch?{epoch:team.epoch}:{})};
+ const projectRoot=engine.projectRoot(team.id,projectId);
+ if(!projectRoot)throw new CoordinationError('PROJECT_SCOPE','Register or join the project before using Git');
+ return {actor:actorId,memberSessionId:memberId,teamId:team.id,projectId,projectRoot,...(team.epoch?{epoch:team.epoch}:{})};
 }
 /** One adapter for UI and scoped model tools; never accept caller identity from model JSON. */
 export async function gitAction(git:GitEngine,engine:TeamEngine,memberId:string,actorId:string,projectId:string,action:string,input:unknown,signal?:AbortSignal){

@@ -11,7 +11,7 @@ export function PanePanelButton({panel,id,focus}:{panel:SessionPanelToggleInject
     const view=visibility.getSnapshot();
     return fits===true?view.pinned:view.overlay===id;
   });
-  const label=tr(shown?'隐藏会话面板':'显示会话面板');
+  const label=tr(fits===undefined?'进入对话后可显示会话面板':shown?'隐藏会话面板':'显示会话面板');
   return <Button size="sm" className="td-pane-icon td-pane-panel-toggle" data-team-pane-panel={id}
     title={label} aria-label={label} aria-expanded={shown} aria-controls={shown?'dsh-session-panel-'+id:undefined}
     disabled={fits===undefined} draggable={false}

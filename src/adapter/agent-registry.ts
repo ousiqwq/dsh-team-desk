@@ -1,5 +1,6 @@
 import type {Context} from '@deepseek-ai/cordis';
 import type {Agent} from '@deepseek-ai/dsh-agent';
+import type {} from '@deepseek-ai/dsh-subagent';
 import {AgentToolRegistry} from '@deepseek-ai/dsh-tools/pipeline';
 import type {TeamEngine} from '../domain/engine.ts';
 
@@ -10,7 +11,12 @@ export function mountRegistry(ctx:Context,engine:TeamEngine,registry:AgentToolRe
   try{sync();}catch(error){stop();throw error;}
   const remove=engine.subscribe(sync);
   const created=ctx.on('agent/created',({agent})=>{registry.set(agent,select(agent));});
-  const step=ctx.on('agent/pre-step',({agent},next)=>{registry.set(agent,select(agent));return next();});
+  // agent/created precedes native ownership, while agent/pre-step follows
+  // ToolStep.capture. At subagent/start the real root is already resolvable.
+  const started=ctx.on('subagent/start',({id,local})=>{
+    const agent=local&&ctx.agents.get(id);
+    if(agent)registry.set(agent,select(agent));
+  });
   const tools=ctx.on('tools/change',sync);
-  return ()=>{tools();step();created();remove();stop();};
+  return ()=>{tools();started();created();remove();stop();};
 }

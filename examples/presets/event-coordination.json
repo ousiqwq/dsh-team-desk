@@ -1,0 +1,81 @@
+{
+  "id": "event-coordination",
+  "revision": 1,
+  "name": "事件协作",
+  "description": "成员在允许方向发送结构化发现，接收者结合当前任务处理。",
+  "updatedAt": 0,
+  "entry": "source",
+  "layout": "columns",
+  "members": [
+    {
+      "key": "source",
+      "label": "发现成员",
+      "prompt": "向接收成员发送 evidence.ready，payload.path 指向证据。只有明确请求需要唤醒时才请求唤醒，不循环催促。",
+      "targets": [
+        "consumer"
+      ],
+      "operations": [
+        "send",
+        "read",
+        "wait"
+      ]
+    },
+    {
+      "key": "consumer",
+      "label": "接收成员",
+      "prompt": "结合当前任务处理结构化证据，不把通知当成自动改派。目标不清楚时询问用户。",
+      "targets": [],
+      "operations": [
+        "read",
+        "wait"
+      ]
+    }
+  ],
+  "coordination": {
+    "events": [
+      {
+        "code": "evidence.ready",
+        "version": 1,
+        "label": "证据就绪",
+        "description": "可定位的发现",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "path"
+          ]
+        },
+        "defaults": {
+          "priority": "high",
+          "wakeup": false
+        }
+      }
+    ],
+    "variables": {
+      "attempts": {
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "default": 2
+      }
+    },
+    "routes": [
+      {
+        "from": "source",
+        "to": "consumer",
+        "kinds": [
+          "event"
+        ],
+        "codes": [
+          "evidence.ready"
+        ]
+      }
+    ]
+  }
+}

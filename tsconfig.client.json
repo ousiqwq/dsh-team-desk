@@ -18,8 +18,7 @@
     "types": [
       "node",
       "react"
-    ],
-    "resolveJsonModule": true
+    ]
   },
   "include": [
     "src/client/**/*.ts",

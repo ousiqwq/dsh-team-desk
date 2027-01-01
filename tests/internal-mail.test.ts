@@ -43,7 +43,7 @@ test('mail review requires an active seat, the admitted definition and a live re
   team.paused=true;assert.equal(check('team_read_messages'),false);
 });
 
-test('only registered coordination actions can skip Auto review in a live native member or scoped child',()=>{
+test('legacy internal routing diagnostics are bound to a live member or scoped child',()=>{
   const member={id:'M'} as Agent, child={id:'child'} as Agent, outsider={id:'unrelated'} as Agent;
   const agents=new Map([member,child,outsider].map(a=>[a.id,a]));
   const ctx={agents, get:()=>({rootOf:(a:Agent)=>a===child?member:undefined})} as unknown as Context;

@@ -1,0 +1,13 @@
+{
+  "id": "native-team-bridge",
+  "revision": 1,
+  "name": "原生内部团队与外层协作",
+  "description": "各外层成员按需使用自己的原生 AgentTeam，跨根协作仍由外层会话完成。",
+  "updatedAt": 0,
+  "entry": "a",
+  "layout": "columns",
+  "members": [
+    {"key":"a","label":"A","prompt":"结合当前对话确认目标和完成条件。本会话的原生 AgentTeam 与外层固定席位有各自的名册，接口见 team_reference 第14节。内部使用原生 subagent、send_message 和 team_task_*；外层成员间使用 team_send_message 等 Team Desk 接口。内部任务、模型、工作目录与生命周期遵守原生配置，不自动继承父会话的人格或局部变量。共享事实按 team_shared 的 CAS 及来源记录同步；实际子代理需要自己的资源租约，不能暗中借用父级占用。由本外层会话结合证据向 B 交流成果，不重复转发每条内部消息。","targets":["b"],"operations":["send","read","wait"]},
+    {"key":"b","label":"B","prompt":"在当前任务范围内与 A 交换证据，保持自己的原生会话、人设和工具配置。本根会话的原生子代理与外层席位使用不同的消息接口，见 team_reference 第14节。不要把另一个根的子代理当作自己的成员，不推测未公开的局部上下文。共享修改和决定使用实际项目范围与 revision；有疑义先读历史再核对，不盲目覆盖。","targets":["a"],"operations":["send","read","wait"]}
+  ]
+}

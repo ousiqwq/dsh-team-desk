@@ -190,6 +190,10 @@ export class TeamEngine {
     return rows;
   }
   historicalTeams(){return historicalTeamIds(this.state);}
+  legacyTeamIds(){
+    const recorded=new Set(this.membershipHistory().map(p=>p.teamId));
+    return [...this.historicalTeams()].filter(id=>!recorded.has(id));
+  }
   membershipHistory(){return this.state.memberships??[];}
   private historicalBlocks=new Map<string,{input:string;epoch:string;failure:ReviewBlock}>();
   projectReviewBlock(id:string,run:SeatRun,failure:ReviewBlock){
@@ -216,7 +220,36 @@ export class TeamEngine {
     return state;
   }
   subscribe(listener: () => void): () => void { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; }
-  membership(id: string): Team | undefined { return this.state.teams.find(t => t.members.some(m => m.sessionId === id)); }
+  // Writes publish a fresh State only after the durable commit. Index each
+  // published snapshot independently, including commits with a late fsync error.
+  private readonly memberTeams=new WeakMap<State,Map<string,Team>>();
+  membership(id:string):Team|undefined {
+    let index=this.memberTeams.get(this.state);
+    if(!index){
+      index=new Map();
+      for(const team of this.state.teams)for(const member of team.members){
+        if(!index.has(member.sessionId))index.set(member.sessionId,team);
+      }
+      this.memberTeams.set(this.state,index);
+    }
+    return index.get(id);
+  }
+  /** Only fields used by native session projections, detached from writable state. */
+  nativeRoster(id:string){
+    const team=this.state.teams.find(t=>t.id===id);
+    if(!team)return;
+    const members=team.members.map(({sessionId,label,active,bindingId,boundSince})=>({
+      sessionId,label,...(active!==undefined&&{active}),...(bindingId!==undefined&&{bindingId}),
+      ...(boundSince!==undefined&&{boundSince}),
+    }));
+    return {paused:team.paused,members};
+  }
+  projectRoot(teamId:string,projectId:string){
+    return this.state.projects?.find(p=>p.id===projectId&&p.teamIds.includes(teamId))?.root;
+  }
+  projectDescriptions(teamId:string){
+    return this.state.projects?.filter(p=>p.teamIds.includes(teamId)).map(({id,name,root})=>({id,name,root}));
+  }
   private emit(): void { for (const listener of this.listeners) { try{listener();}catch{ /* Committed state must not be reported as a failed mutation. */ } } }
   private serial<T>(task: () => Promise<T>): Promise<T> {
     const job = this.chain.then(() => { if (this.closed) throw new CoordinationError('SERVICE_STOPPED','Team Desk is stopped',true); return task(); });
@@ -281,6 +314,22 @@ export class TeamEngine {
       const done=new Set(ready.map(r=>r.intent.id));s.archiveIntents=s.archiveIntents!.filter(i=>!done.has(i.id));
     });
   }
+  /** Native permanent deletion is independent of archive and includes descendants.
+   * Reserve every affected id before native stop callbacks, without adding team peers.
+   * Never hold the engine queue while the native registry takes its own locks. */
+  async withDeletion<T>(ids:readonly string[],run:()=>Promise<T>):Promise<T>{
+    const affected=new Set(ids);
+    await this.serial(async()=>{
+      if(ids.some(id=>this.membership(id)))throw Error('请先将成员从团队解绑，删除主会话前请先解散团队');
+      if(ids.some(id=>this.archiving.has(id))||this.state.hostOperations?.some(op=>
+          (op.state==='prepared'||op.state==='uncertain')&&op.sessions.some(id=>affected.has(id))))
+        throw Error('该会话正在变更，请稍后再删除');
+      for(const id of ids)this.archiving.add(id);
+    });
+    try{return await run();}
+    finally{for(const id of ids)this.archiving.delete(id);}
+  }
+
   async withArchiveBatch<T>(workspace:readonly string[],candidates:readonly string[],run:()=>Promise<T>):Promise<T>{
     const members=new Set(workspace);
     const anchors=new Set(candidates.map(id=>this.membership(id)?.anchor??id));
@@ -444,7 +493,7 @@ export class TeamEngine {
   private event(state:State,teamId:string,kind:string,text:string):void{
     state.events.push({id:randomUUID(),teamId,kind,text,time:Date.now()});
   }
-  context(id:string):string{const t=this.membership(id),base=teamContext(t,id);return base+(base&&t?'\n已加入项目（需明确 projectId 读取）：'+JSON.stringify((this.state.projects??[]).filter(p=>p.teamIds.includes(t.id)).map(({id,name,root})=>({id,name,root})))+'\n预设与接口文档可用 team_reference 读取。team_git directly coordinates Git among these independent Team Desk conversations: select an explicit project_id, inspect status, create an official worktree, commit selected paths, propose pinned commits, review, and integrate. Native Git commands remain available under normal session permissions. team_protocol 可试算路由、按声明解析变量、显式多目标发布；team_task 支持可选认领和接收确认交接；team_resource 查询已配置工具实例、占用和续期。任务认领是协作声明，不会取消其他会话。工具锁仅保护配置的调用入口，租约到期不等于远端操作已停止。发送返回 queued 是已持久化，不必重复发；team_wait options.requestId 等待对应回复；team_shared history/changes 按游标读取历史及差异。':'');}
+  context(id:string):string{const t=this.membership(id),base=teamContext(t,id);return base+(base&&t?'\n已加入项目（需明确 projectId 读取）：'+JSON.stringify(this.projectDescriptions(t.id)??[])+'\n预设与接口文档可用 team_reference 读取。team_git directly coordinates Git among these independent Team Desk conversations: select an explicit project_id, inspect status, create an official worktree, commit selected paths, propose pinned commits, review, and integrate. Native Git commands remain available under normal session permissions. team_protocol 可试算路由、按声明解析变量、显式多目标发布；team_task 支持可选认领和接收确认交接；team_resource 查询已配置工具实例、占用和续期。任务认领是协作声明，不会取消其他会话。工具锁仅保护配置的调用入口，租约到期不等于远端操作已停止。发送返回 queued 是已持久化，不必重复发；team_wait options.requestId 等待对应回复；team_shared history/changes 按游标读取历史及差异。':'');}
   async savePreset(value:unknown,expected?:number):Promise<TeamPreset>{
     return this.serial(async()=>{validatePreset(value);const old=this.state.presets.find(p=>p.id===value.id);
       if(old&&old.revision!==expected)throw Error('预设已被其他页面修改，请重新打开后编辑');
@@ -1301,7 +1350,7 @@ export class TeamEngine {
     if(this.closed)return;
     await Promise.allSettled(this.state.messages.filter(m=>m.cancellation?.status==='pending'&&!this.lanes.has(m.target)).map(m=>this.settleCancellation(m)));
   }
-  async projects(caller:string){const t=this.authorize(caller,'read');return structuredClone((this.state.projects??[]).filter(p=>p.teamIds.includes(t.id)).map(({id,name,root})=>({id,name,root})));}
+  async projects(caller:string){const t=this.authorize(caller,'read');return this.projectDescriptions(t.id)??[];}
   async registerProject(caller:string,name:string,root:string):Promise<SharedProject>{
     string(name,'project name',120);string(root,'project path',2000);const canonical=await realpath(root);if(!(await stat(canonical)).isDirectory())throw Error('项目路径必须是目录');
     return this.serial(async()=>{const t=this.authorize(caller,'send');let id=this.state.projects?.find(p=>p.root===canonical)?.id??randomUUID();await this.change(s=>{const p=s.projects?.find(p=>p.id===id);if(p){if(!p.teamIds.includes(t.id))p.teamIds.push(t.id);}else(s.projects??=[]).push({id,name,root:canonical,teamIds:[t.id],shared:[],history:[],changes:[]});});return structuredClone(this.state.projects!.find(p=>p.id===id)!);});

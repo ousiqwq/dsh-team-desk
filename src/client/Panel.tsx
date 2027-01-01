@@ -1,5 +1,4 @@
 import {DockDividers} from './DockDividers.tsx';
-import {observeHistoryRows} from './history-paint.ts';
 import {Notice} from './ui.tsx';
 import type {TeamFeedback} from './feedback.ts';
 import {tr, messageText} from './locale.ts';
@@ -17,6 +16,10 @@ import {DockMeasurement}from'./dock-measurement.ts';
 import {trackSharedHeader}from'./header-layout.ts';
 import {PanePanelButton} from './PanePanelButton.tsx';
 function EmbeddedPane(props:PaneProps){
+ // A retained Lexical editor restores its selection while binding its DOM root.
+ // Keep an inactive pane out of the focus order for that first commit only.
+ const [binding,setBinding]=useState(!props.headerActive);
+ useLayoutEffect(()=>{if(binding)setBinding(false);},[binding]);
  const headerMount=useRef<HTMLDivElement>(null);
  useLayoutEffect(()=>{
    const mount=headerMount.current;
@@ -32,13 +35,17 @@ function EmbeddedPane(props:PaneProps){
    observer.observe(mount,{childList:true,subtree:true});
    return ()=>observer.disconnect();
  },[props.headerActive,props.hasSharedHeader]);
- const session=props.useSession(s=>s);
  const hasContent=props.useConversation(s=>s.activeTargets.size>0);
  const knownBlank=props.useSessions(s=>s.byId[props.sessionId]?.blank===true);
- const blank=!hasContent&&(session.blank||session.awaitingFirstTurn)&&!session.running&&!session.promptAttempted;
- const hero=blank&&(session.openState==='open'||knownBlank);
- const phase=hero?'hero':blank&&session.openState==='loading'?'settling':'active';
- return <div className="td-embedded-conversation">
+ // Embedded DSH content subscribes to its own messages. A token or cost update
+ // must not remount the outer conversation factory in all four panes.
+ const phase=props.useSession(s=>{
+   const blank=!hasContent&&(s.blank||s.awaitingFirstTurn)&&!s.running&&!s.promptAttempted;
+   if(blank&&(s.openState==='open'||knownBlank))return 'hero';
+   return blank&&s.openState==='loading'?'settling':'active';
+ });
+ const hero=phase==='hero';
+ return <div className="td-embedded-conversation" inert={binding&&!props.headerActive}>
   {props.headerActive&&props.hasSharedHeader&&<div style={{display:'contents'}} ref={headerMount}>{props.renderFactorySlot('conversation.shared-header',{})}</div>}
   {props.renderFactorySlot('conversation.content',{variant:'embedded',phase,hero,onWorkspaceSelected:props.openWorkspace})}
  </div>;
@@ -89,18 +96,25 @@ export function Panel(props:PanelProps){
  const frame=props.useTeamDesk(s=>s.frame),showFocusIndicator=props.useTeamDesk(s=>s.showFocusIndicator);
  const motion=props.useTeamDesk(s=>s.preferences.motion),snapPreview=props.useTeamDesk(s=>s.preferences.snapPreview),showOtherPreviews=props.useTeamDesk(s=>s.preferences.showOtherPreviews);
  const hints=props.useTeamDesk(s=>s.titleHints);
- const catalog=props.useSessions(x=>x),drag=useSyncExternalStore(dragStore.subscribe,dragStore.getSnapshot);
+ // Titles and the blank-header action are the only catalog data the dock renders.
+ const catalog=props.useSessions(s=>s.byId,(previous,next)=>{
+   if(previous===next)return true;
+   return !team||team.members.every(({sessionId})=>{
+     const key=targetId(nativeTargets?.[sessionId]??sessionId as SessionId) as SessionId;
+     return previous[key]?.title===next[key]?.title&&previous[key]?.blank===next[key]?.blank;
+   });
+ });
+ const drag=useSyncExternalStore(dragStore.subscribe,dragStore.getSnapshot);
  const [header,setHeader]=useState<HTMLDivElement|null>(null),[headerHeight,setHeaderHeight]=useState(76),[,invalidateGeometry]=useState(0),[menu,setMenu]=useState<{id:string;x:number;y:number}>();
  const measurement=useRef(new DockMeasurement()),geometrySource=useRef<DockNode|null>(null);
  const surface=useRef<HTMLDivElement>(null),[temporary,setTemporary]=useState<DockNode>(),[collapse,setCollapse]=useState(''),[undo,setUndo]=useState<{teamId:string;tree:DockNode;hidden:string[];after:string;closed:string}>();
- useEffect(()=>{if(surface.current)return observeHistoryRows(surface.current);},[]);
  useEffect(()=>{const node=surface.current;if(!node)return;let settled:ReturnType<typeof setTimeout>|undefined;const o=new ResizeObserver(e=>{const r=e[0]?.contentRect;if(!r)return;if(r.width!==measurement.current.width||r.height!==measurement.current.height){if(node.dataset.viewportResizing===undefined)node.dataset.viewportResizing='';clearTimeout(settled);settled=setTimeout(()=>delete node.dataset.viewportResizing,250);}if(measurement.current.update(geometrySource.current,r.width,r.height))invalidateGeometry(n=>n+1);});o.observe(node);return()=>{o.disconnect();clearTimeout(settled);delete node.dataset.viewportResizing;};},[]);
  useEffect(()=>{setTemporary(undefined);setMenu(undefined);setUndo(undefined);setCollapse('');},[team?.id]);
  const visible=team?visibleMembers(team):[],active=team?activeMember(team,activeSession):'',storedTree=(team?.dock===undefined?tileDock(visible,team?.layout):team.dock)??null,tree=temporary??fitDock(storedTree,measurement.current.width,measurement.current.height),geometry=dockRects(tree??null);geometrySource.current=temporary??storedTree;
  const max=visible.includes(maximized)?maximized:'',one=max;
  useEffect(()=>{if(active&&active!==activeSession)props.focusSession(active);},[active,activeSession]);
  useLayoutEffect(()=>{if(!header||!surface.current)return;return trackSharedHeader(header,surface.current,active,height=>setHeaderHeight(old=>old===height?old:height));},[header,active,visible.join(','),JSON.stringify(nativeTargets)]);
- const title=(id:string)=>{const target=targetId(nativeTargets?.[id]??id as SessionId) as SessionId;return paneTitle(catalog.byId[target]?.title,team?.members.find(m=>m.sessionId===id)?.label,hints?.[target]);};
+ const title=(id:string)=>{const target=targetId(nativeTargets?.[id]??id as SessionId) as SessionId;return paneTitle(catalog[target]?.title,team?.members.find(m=>m.sessionId===id)?.label,hints?.[target]);};
  const layoutKey=JSON.stringify([storedTree,team?.hidden]);
  const undoTitle=undo?title(undo.closed):'';
  useEffect(()=>{
@@ -112,7 +126,7 @@ export function Panel(props:PanelProps){
  },[feedback,undo,undoTitle,layoutKey,team?.id,props.perform]);
  const collapseTitle=collapse?title(collapse):'';
  useEffect(()=>{if(team&&!frame)feedback.notify(tr('当前宿主缺少原生会话接口。'));},[feedback,team?.id,frame]);
- const needsEditorButton=team&&(!visible.length||!frame||catalog.byId[targetId(nativeTargets?.[active]??active as SessionId) as SessionId]?.blank||editorActions.some(a=>a.teamId===team.id&&a.key==='retry/'+active));
+ const needsEditorButton=team&&(!visible.length||!frame||catalog[targetId(nativeTargets?.[active]??active as SessionId) as SessionId]?.blank||editorActions.some(a=>a.teamId===team.id&&a.key==='retry/'+active));
  async function run(p:Promise<unknown>){try{await p;}catch(e){feedback.notify(messageText(e));}}
  const snap=useDockPreview(storedTree,drag?.sessionId,one);
  function plan(e:React.DragEvent){return surface.current?snap.resolve(e.clientX,e.clientY,surface.current.getBoundingClientRect()):undefined;}

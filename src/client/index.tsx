@@ -1,3 +1,4 @@
+import {setPersonaAvailability} from './PersonaBinding.tsx';
 import {IconSettingsOutlineRegular,IconCompareSplitOutlineRegular,IconNewChatOutlineRegular,IconFullscreenOutlineRegular,IconCloseOutlineRegular,IconLinkOutlineRegular} from '@deepseek-ai/dsh-client-ui-primitives';
 import {confirmDetach} from './member-actions.ts';
 import {applyChatDelta} from '../domain/chat-state.ts';
@@ -26,7 +27,7 @@ import {TeamDialog} from './Settings.tsx';
 import {DropReceiver} from './DropReceiver.tsx';
 import {TrashTarget} from './TrashTarget.tsx';
 import {installMemberCatalog} from './member-catalog.ts';
-import {HeaderAction,HomeAction} from './HeaderAction.tsx';
+import {HeaderAction,HeroAction,HomeAction} from './HeaderAction.tsx';
 import {NativePanes,nativeAddress,targetId,catalogAddress,nativeOwner} from './native-panes.ts';
 import {visibleMembers} from './presentation.ts';
 import {DisplayPreferences} from './display-preferences.ts';
@@ -97,6 +98,7 @@ export function apply(ctx:Context){
       if(requestedScope!==scope())return;
       if(data.unchanged&&data.snapshotTag!==snapshotTag||data.delta&&data.baseTag!==snapshotTag)return;
       applied=request;
+      setPersonaAvailability(data.hasPersonas===true);
       mountUI();
       const prior=state.getSnapshot();
       const meta={loadedPage:requestedScope,legacyTeamIds:data.legacyTeamIds??[],archivedIds:data.archivedIds??[],snapshotView:data.view,titleHints:data.titleHints??{},syncPending:data.syncPending??[],health:data.health,statuses:data.statuses,frame:slots.snapshot('factory:conversation.frame').length>0||slots.snapshot('factory:conversation.content').length>0,preferences:data.preferences??defaults};
@@ -252,8 +254,15 @@ export function apply(ctx:Context){
     </>;
   }
   ctx.effect(()=>{
+    // Do not accumulate periodic reads on slow or hidden tabs. Explicit edits
+    // and visibility recovery still trigger fresh reads with their own scope.
+    let polling=false;
     const resume=()=>{if(document.visibilityState==='visible')void refresh();};
-    const timer=setInterval(()=>void refresh(),1500);
+    const timer=setInterval(()=>{
+      if(polling||document.visibilityState==='hidden'||disposed)return;
+      polling=true;
+      void refresh().finally(()=>{polling=false;});
+    },1500);
     firstLoad=refresh().then(()=>disposed||state.getSnapshot().ready);
     document.addEventListener('visibilitychange',resume);window.addEventListener('pageshow',resume);window.addEventListener('online',resume);
     return()=>{disposed=true;abort.abort();clearInterval(timer);document.removeEventListener('visibilitychange',resume);window.removeEventListener('pageshow',resume);window.removeEventListener('online',resume);removeUI();};
@@ -398,7 +407,9 @@ export function apply(ctx:Context){
       ()=>tr('在右侧栏打开会话')));
     uiStops.push(installSyncRenderers(ctx,state),installMemberCatalog(state));
     uiStops.push(ctx.slots.inject('conversation.session.panel.section',()=>ctx.slots.register({name:'conversation.session.panel.section',id:'team-desk.members',order:195,locale:NS,label:()=>tr('成员与会话'),inject:()=>injected},TeamSessionSection)));
-    uiStops.push(ctx.slots.inject('conversation.hero.frame',()=>ctx.slots.register({name:'conversation.hero.frame',id:'team-desk.home',order:100},({children,hero})=><>{children}{hero&&<button className="td-hero-team td-header-action" data-team-header-action="home" aria-label={tr('创建团队')} onClick={()=>showSettings()}><IconUsersOutlineRegular size={16}/></button>}</>)));
+    uiStops.push(ctx.slots.inject('conversation.hero.frame',()=>ctx.slots.register({
+      name:'conversation.hero.frame',id:'team-desk.home',locale:NS,order:100,inject:()=>injected
+    },({children,hero,...props})=><>{children}{hero&&<HeroAction {...props}/>}</>)));
     uiStops.push(slots.inject('sidebar.session.row.team-branch',()=>slots.register({name:'sidebar.session.row.team-branch',id:'team-desk.branch'},({sessionId,expanded,title,leaf})=>leaf?<span className="td-tree-toggle" aria-label={title}><IconUsersOutlineRegular size={16}/></span>:<button type="button" className="td-tree-toggle" aria-label={tr(expanded?'收起团队':'展开团队')+' · '+title} aria-expanded={expanded}
       onKeyDown={e=>{
         if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;

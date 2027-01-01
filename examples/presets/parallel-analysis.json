@@ -1,0 +1,58 @@
+{
+  "id": "parallel-analysis",
+  "revision": 1,
+  "name": "并行分析",
+  "description": "成员共享证据和当前约定，按需协调。",
+  "updatedAt": 0,
+  "entry": "coord",
+  "layout": "columns",
+  "members": [
+    {
+      "key": "coord",
+      "label": "协调入口",
+      "prompt": "先结合当前对话确认目标和边界；按需向分析成员分配互补问题，结合证据汇总。",
+      "targets": [
+        "static",
+        "dynamic"
+      ],
+      "operations": [
+        "send",
+        "read",
+        "wait"
+      ]
+    },
+    {
+      "key": "static",
+      "label": "静态分析",
+      "prompt": "在当前任务范围内整理静态证据和假设；向同伴发送相关发现，不擅自取消同伴任务。",
+      "targets": [
+        "coord",
+        "dynamic"
+      ],
+      "operations": [
+        "send",
+        "read",
+        "wait"
+      ]
+    },
+    {
+      "key": "dynamic",
+      "label": "动态分析",
+      "prompt": "在当前任务范围内验证动态行为；涉及远端进程的操作遵循原有工具规则；共享修改与证据。",
+      "targets": [
+        "coord",
+        "static"
+      ],
+      "operations": [
+        "send",
+        "read",
+        "wait"
+      ]
+    }
+  ],
+  "coordination": {
+    "defaults": {
+      "evidence_directory": "reports/evidence"
+    }
+  }
+}

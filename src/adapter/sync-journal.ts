@@ -3,13 +3,19 @@ import {writeJson} from '../domain/storage.ts';import type {ChangeDetails,Observ
 export interface ObservedChange {origin?:ObservationOrigin|undefined;caller:string;resource:string;version:string;summary:string;details:ChangeDetails;}
 export interface SyncIntent {caller:string;origin:ObservationOrigin;callId?:string;tool?:string;evidence:string;}
 export type IntentRecovery={kind:'changed';items:ObservedChange[];complete?:boolean}|{kind:'unchanged';evidence:string}|{kind:'unknown'};
+interface LogRevision {source:object|string;token:string;}
+interface PendingCheck extends LogRevision {pending:string;}
+type IntentRow={name:string;intent:SyncIntent};
 export type RecoverIntent=((intent:SyncIntent)=>Promise<IntentRecovery>) & {
+  revision?:(actor:string)=>Promise<LogRevision|undefined>;
   batch?:(intents:SyncIntent[])=>Promise<IntentRecovery[]>;
 };
 /** Durable recovery records bridge successful native writes and the plugin snapshot.
  * A lost write before this observer is not reconstructible; never invent missing history. */
 export class SyncJournal {
   private replayScope:string|undefined;
+  private polling=false;
+  private unresolved=new Map<string,PendingCheck>();
   private replaying:Promise<void>|undefined;
   private active=new Set<string>();
   private closed=false;
@@ -37,15 +43,43 @@ export class SyncJournal {
       if(result.complete!==false)await unlink(join(this.directory,name));
     }else if(result.kind==='unchanged'&&result.evidence)await unlink(join(this.directory,name));
   }
-  replay(teamId?:string):Promise<void>{
+  // Negative evidence is an in-memory scheduling hint, never a receipt or deletion.
+  // Only the timer may reuse a complete, stable scan of the exact pending set.
+  private async checkGroup(actor:string,group:IntentRow[],background:boolean){
+    const recovery=this.recover!;
+    const previous=this.unresolved.get(actor);
+    this.unresolved.delete(actor);
+    if(!recovery.batch)return;
+    const intents=group.map(row=>row.intent);
+    if(!recovery.revision)return recovery.batch(intents);
+    const pending=JSON.stringify([...group].sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0));
+    const before=await recovery.revision(actor).catch(()=>undefined);
+    if(background&&previous&&before&&previous.source===before.source&&previous.token===before.token&&previous.pending===pending){
+      this.unresolved.set(actor,previous);
+      return intents.map(()=>({kind:'unknown'} as const));
+    }
+    const results=await recovery.batch(intents);
+    if(before&&results.length===intents.length&&results.every(result=>result.kind==='unknown')){
+      const after=await recovery.revision(actor).catch(()=>undefined);
+      if(after&&before.source===after.source&&before.token===after.token)this.unresolved.set(actor,{...after,pending});
+    }
+    return results;
+  }
+  replay(teamId?:string):Promise<void>{return this.run(teamId,false);}
+  poll():Promise<void>{return this.run(undefined,true);}
+  private run(teamId:string|undefined,background:boolean):Promise<void>{
     if(this.closed)return Promise.resolve();
-    if(this.replaying)return teamId===this.replayScope?this.replaying:this.replaying.then(()=>this.replay(teamId));
+    if(this.replaying){
+      if(teamId===this.replayScope&&(background||!this.polling))return this.replaying;
+      return this.replaying.then(()=>this.run(teamId,background));
+    }
+    this.polling=background;
     this.replayScope=teamId;
     this.replaying=(async()=>{
       let failed=false;
       await mkdir(this.directory,{recursive:true,mode:0o700});
       const inScope=teamId?new Set((await this.inspect()).filter(row=>row.origin?.teamId===teamId).map(row=>row.id)):undefined;
-      const groups=new Map<string,{name:string;intent:SyncIntent}[]>();
+      const groups=new Map<string,IntentRow[]>();
       for(const name of await readdir(this.directory))if(/^attempt-[-a-f0-9]{36}\.json$/.test(name)&&!this.active.has(name)&&(!inScope||inScope.has(name))&&this.recover){
         this.active.add(name);
         try{
@@ -56,9 +90,10 @@ export class SyncJournal {
           const group=groups.get(actor)??[];group.push({name,intent});groups.set(actor,group);
         }catch(error){this.active.delete(name);failed=true;this.engine.syncFailure(error);}
       }
-      for(const group of groups.values()){
+      if(!teamId)for(const actor of this.unresolved.keys())if(!groups.has(actor))this.unresolved.delete(actor);
+      for(const [actor,group] of groups){
         try{
-          const results=this.recover!.batch?await this.recover!.batch(group.map(row=>row.intent)):undefined;
+          const results=await this.checkGroup(actor,group,background);
           for(const [index,{name,intent}] of group.entries()){
             try{
               const result=results?results[index]!:await this.recover!(intent);

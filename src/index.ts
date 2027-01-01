@@ -102,7 +102,7 @@ export async function apply(ctx:Context):Promise<void>{
   const engine=new TeamEngine(join(process.env.DSH_HOME??join(homedir(),'.dsh'),'team-desk','state.v1.json'),host);
   try {await engine.load();} catch(error){await host.stopOwned();throw error;}
   installSessionHistory(ctx,engine);
-  const releaseLifecycle=ctx.reflect.provide('teamDeskLifecycle',{withGroup:engine.withArchiveGroup.bind(engine),withBatch:engine.withArchiveBatch.bind(engine)});
+  const releaseLifecycle=ctx.reflect.provide('teamDeskLifecycle',{withGroup:engine.withArchiveGroup.bind(engine),withBatch:engine.withArchiveBatch.bind(engine),withDeletion:engine.withDeletion.bind(engine)});
   ctx.effect(()=>()=>releaseLifecycle());
   let git:GitEngine|undefined,gitError='';
   const candidate=new GitEngine(join(process.env.DSH_HOME??join(homedir(),'.dsh'),'team-desk','git.v1.json'),nativeGitHost(ctx),fact=>engine.gitFact(fact));
@@ -129,7 +129,7 @@ export async function apply(ctx:Context):Promise<void>{
   const journal=new SyncJournal(join(process.env.DSH_HOME??join(homedir(),'.dsh'),'team-desk','sync-pending'),engine,recoverNativeIntent(ctx));await journal.replay();
   let lastReplay=Date.now(),lastMaintenance=Date.now();
   let flushing=false;
-  const pendingTimer=setInterval(()=>{if(flushing)return;flushing=true;if(Date.now()-lastReplay>30000){lastReplay=Date.now();void journal.replay().catch(e=>engine.syncFailure(e));}if(Date.now()-lastMaintenance>3600000){lastMaintenance=Date.now();void engine.maintain().catch(e=>engine.syncFailure(e));}void git?.flushNotices().catch(e=>engine.syncFailure(e));void engine.flushPending().then(()=>engine.flushDeliveries()).catch(e=>console.error('[team-desk] background coordination:',String(e))).finally(()=>{flushing=false;});},1000);
+  const pendingTimer=setInterval(()=>{if(flushing)return;flushing=true;if(Date.now()-lastReplay>30000){lastReplay=Date.now();void journal.poll().catch(e=>engine.syncFailure(e));}if(Date.now()-lastMaintenance>3600000){lastMaintenance=Date.now();void engine.maintain().catch(e=>engine.syncFailure(e));}void git?.flushNotices().catch(e=>engine.syncFailure(e));void engine.flushPending().then(()=>engine.flushDeliveries()).catch(e=>console.error('[team-desk] background coordination:',String(e))).finally(()=>{flushing=false;});},1000);
   ctx.effect(()=>()=>clearInterval(pendingTimer));
   ctx.on('agent/created',()=>{sync();return undefined;});
   ctx.on('agent/disposed',({agent})=>{installed.get(agent)?.();installed.delete(agent);});
@@ -144,10 +144,10 @@ export async function apply(ctx:Context):Promise<void>{
   ctx.effect(()=>async()=>{clearInterval(pendingTimer);stopRuns();stopDigestStep();stopConnectionTools();bridge.close();stopNativeContext();await stopResources();await stopChanges();await journal.drain();unsubscribe();for(const dispose of installed.values())dispose();installed.clear();await connections.dispose();await git?.dispose();await engine.dispose();},'team-desk: ownership, waits and scoped tools');
   ctx.connection.fetch.register({path:'/api/team-desk.native-state',methods:['GET'],requestBody:'buffered',fetch:async request=>{try{const teamId=string(new URL(request.url).searchParams.get('teamId'),'teamId');return Response.json({...await bridge.view(teamId,request.signal),error:connectionsError});}catch(e){return Response.json(errorResult(e),{status:400});}}});
   ctx.connection.fetch.register({path:'/api/team-desk.seat-options',methods:['GET'],requestBody:'buffered',fetch:async()=>Response.json({
-    modes:(await ctx.get('agentPresets')?.list()??[]).filter(p=>!p.broken).map(p=>({id:p.id,name:p.name??p.id})),
+    modes:((await ctx.get('agentPresets')?.remoteExportList())?.presets??[]).filter(p=>!p.broken).map(p=>({id:p.id,name:p.name??p.id})),
     permissions:ctx.get('permissionPresets')?.catalog().options.map(p=>({id:p.value,name:p.name}))??[],
   })});
-  ctx.connection.fetch.register({path:'/api/team-desk.native-options',methods:['GET'],requestBody:'buffered',fetch:async()=>{try{return Response.json({catalog:await ctx.modelController.catalog(),presets:await ctx.get('agentPresets')?.list()??[]});}catch(e){return Response.json(errorResult(e),{status:400});}}});
+  ctx.connection.fetch.register({path:'/api/team-desk.native-options',methods:['GET'],requestBody:'buffered',fetch:async()=>{try{return Response.json({catalog:await ctx.modelController.catalog(),presets:(await ctx.get('agentPresets')?.remoteExportList())?.presets.filter(p=>!p.broken)??[]});}catch(e){return Response.json(errorResult(e),{status:400});}}});
   ctx.connection.fetch.register({path:'/api/team-desk.native-action',methods:['POST'],requestBody:'streaming',fetch:async request=>{try{if(connectionsError)throw Error(connectionsError);const text=await request.text();if(text.length>50000)throw Error('Request too large');const p=JSON.parse(text);if(!record(p)||!record(p.options??{}))throw Error('Invalid request');const caller=string(p.sessionId,'sessionId'),actor=typeof p.actorSessionId==='string'?p.actorSessionId:caller;const actorMember=await bridge.target(caller,actor);const options=record(p.options)?p.options:{};
    if(p.action==='session-option')return Response.json(await bridge.select(caller,actor,options));
    if(p.action==='lease')return Response.json(await bridge.lease(actorMember,actor,string(options.action,'lease action'),string(options.resource,'resource'),options));
@@ -178,7 +178,7 @@ export async function apply(ctx:Context):Promise<void>{
       recipients:globalHealth.recipients.filter(r=>engine.membership(r.target)?.id===teamId),
       lastIssue:syncPending.length?'本团队有待核对的同步记录':null
     }:globalHealth;
-    const metadata={...(page==='manage.sessions'&&{legacyTeamIds:[...engine.historicalTeams()].filter(id=>!engine.membershipHistory().some(p=>p.teamId===id))}),archivedIds:ctx.get('workspaceRegistry')?.archivedSessionIds??[],titleHints:titleHints(),snapshotTag,revision,statuses,syncPending,preferences:preferences.snapshot(),hostProtocol:1,...(chat?{view:'chat'}:{view:'manage',health})};
+    const metadata={hasPersonas:!!(ctx as unknown as {get(name:string):unknown}).get('privateSoulBridge'),...(page==='manage.sessions'&&{legacyTeamIds:engine.legacyTeamIds()}),archivedIds:ctx.get('workspaceRegistry')?.archivedSessionIds??[],titleHints:titleHints(),snapshotTag,revision,statuses,syncPending,preferences:preferences.snapshot(),hostProtocol:1,...(chat?{view:'chat'}:{view:'manage',health})};
     if(known===snapshotTag)return Response.json({...metadata,unchanged:true});
     if(chat){
       let current=chatViews.get(snapshotTag);

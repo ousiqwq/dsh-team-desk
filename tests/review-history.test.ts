@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const {createTeamReviewHistory} = await import(pathToFileURL(resolve('scripts/team-review-history.mjs')).href);
+const {createTeamReviewHistory} = await import(pathToFileURL(resolve('tests/fixtures/rc2-team-review-history.mjs')).href);
 import {internalMail} from '../src/adapter/internal-mail.ts';
 import {deliveryText} from '../src/adapter/delivery.ts';
 import type {Message} from '../src/domain/types.ts';

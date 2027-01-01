@@ -7,7 +7,7 @@ import {Select} from './Select.tsx';
 import {tr} from './locale.ts';
 
 interface Choice {id:string;name:string}
-const modeLabels:Record<string,string>={standard:'标准模式',ptc:'PTC 模式',minimal:'极简模式',cordis:'创造模式'};
+const modeLabels:Record<string,string>={standard:'传统模式',chat:'聊天模式',ptc:'智能体模式',minimal:'极简模式'};
 const permissionLabels:Record<string,string>={'read-only':'仅可查看','workspace-write':'工作区内修改',auto:'自动审查','danger-full-access':'完全权限'};
 
 export function SeatFields({value,onChange}:{value:SeatSettings|undefined;onChange:(settings:SeatSettings)=>void}){

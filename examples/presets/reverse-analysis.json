@@ -2,7 +2,7 @@
   "id": "reverse-analysis",
   "revision": 1,
   "name": "逆向工作流",
-  "description": "主窗口统筹监督；静态与动态分析相互交换线索和证据，按共同目标交叉验证。",
+  "description": "统筹协调执行，静态与动态成员承担实现、分析和验证，按需交换线索。",
   "entry": "lead",
   "layout": "grid",
   "updatedAt": 0,
@@ -19,12 +19,7 @@
         "send",
         "read",
         "wait"
-      ],
-      "incidents": {
-        "viewAll": true,
-        "notifyAll": true,
-        "notifyOwn": true
-      }
+      ]
     },
     {
       "key": "static",
@@ -38,12 +33,7 @@
         "send",
         "read",
         "wait"
-      ],
-      "incidents": {
-        "viewAll": false,
-        "notifyAll": false,
-        "notifyOwn": true
-      }
+      ]
     },
     {
       "key": "dynamic",
@@ -57,12 +47,7 @@
         "send",
         "read",
         "wait"
-      ],
-      "incidents": {
-        "viewAll": false,
-        "notifyAll": false,
-        "notifyOwn": true
-      }
+      ]
     }
   ]
 }

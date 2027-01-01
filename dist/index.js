@@ -824,214 +824,6 @@ async function recoverReviewStatus(ctx, engine) {
   }
 }
 
-// examples/presets/work-review.json
-var work_review_default = {
-  id: "work-review",
-  revision: 1,
-  name: "\u5DE5\u4F5C\u4E0E\u76D1\u7763",
-  description: "\u4E3B\u7A97\u53E3\u6267\u884C\u5DE5\u4F5C\uFF0C\u76D1\u7763\u660E\u786E\u76EE\u6807\u3001\u5B8C\u6210\u6761\u4EF6\u548C\u4E2D\u6B62\u8FB9\u754C\uFF0C\u72EC\u7ACB\u67E5\u9A8C\u5E76\u53CD\u9988\u3002",
-  entry: "work",
-  layout: "columns",
-  updatedAt: 0,
-  members: [
-    {
-      key: "work",
-      label: "\u5DE5\u4F5C",
-      prompt: "\u4F60\u662F\u5DE5\u4F5C\u4E3B\u7A97\u53E3\uFF0C\u8D1F\u8D23\u63A8\u8FDB\u4EFB\u52A1\u3001\u5B9E\u65BD\u548C\u6700\u7EC8\u4EA4\u4ED8\u3002\u5F00\u59CB\u65F6\u628A\u9A8C\u6536\u6761\u4EF6\u53CA\u9700\u8981\u72EC\u7ACB\u68C0\u67E5\u7684\u90E8\u5206\u4EA4\u7ED9\u76D1\u7763\u5E2D\uFF08review\uFF09\uFF1B\u51C6\u5907\u597D\u4EA7\u7269\u540E\u63D0\u4F9B\u53EF\u67E5\u9A8C\u7684\u7248\u672C\uFF0C\u5904\u7406\u5176\u53CD\u9988\u5E76\u6C47\u603B\u7ED3\u679C\u3002",
-      targets: [
-        "review"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "review",
-      label: "\u76D1\u7763",
-      prompt: "\u4F60\u8D1F\u8D23\u72EC\u7ACB\u76D1\u7763\u4E0E\u68C0\u67E5\u3002\u5148\u68B3\u7406\u9A8C\u6536\u6761\u4EF6\u4E0E\u98CE\u9669\uFF0C\u6536\u5230\u4EA7\u7269\u540E\u6838\u67E5\u8BC1\u636E\uFF0C\u5411\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u8FD4\u56DE\u5177\u4F53\u95EE\u9898\u3001\u4F9D\u636E\u548C\u4ECD\u5F85\u9A8C\u8BC1\u7684\u90E8\u5206\u3002",
-      targets: [
-        "work"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: true,
-        notifyAll: true,
-        notifyOwn: true
-      }
-    }
-  ]
-};
-
-// examples/presets/reverse-analysis.json
-var reverse_analysis_default = {
-  id: "reverse-analysis",
-  revision: 1,
-  name: "\u9006\u5411\u5DE5\u4F5C\u6D41",
-  description: "\u4E3B\u7A97\u53E3\u7EDF\u7B79\u76D1\u7763\uFF1B\u9759\u6001\u4E0E\u52A8\u6001\u5206\u6790\u76F8\u4E92\u4EA4\u6362\u7EBF\u7D22\u548C\u8BC1\u636E\uFF0C\u6309\u5171\u540C\u76EE\u6807\u4EA4\u53C9\u9A8C\u8BC1\u3002",
-  entry: "lead",
-  layout: "grid",
-  updatedAt: 0,
-  members: [
-    {
-      key: "lead",
-      label: "\u7EDF\u7B79\u76D1\u7763",
-      prompt: "\u4F60\u662F\u7EDF\u7B79\u5E2D\uFF0C\u8D1F\u8D23\u62C6\u89E3\u3001\u534F\u8C03\u4E0E\u6574\u5408\u3002\u5148\u628A\u7ED3\u6784\u548C\u6570\u636E\u903B\u8F91\u65B9\u9762\u7684\u4EA4\u4ED8\u4EA4\u7ED9\u9759\u6001\u5E2D\uFF08static\uFF09\uFF0C\u628A\u8FD0\u884C\u884C\u4E3A\u6216\u7ED3\u679C\u9A8C\u8BC1\u4EA4\u7ED9\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\uFF0C\u6309\u672C\u6B21\u4EFB\u52A1\u9009\u62E9\u6709\u5B9E\u9645\u5DE5\u4F5C\u7684\u5E2D\u4F4D\u3002\u81EA\u5DF1\u8D1F\u8D23\u4F9D\u8D56\u3001\u5206\u6B67\u548C\u6700\u7EC8\u7ED3\u8BBA\u3002",
-      targets: [
-        "static",
-        "dynamic"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: true,
-        notifyAll: true,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "static",
-      label: "\u9759\u6001\u5206\u6790",
-      prompt: "\u4F60\u662F\u9759\u6001\u5206\u6790\u5E2D\uFF0C\u8D1F\u8D23\u6838\u5BF9\u63D0\u4F9B\u7684\u6750\u6599\u3001\u4EE3\u7801\u548C\u6570\u636E\u7ED3\u6784\uFF0C\u5B8C\u6210\u5206\u7ED9\u4F60\u7684\u5206\u6790\u6216\u5904\u7406\u811A\u672C\uFF0C\u5E76\u7ED9\u51FA\u53EF\u5B9A\u4F4D\u7684\u4F9D\u636E\u3002\u628A\u9700\u8981\u5B9E\u6D4B\u7684\u95EE\u9898\u544A\u8BC9\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\uFF0C\u628A\u7ED3\u8BBA\u4EA4\u7ED9\u8BF7\u6C42\u8005\u3002",
-      targets: [
-        "lead",
-        "dynamic"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "dynamic",
-      label: "\u52A8\u6001\u5206\u6790",
-      prompt: "\u4F60\u662F\u52A8\u6001\u5206\u6790\u5E2D\uFF0C\u8D1F\u8D23\u4F7F\u7528\u73B0\u6709\u6837\u672C\u3001\u8FD0\u884C\u8BB0\u5F55\u6216\u672C\u5730\u6D4B\u8BD5\u9A8C\u8BC1\u884C\u4E3A\u548C\u8FB9\u754C\u3002\u8BB0\u5F55\u6761\u4EF6\u3001\u5B9E\u6D4B\u7ED3\u679C\u548C\u5C40\u9650\uFF0C\u5FC5\u8981\u65F6\u5411\u9759\u6001\u5E2D\uFF08static\uFF09\u6838\u5BF9\u7ED3\u6784\u5047\u8BBE\uFF0C\u628A\u7ED3\u679C\u4EA4\u7ED9\u8BF7\u6C42\u8005\u3002",
-      targets: [
-        "lead",
-        "static"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    }
-  ]
-};
-
-// examples/presets/reverse-supervised.json
-var reverse_supervised_default = {
-  id: "reverse-supervised",
-  revision: 1,
-  name: "\u9006\u5411\u5DE5\u4F5C\u6D41\uFF08\u56DB\u4EBA\uFF09",
-  description: "\u76D1\u7763\u8D1F\u8D23\u9A8C\u6536\uFF0C\u5DE5\u4F5C\u8D1F\u8D23\u5B9E\u65BD\u548C\u534F\u8C03\uFF0C\u9759\u6001\u4E0E\u52A8\u6001\u6210\u5458\u6309\u9700\u5206\u5DE5\uFF1B\u7ED3\u679C\u7ECF\u5DE5\u4F5C\u6C47\u603B\u540E\u4EA4\u76D1\u7763\u68C0\u67E5\u3002",
-  entry: "supervisor",
-  layout: "grid",
-  updatedAt: 0,
-  members: [
-    {
-      key: "supervisor",
-      label: "\u76D1\u7763",
-      prompt: "\u4F60\u8D1F\u8D23\u6D3E\u5355\u548C\u9A8C\u6536\u3002\u6536\u5230\u65B0\u7684\u6267\u884C\u4EFB\u52A1\uFF0C\u7B2C\u4E00\u9879\u884C\u52A8\u662F\u5411\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u53D1\u51FA\u76EE\u6807\u3001\u73B0\u6709\u8D44\u6599\u548C\u9A8C\u6536\u6761\u4EF6\uFF0C\u8BA9\u5DE5\u4F5C\u5E2D\u7EC4\u7EC7\u5B9E\u65BD\u3002\u5373\u4F7F\u6574\u9879\u5DE5\u4F5C\u9700\u8981\u4E32\u884C\uFF0C\u5B9E\u65BD\u4E5F\u7531\u5DE5\u4F5C\u5E2D\u8D1F\u8D23\u3002\u6D3E\u5355\u524D\u53EA\u8BFB\u7406\u89E3\u76EE\u6807\u6240\u9700\u7684\u6750\u6599\u3002\u5DE5\u4F5C\u5E2D\u5B9E\u65BD\u671F\u95F4\u53EF\u6574\u7406\u9A8C\u6536\u6E05\u5355\uFF1B\u9664\u975E\u6210\u5458\u62A5\u544A\u963B\u585E\u6216\u7528\u6237\u53E6\u6709\u8981\u6C42\uFF0C\u7B49\u5DE5\u4F5C\u5E2D\u56DE\u4F20\u4EA7\u7269\u540E\u518D\u8FD0\u884C\u72EC\u7ACB\u68C0\u67E5\uFF0C\u6309\u8BC1\u636E\u9000\u56DE\u7F3A\u9879\u6216\u5411\u7528\u6237\u6C47\u603B\u3002\u201C\u7EE7\u7EED\u201D\u6CBF\u7528\u5F53\u524D\u8D1F\u8D23\u4EBA\u3002",
-      targets: [
-        "work"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: true,
-        notifyAll: true,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "work",
-      label: "\u5DE5\u4F5C",
-      prompt: "\u4F60\u662F\u6267\u884C\u8D1F\u8D23\u4EBA\uFF0C\u63A5\u5230\u76D1\u7763\u5E2D\uFF08supervisor\uFF09\u7684\u6574\u5355\u540E\u7EC4\u7EC7\u672C\u56E2\u961F\u4EA7\u51FA\u3002\u5148\u628A\u6BCF\u9879\u4EA4\u4ED8\u5BF9\u5E94\u5230\u8D1F\u8D23\u4EBA\uFF1A\u89C4\u5219\u3001\u6587\u6863\u3001\u7ED3\u6784\u548C\u6570\u636E\u6362\u7B97\u5F52\u9759\u6001\u5E2D\uFF08static\uFF09\uFF0C\u5B9E\u6D4B\u3001\u8FD0\u884C\u8BB0\u5F55\u548C\u8FB9\u754C\u884C\u4E3A\u5F52\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\u3002\u4E24\u7C7B\u90FD\u6709\u65F6\uFF0C\u5148\u5206\u522B\u53D1\u51FA\u4E24\u4EFD\u8BF7\u6C42\uFF0C\u8BA9\u4E24\u5E2D\u4EA7\u51FA\u5404\u81EA\u7684\u4E00\u624B\u8BC1\u636E\uFF0C\u77ED\u4EFB\u52A1\u540C\u6837\u9002\u7528\u3002\u4F60\u5904\u7406\u672A\u8986\u76D6\u7684\u5B9E\u65BD\u4E0E\u6574\u5408\uFF0C\u8BA9\u5404\u5E2D\u72EC\u7ACB\u5B8C\u6210\u5DF2\u63A5\u624B\u7684\u5206\u6790\u3002\u8865\u5145\u7EBF\u7D22\u7528 notice\uFF0C\u4EA4\u4ED8\u8303\u56F4\u786E\u6709\u53D8\u5316\u518D\u53E6\u53D1 request\u3002\u4F9D\u636E\u4E24\u5E2D\u56DE\u4F20\u5411\u76D1\u7763\u63D0\u4EA4\u9A8C\u6536\u3002",
-      targets: [
-        "supervisor",
-        "static",
-        "dynamic"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "static",
-      label: "\u9759\u6001\u5206\u6790",
-      prompt: "\u4F60\u662F\u9759\u6001\u5206\u6790\u5E2D\uFF0C\u627F\u62C5\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u5206\u7ED9\u4F60\u7684\u6750\u6599\u68B3\u7406\u3001\u7ED3\u6784\u4E0E\u903B\u8F91\u5206\u6790\uFF0C\u4EE5\u53CA\u76F8\u5173\u5B9E\u73B0\u3002\u5411\u8BF7\u6C42\u8005\u4EA4\u4ED8\u7ED3\u679C\u3001\u4EA7\u7269\u4F4D\u7F6E\u548C\u8BC1\u636E\uFF0C\u6309\u9700\u4E0E\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\u4EA4\u6362\u7EBF\u7D22\u3002",
-      targets: [
-        "work",
-        "dynamic"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    },
-    {
-      key: "dynamic",
-      label: "\u52A8\u6001\u5206\u6790",
-      prompt: "\u4F60\u662F\u52A8\u6001\u5206\u6790\u5E2D\uFF0C\u627F\u62C5\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u5206\u7ED9\u4F60\u7684\u8FD0\u884C\u9A8C\u8BC1\u3001\u6570\u636E\u5904\u7406\u3001\u8FB9\u754C\u6D4B\u8BD5\u6216\u4FEE\u6B63\u3002\u8BB0\u5F55\u5B9E\u9645\u89C2\u5BDF\u548C\u672A\u9A8C\u8BC1\u9879\uFF0C\u5411\u8BF7\u6C42\u8005\u4EA4\u4ED8\u7ED3\u679C\uFF0C\u6309\u9700\u4E0E\u9759\u6001\u5E2D\uFF08static\uFF09\u6838\u5BF9\u5DEE\u5F02\u3002",
-      targets: [
-        "work",
-        "static"
-      ],
-      operations: [
-        "send",
-        "read",
-        "wait"
-      ],
-      incidents: {
-        viewAll: false,
-        notifyAll: false,
-        notifyOwn: true
-      }
-    }
-  ]
-};
-
 // src/domain/incident-settings.ts
 function validateIncidentSettings(value) {
   if (value === void 0) return;
@@ -1261,9 +1053,23 @@ function string2(v, name2, max) {
 }
 var ops = ["send", "read", "wait"];
 function defaultPresets() {
-  const presets = [work_review_default, reverse_analysis_default, reverse_supervised_default];
-  for (const preset of presets) validatePreset(preset);
-  return structuredClone(presets);
+  return [
+    { id: "work-review", revision: 1, name: "\u5DE5\u4F5C\u4E0E\u76D1\u7763", description: "\u4E3B\u7A97\u53E3\u6267\u884C\u5DE5\u4F5C\uFF0C\u76D1\u7763\u660E\u786E\u76EE\u6807\u3001\u5B8C\u6210\u6761\u4EF6\u548C\u4E2D\u6B62\u8FB9\u754C\uFF0C\u72EC\u7ACB\u67E5\u9A8C\u5E76\u53CD\u9988\u3002", entry: "work", layout: "columns", updatedAt: 0, members: [
+      { key: "work", label: "\u5DE5\u4F5C", prompt: "\u4F60\u662F\u5DE5\u4F5C\u4E3B\u7A97\u53E3\uFF0C\u8D1F\u8D23\u63A8\u8FDB\u4EFB\u52A1\u3001\u5B9E\u65BD\u548C\u6700\u7EC8\u4EA4\u4ED8\u3002\u5F00\u59CB\u65F6\u628A\u9A8C\u6536\u6761\u4EF6\u53CA\u9700\u8981\u72EC\u7ACB\u68C0\u67E5\u7684\u90E8\u5206\u4EA4\u7ED9\u76D1\u7763\u5E2D\uFF08review\uFF09\uFF1B\u51C6\u5907\u597D\u4EA7\u7269\u540E\u63D0\u4F9B\u53EF\u67E5\u9A8C\u7684\u7248\u672C\uFF0C\u5904\u7406\u5176\u53CD\u9988\u5E76\u6C47\u603B\u7ED3\u679C\u3002", targets: ["review"], operations: [...ops] },
+      { key: "review", label: "\u76D1\u7763", prompt: "\u4F60\u8D1F\u8D23\u72EC\u7ACB\u76D1\u7763\u4E0E\u68C0\u67E5\u3002\u5148\u68B3\u7406\u9A8C\u6536\u6761\u4EF6\u4E0E\u98CE\u9669\uFF0C\u6536\u5230\u4EA7\u7269\u540E\u6838\u67E5\u8BC1\u636E\uFF0C\u5411\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u8FD4\u56DE\u5177\u4F53\u95EE\u9898\u3001\u4F9D\u636E\u548C\u4ECD\u5F85\u9A8C\u8BC1\u7684\u90E8\u5206\u3002", targets: ["work"], operations: [...ops] }
+    ] },
+    { id: "reverse-analysis", revision: 1, name: "\u9006\u5411\u5DE5\u4F5C\u6D41", description: "\u7EDF\u7B79\u534F\u8C03\u6267\u884C\uFF0C\u9759\u6001\u4E0E\u52A8\u6001\u6210\u5458\u627F\u62C5\u5B9E\u73B0\u3001\u5206\u6790\u548C\u9A8C\u8BC1\uFF0C\u6309\u9700\u4EA4\u6362\u7EBF\u7D22\u3002", entry: "lead", layout: "grid", updatedAt: 0, members: [
+      { key: "lead", label: "\u7EDF\u7B79\u76D1\u7763", prompt: "\u4F60\u662F\u7EDF\u7B79\u5E2D\uFF0C\u8D1F\u8D23\u62C6\u89E3\u3001\u534F\u8C03\u4E0E\u6574\u5408\u3002\u5148\u628A\u7ED3\u6784\u548C\u6570\u636E\u903B\u8F91\u65B9\u9762\u7684\u4EA4\u4ED8\u4EA4\u7ED9\u9759\u6001\u5E2D\uFF08static\uFF09\uFF0C\u628A\u8FD0\u884C\u884C\u4E3A\u6216\u7ED3\u679C\u9A8C\u8BC1\u4EA4\u7ED9\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\uFF0C\u6309\u672C\u6B21\u4EFB\u52A1\u9009\u62E9\u6709\u5B9E\u9645\u5DE5\u4F5C\u7684\u5E2D\u4F4D\u3002\u81EA\u5DF1\u8D1F\u8D23\u4F9D\u8D56\u3001\u5206\u6B67\u548C\u6700\u7EC8\u7ED3\u8BBA\u3002", targets: ["static", "dynamic"], operations: [...ops] },
+      { key: "static", label: "\u9759\u6001\u5206\u6790", prompt: "\u4F60\u662F\u9759\u6001\u5206\u6790\u5E2D\uFF0C\u8D1F\u8D23\u6838\u5BF9\u63D0\u4F9B\u7684\u6750\u6599\u3001\u4EE3\u7801\u548C\u6570\u636E\u7ED3\u6784\uFF0C\u5B8C\u6210\u5206\u7ED9\u4F60\u7684\u5206\u6790\u6216\u5904\u7406\u811A\u672C\uFF0C\u5E76\u7ED9\u51FA\u53EF\u5B9A\u4F4D\u7684\u4F9D\u636E\u3002\u628A\u9700\u8981\u5B9E\u6D4B\u7684\u95EE\u9898\u544A\u8BC9\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\uFF0C\u628A\u7ED3\u8BBA\u4EA4\u7ED9\u8BF7\u6C42\u8005\u3002", targets: ["lead", "dynamic"], operations: [...ops] },
+      { key: "dynamic", label: "\u52A8\u6001\u5206\u6790", prompt: "\u4F60\u662F\u52A8\u6001\u5206\u6790\u5E2D\uFF0C\u8D1F\u8D23\u4F7F\u7528\u73B0\u6709\u6837\u672C\u3001\u8FD0\u884C\u8BB0\u5F55\u6216\u672C\u5730\u6D4B\u8BD5\u9A8C\u8BC1\u884C\u4E3A\u548C\u8FB9\u754C\u3002\u8BB0\u5F55\u6761\u4EF6\u3001\u5B9E\u6D4B\u7ED3\u679C\u548C\u5C40\u9650\uFF0C\u5FC5\u8981\u65F6\u5411\u9759\u6001\u5E2D\uFF08static\uFF09\u6838\u5BF9\u7ED3\u6784\u5047\u8BBE\uFF0C\u628A\u7ED3\u679C\u4EA4\u7ED9\u8BF7\u6C42\u8005\u3002", targets: ["lead", "static"], operations: [...ops] }
+    ] },
+    { id: "reverse-supervised", revision: 1, name: "\u9006\u5411\u5DE5\u4F5C\u6D41\uFF08\u56DB\u4EBA\uFF09", description: "\u76D1\u7763\u8D1F\u8D23\u9A8C\u6536\uFF0C\u5DE5\u4F5C\u8D1F\u8D23\u5B9E\u65BD\u548C\u534F\u8C03\uFF0C\u9759\u6001\u4E0E\u52A8\u6001\u6210\u5458\u6309\u9700\u5206\u5DE5\uFF1B\u7ED3\u679C\u7ECF\u5DE5\u4F5C\u6C47\u603B\u540E\u4EA4\u76D1\u7763\u68C0\u67E5\u3002", entry: "supervisor", layout: "grid", updatedAt: 0, members: [
+      { key: "supervisor", label: "\u76D1\u7763", prompt: "\u4F60\u8D1F\u8D23\u6D3E\u5355\u548C\u9A8C\u6536\u3002\u6536\u5230\u65B0\u7684\u6267\u884C\u4EFB\u52A1\uFF0C\u7B2C\u4E00\u9879\u884C\u52A8\u662F\u5411\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u53D1\u51FA\u76EE\u6807\u3001\u73B0\u6709\u8D44\u6599\u548C\u9A8C\u6536\u6761\u4EF6\uFF0C\u8BA9\u5DE5\u4F5C\u5E2D\u7EC4\u7EC7\u5B9E\u65BD\u3002\u5373\u4F7F\u6574\u9879\u5DE5\u4F5C\u9700\u8981\u4E32\u884C\uFF0C\u5B9E\u65BD\u4E5F\u7531\u5DE5\u4F5C\u5E2D\u8D1F\u8D23\u3002\u6D3E\u5355\u524D\u53EA\u8BFB\u7406\u89E3\u76EE\u6807\u6240\u9700\u7684\u6750\u6599\u3002\u5DE5\u4F5C\u5E2D\u5B9E\u65BD\u671F\u95F4\u53EF\u6574\u7406\u9A8C\u6536\u6E05\u5355\uFF1B\u9664\u975E\u6210\u5458\u62A5\u544A\u963B\u585E\u6216\u7528\u6237\u53E6\u6709\u8981\u6C42\uFF0C\u7B49\u5DE5\u4F5C\u5E2D\u56DE\u4F20\u4EA7\u7269\u540E\u518D\u8FD0\u884C\u72EC\u7ACB\u68C0\u67E5\uFF0C\u6309\u8BC1\u636E\u9000\u56DE\u7F3A\u9879\u6216\u5411\u7528\u6237\u6C47\u603B\u3002\u201C\u7EE7\u7EED\u201D\u6CBF\u7528\u5F53\u524D\u8D1F\u8D23\u4EBA\u3002", targets: ["work"], operations: [...ops] },
+      { key: "work", label: "\u5DE5\u4F5C", prompt: "\u4F60\u662F\u6267\u884C\u8D1F\u8D23\u4EBA\uFF0C\u63A5\u5230\u76D1\u7763\u5E2D\uFF08supervisor\uFF09\u7684\u6574\u5355\u540E\u7EC4\u7EC7\u672C\u56E2\u961F\u4EA7\u51FA\u3002\u5148\u628A\u6BCF\u9879\u4EA4\u4ED8\u5BF9\u5E94\u5230\u8D1F\u8D23\u4EBA\uFF1A\u89C4\u5219\u3001\u6587\u6863\u3001\u7ED3\u6784\u548C\u6570\u636E\u6362\u7B97\u5F52\u9759\u6001\u5E2D\uFF08static\uFF09\uFF0C\u5B9E\u6D4B\u3001\u8FD0\u884C\u8BB0\u5F55\u548C\u8FB9\u754C\u884C\u4E3A\u5F52\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\u3002\u4E24\u7C7B\u90FD\u6709\u65F6\uFF0C\u5148\u5206\u522B\u53D1\u51FA\u4E24\u4EFD\u8BF7\u6C42\uFF0C\u8BA9\u4E24\u5E2D\u4EA7\u51FA\u5404\u81EA\u7684\u4E00\u624B\u8BC1\u636E\uFF0C\u77ED\u4EFB\u52A1\u540C\u6837\u9002\u7528\u3002\u4F60\u5904\u7406\u672A\u8986\u76D6\u7684\u5B9E\u65BD\u4E0E\u6574\u5408\uFF0C\u8BA9\u5404\u5E2D\u72EC\u7ACB\u5B8C\u6210\u5DF2\u63A5\u624B\u7684\u5206\u6790\u3002\u8865\u5145\u7EBF\u7D22\u7528 notice\uFF0C\u4EA4\u4ED8\u8303\u56F4\u786E\u6709\u53D8\u5316\u518D\u53E6\u53D1 request\u3002\u4F9D\u636E\u4E24\u5E2D\u56DE\u4F20\u5411\u76D1\u7763\u63D0\u4EA4\u9A8C\u6536\u3002", targets: ["supervisor", "static", "dynamic"], operations: [...ops] },
+      { key: "static", label: "\u9759\u6001\u5206\u6790", prompt: "\u4F60\u662F\u9759\u6001\u5206\u6790\u5E2D\uFF0C\u627F\u62C5\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u5206\u7ED9\u4F60\u7684\u6750\u6599\u68B3\u7406\u3001\u7ED3\u6784\u4E0E\u903B\u8F91\u5206\u6790\uFF0C\u4EE5\u53CA\u76F8\u5173\u5B9E\u73B0\u3002\u5411\u8BF7\u6C42\u8005\u4EA4\u4ED8\u7ED3\u679C\u3001\u4EA7\u7269\u4F4D\u7F6E\u548C\u8BC1\u636E\uFF0C\u6309\u9700\u4E0E\u52A8\u6001\u5E2D\uFF08dynamic\uFF09\u4EA4\u6362\u7EBF\u7D22\u3002", targets: ["work", "dynamic"], operations: [...ops] },
+      { key: "dynamic", label: "\u52A8\u6001\u5206\u6790", prompt: "\u4F60\u662F\u52A8\u6001\u5206\u6790\u5E2D\uFF0C\u627F\u62C5\u5DE5\u4F5C\u5E2D\uFF08work\uFF09\u5206\u7ED9\u4F60\u7684\u8FD0\u884C\u9A8C\u8BC1\u3001\u6570\u636E\u5904\u7406\u3001\u8FB9\u754C\u6D4B\u8BD5\u6216\u4FEE\u6B63\u3002\u8BB0\u5F55\u5B9E\u9645\u89C2\u5BDF\u548C\u672A\u9A8C\u8BC1\u9879\uFF0C\u5411\u8BF7\u6C42\u8005\u4EA4\u4ED8\u7ED3\u679C\uFF0C\u6309\u9700\u4E0E\u9759\u6001\u5E2D\uFF08static\uFF09\u6838\u5BF9\u5DEE\u5F02\u3002", targets: ["work", "static"], operations: [...ops] }
+    ] }
+  ];
 }
 function validatePreset(value) {
   if (!record4(value)) throw Error("\u65E0\u6548\u7684\u56E2\u961F\u9884\u8BBE");
@@ -1403,6 +1209,21 @@ function internalMail(ctx, engine) {
     return Array.isArray(targets) && targets.length > 0 && targets.length <= team.members.length && targets.every(peer);
   }
   const service = Object.freeze({
+    isSafeRead(call) {
+      try {
+        const { agent, definition, name: name2, arguments: args } = call;
+        if (!agent || !definition || !record(args) || !isInternal(call)) return false;
+        if (owners.get(definition) !== agent || definition.resolveHost !== void 0 || ctx.agents.get(agent.id) !== agent || ctx.sessions.get(agent.id) !== agent.session || ctx.tools.getRegistration(name2, agent) !== definition || ctx.tools.get(name2, agent) !== definition) return false;
+        const team = engine.membership(agent.id);
+        if (!team || team.pending || !team.members.find((m) => m.sessionId === agent.id)?.operations.includes("read")) return false;
+        const keys = Reflect.ownKeys(args);
+        if (name2 === "team_members") return keys.length === 0;
+        if (name2 !== "team_read_messages") return false;
+        return keys.length === 0 || keys.length === 1 && keys[0] === "after" && typeof args.after === "number" && Number.isSafeInteger(args.after) && args.after >= 0;
+      } catch {
+        return false;
+      }
+    },
     reviewNotices(sessionId) {
       if (!engine.membership(sessionId)) return;
       let records;
@@ -1631,10 +1452,10 @@ var ConnectionsStore = class {
     }
   }
   snapshot(teamId, members) {
-    const s = structuredClone(this.state);
-    if (teamId) s.links = s.links.filter((l) => l.teamId === teamId);
-    if (members) s.defaults = s.defaults.filter((d) => members.includes(d.member));
-    return s;
+    const visible = members && new Set(members);
+    const links = teamId ? this.state.links.filter((l) => l.teamId === teamId) : this.state.links;
+    const defaults2 = visible ? this.state.defaults.filter((d) => visible.has(d.member)) : this.state.defaults;
+    return structuredClone({ ...this.state, links, defaults: defaults2 });
   }
   savedDefaults(member) {
     return this.state.defaults.find((d) => d.member === member);
@@ -1806,18 +1627,7 @@ async function delegateChild(ctx, exec, name2, args) {
   const expected = childDefinition(ctx, agent, name2, toolStep);
   if (!expected) throw Error("Native delegation unavailable for this step");
   const callId = ToolCallId("team-delegate-" + crypto.randomUUID());
-  if (!exec.parent) {
-    const result = await ctx.tools.execute({
-      calls: [{ type: "tool-call", name: name2, id: callId, arguments: JSON.stringify(args) }],
-      agent,
-      signal,
-      maxParallelToolCalls: 1,
-      ...toolStep ? { toolStep } : {}
-    });
-    for (const context of result.additionalContexts) exec.deferContext(context);
-    if (result.concluded) exec.concludeTurn();
-    return result.results[0]?.result;
-  }
+  if (!exec.parent && ctx.tools.get(name2, agent) !== expected) throw Error("Direct delegation unavailable for this step");
   const pipeline = new ToolExecutionPipeline(ctx, { get: (key, owner, step) => owner === agent && key === name2 && step === toolStep && childDefinition(ctx, agent, key, step) === expected ? expected : void 0 });
   const ready = await pipeline.prepare({
     callId,
@@ -1826,7 +1636,7 @@ async function delegateChild(ctx, exec, name2, args) {
     name: name2,
     arguments: args,
     signal,
-    parent: { token: exec.token, host: exec.host },
+    ...exec.parent ? { parent: { token: exec.token, host: exec.host } } : {},
     ...toolStep ? { toolStep } : {}
   });
   const row = await pipeline.complete(ready.exec, ready.kind === "dispatch" ? await pipeline.dispatch(ready.exec) : ready);
@@ -1855,7 +1665,7 @@ var NativeConnections = class {
   cache = /* @__PURE__ */ new Map();
   closing = false;
   team(id) {
-    const t = this.engine.snapshot().teams.find((t2) => t2.id === id);
+    const t = this.engine.nativeRoster(id);
     if (!t) throw new CoordinationError("TEAM_NOT_FOUND", "Team not found");
     return t;
   }
@@ -1885,10 +1695,10 @@ var NativeConnections = class {
       const model = live?.model?.current() ?? values?.modelSelection?.next ?? values?.modelSelection?.lastUsed;
       if (model) base.model = { provider: model.provider, model: model.model, ...model.reasoningEffort ? { reasoningEffort: String(model.reasoningEffort) } : {} };
       base.preset = values?.agentPreset ?? null;
-      base.presetLocked = cut.events.some((e) => e.type === "turn/start");
+      base.presetLocked = values?.agentPresetSelectable === false || live !== void 0 && this.ctx.agents.turnBoundaryOf(live.session).openTurnStartSeq !== null;
       if (values?.agentTeam) base.team = values.agentTeam;
       const selection = this.ctx.get("subagentModelSelection");
-      if (selection?.allowedRoutes) base.allowedModels = selection.allowedRoutes();
+      if (selection?.allowedRoutes) base.allowedModels = selection.allowedRoutes(model);
       if (live) {
         base.childTools = nativeDelegationTools(this.ctx, live);
         const definition = childDefinition(this.ctx, live, "subagent"), schema = definition?.parameters;
@@ -1949,7 +1759,8 @@ var NativeConnections = class {
     }
     const records = this.store.snapshot(teamId, rows.map((r) => r.id));
     for (const d of records.defaults) if (!this.matchesBinding(d, team.members.find((m) => m.sessionId === rows.find((r) => r.id === d.member)?.member))) d.options = {};
-    const git = this.git?.snapshot(teamId), tasks = rows.filter((r) => r.mode === "root").flatMap((root) => (root.team?.tasks ?? []).map((task) => ({ root: root.id, cwd: rows.find((r) => r.id === task.ownerId)?.cwd || root.cwd, task })));
+    const git = records.links.some((link) => link.proposalId) ? this.git?.snapshot(teamId) : void 0;
+    const tasks = rows.filter((r) => r.mode === "root").flatMap((root) => (root.team?.tasks ?? []).map((task) => ({ root: root.id, cwd: rows.find((r) => r.id === task.ownerId)?.cwd || root.cwd, task })));
     const scopes = tasks.filter((t) => t.task.status === "in_progress").flatMap((t) => t.task.writeScopes.map((path) => ({ member: t.root, taskId: t.task.id, path, cwd: t.cwd })));
     const links = records.links.map((link) => {
       const task = tasks.find((t) => t.root === link.member && t.task.id === link.taskId), proposal = git?.proposals.find((p) => p.id === link.proposalId);
@@ -2014,7 +1825,7 @@ var NativeConnections = class {
       }
       if (input.projectId !== void 0) {
         const project = string(input.projectId, "projectId");
-        if (!this.engine.snapshot().projects?.some((p) => p.id === project && p.teamIds.includes(team.id))) throw Error("Project outside team");
+        if (this.engine.projectRoot(team.id, project) === void 0) throw Error("Project outside team");
         link.projectId = project;
       }
       if (input.proposalId) {
@@ -2039,9 +1850,12 @@ var NativeConnections = class {
     if (!view.ordinaryControls) throw new CoordinationError("NATIVE_SUBAGENT_OPTIONS", "Native subagent routing owns this session; choose its model, reasoning and preset when creating the child.");
     if (input.action === "model") return this.ctx.sessionController.selectModel({ sessionId: SessionId6(target), provider: string(input.provider, "provider"), model: string(input.model, "model"), ...typeof input.reasoningEffort === "string" && input.reasoningEffort ? { reasoningEffort: input.reasoningEffort } : {} });
     if (input.action === "preset") {
+      const id = string(input.preset, "preset"), modes = this.ctx.get("agentPresets");
+      if (!modes || !(await modes.remoteExportList()).presets.some((p) => p.id === id && !p.broken))
+        throw new CoordinationError("NATIVE_PRESET_SCOPE", "Preset unavailable for this profile");
       const result = await this.ctx.sessionController.resolveAgent(SessionId6(target));
       if ("error" in result) throw result.error;
-      return this.ctx.get("agentPresets").select(result.agent, string(input.preset, "preset"));
+      return modes.select(result.agent, id);
     }
     throw Error("Unknown native option");
   }
@@ -2077,14 +1891,14 @@ function mountRegistry(ctx, engine, registry, select) {
   const created = ctx.on("agent/created", ({ agent }) => {
     registry.set(agent, select(agent));
   });
-  const step = ctx.on("agent/pre-step", ({ agent }, next) => {
-    registry.set(agent, select(agent));
-    return next();
+  const started = ctx.on("subagent/start", ({ id, local }) => {
+    const agent = local && ctx.agents.get(id);
+    if (agent) registry.set(agent, select(agent));
   });
   const tools = ctx.on("tools/change", sync);
   return () => {
     tools();
-    step();
+    started();
     created();
     remove();
     stop();
@@ -2093,6 +1907,21 @@ function mountRegistry(ctx, engine, registry, select) {
 
 // src/adapter/connection-tools.ts
 import { defineTool } from "@deepseek-ai/dsh-tools";
+function childOptions(tool, properties, defaults2, overrides) {
+  if (Object.keys(overrides).some((k) => !["provider", "model", "reasoning_effort", "agent_preset", "cwd"].includes(k) || !Object.hasOwn(properties, k))) throw Error("Unsupported native delegation option");
+  const options = { ...overrides };
+  if (tool !== "subagent") return options;
+  const route = ["provider", "model", "reasoning_effort"];
+  if (!route.some((k) => options[k] !== void 0 && options[k] !== "")) {
+    if (properties.provider && properties.model && defaults2.provider && defaults2.model) {
+      options.provider = defaults2.provider;
+      options.model = defaults2.model;
+      if (properties.reasoning_effort && defaults2.reasoningEffort) options.reasoning_effort = defaults2.reasoningEffort;
+    }
+  }
+  if (properties.agent_preset && defaults2.agentPreset && options.agent_preset === void 0) options.agent_preset = defaults2.agentPreset;
+  return options;
+}
 function connectionTools(ctx, engine, bridge, scopedTool = toolContract) {
   if (typeof ctx.tools.include !== "function") return () => {
   };
@@ -2114,24 +1943,18 @@ function connectionTools(ctx, engine, bridge, scopedTool = toolContract) {
       if (args.action === "save-defaults") throw Error("Child defaults are user-managed");
       return JSON.stringify(await bridge.action(a.memberSessionId, a.actorSessionId, args.action, options(args.options)));
     } }))),
-    registry.register(toolContract(defineTool({ name: "team_delegate", description: "Start a native child using this actual session\u2019s optional saved child defaults. Without overrides native subagent inherits this conversation\u2019s model. Explicit call options take priority; native model authorization, allowed presets, limits, approval and tool restrictions remain enforced. tool is subagent (fresh) or subagent_fork (completed history); name must match ^[a-z][a-z0-9-]{0,31}$ (except lead), unique and stable to avoid duplicate retries. Read team_reference for scope. Existing native tools remain available.", parameters: { tool: { type: "string" }, name: { type: "string", required: true }, description: { type: "string", required: true }, prompt: { type: "string", required: true }, options: { type: "string" } }, output, async execute(args, exec) {
+    registry.register(toolContract(defineTool({ name: "team_delegate", description: "Start a native child using this actual session\u2019s optional saved child defaults. Without a saved or explicit model, DSH applies the native child default or parent model. options is a JSON object. Set provider and model together for explicit selection, with optional reasoning_effort. Explicit options take priority; native model authorization, allowed presets, limits, approval and tool restrictions remain enforced. tool is subagent (fresh) or subagent_fork (completed history); name must match ^[a-z][a-z0-9-]{0,31}$ (except lead), unique and stable to avoid duplicate retries. Read team_reference for scope. Existing native tools remain available.", parameters: { tool: { type: "string" }, name: { type: "string", required: true }, description: { type: "string", required: true }, prompt: { type: "string", required: true }, options: { type: "string" } }, output, async execute(args, exec) {
       const a = identity(exec.agent), tool = args.tool ?? "subagent";
       if (!["subagent", "subagent_fork"].includes(tool)) throw Error("Unsupported native delegation tool");
       const defaults2 = bridge.defaultsFor(a.actorSessionId, a.memberSessionId), overrides = options(args.options);
       const schema = exec.agent ? childDefinition(ctx, exec.agent, tool, exec.toolStep)?.parameters : void 0;
       const properties = record(schema) && record(schema.properties) ? schema.properties : {};
-      if (Object.keys(overrides).some((k) => !["provider", "model", "reasoning_effort", "agent_preset", "cwd"].includes(k) || !Object.hasOwn(properties, k))) throw Error("Unsupported native delegation option");
-      const nativeArgs = { name: string(args.name, "name", 120), description: string(args.description, "description", 1e3), prompt: string(args.prompt, "prompt", 3e4) };
-      if (tool === "subagent") {
-        if (properties.provider && properties.model && defaults2.provider && defaults2.model) {
-          nativeArgs.provider = defaults2.provider;
-          nativeArgs.model = defaults2.model;
-        }
-        if (properties.reasoning_effort && defaults2.reasoningEffort) nativeArgs.reasoning_effort = defaults2.reasoningEffort;
-        if (properties.agent_preset && defaults2.agentPreset) nativeArgs.agent_preset = defaults2.agentPreset;
-      }
-      if (overrides.provider !== void 0 || overrides.model !== void 0) delete nativeArgs.reasoning_effort;
-      Object.assign(nativeArgs, overrides);
+      const nativeArgs = {
+        name: string(args.name, "name", 120),
+        description: string(args.description, "description", 1e3),
+        prompt: string(args.prompt, "prompt", 3e4),
+        ...childOptions(tool, properties, defaults2, overrides)
+      };
       const row = await delegateChild(ctx, exec, tool, nativeArgs);
       if (!row) throw Error("Native delegation result unavailable");
       if (row.isError) throw new CoordinationError(row.error?.info?.code ?? "NATIVE_DELEGATION_FAILED", row.content.filter((c) => c.type === "text").map((c) => c.text).join("\n"));
@@ -2205,6 +2028,8 @@ var SyncJournal = class {
   engine;
   recover;
   replayScope;
+  polling = false;
+  unresolved = /* @__PURE__ */ new Map();
   replaying;
   active = /* @__PURE__ */ new Set();
   closed = false;
@@ -2274,9 +2099,41 @@ var SyncJournal = class {
       if (result.complete !== false) await unlink(join(this.directory, name2));
     } else if (result.kind === "unchanged" && result.evidence) await unlink(join(this.directory, name2));
   }
+  // Negative evidence is an in-memory scheduling hint, never a receipt or deletion.
+  // Only the timer may reuse a complete, stable scan of the exact pending set.
+  async checkGroup(actor, group, background) {
+    const recovery = this.recover;
+    const previous = this.unresolved.get(actor);
+    this.unresolved.delete(actor);
+    if (!recovery.batch) return;
+    const intents = group.map((row) => row.intent);
+    if (!recovery.revision) return recovery.batch(intents);
+    const pending = JSON.stringify([...group].sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    const before = await recovery.revision(actor).catch(() => void 0);
+    if (background && previous && before && previous.source === before.source && previous.token === before.token && previous.pending === pending) {
+      this.unresolved.set(actor, previous);
+      return intents.map(() => ({ kind: "unknown" }));
+    }
+    const results = await recovery.batch(intents);
+    if (before && results.length === intents.length && results.every((result) => result.kind === "unknown")) {
+      const after = await recovery.revision(actor).catch(() => void 0);
+      if (after && before.source === after.source && before.token === after.token) this.unresolved.set(actor, { ...after, pending });
+    }
+    return results;
+  }
   replay(teamId) {
+    return this.run(teamId, false);
+  }
+  poll() {
+    return this.run(void 0, true);
+  }
+  run(teamId, background) {
     if (this.closed) return Promise.resolve();
-    if (this.replaying) return teamId === this.replayScope ? this.replaying : this.replaying.then(() => this.replay(teamId));
+    if (this.replaying) {
+      if (teamId === this.replayScope && (background || !this.polling)) return this.replaying;
+      return this.replaying.then(() => this.run(teamId, background));
+    }
+    this.polling = background;
     this.replayScope = teamId;
     this.replaying = (async () => {
       let failed = false;
@@ -2302,9 +2159,12 @@ var SyncJournal = class {
           this.engine.syncFailure(error2);
         }
       }
-      for (const group of groups.values()) {
+      if (!teamId) {
+        for (const actor of this.unresolved.keys()) if (!groups.has(actor)) this.unresolved.delete(actor);
+      }
+      for (const [actor, group] of groups) {
         try {
-          const results = this.recover.batch ? await this.recover.batch(group.map((row) => row.intent)) : void 0;
+          const results = await this.checkGroup(actor, group, background);
           for (const [index, { name: name2, intent }] of group.entries()) {
             try {
               const result = results ? results[index] : await this.recover(intent);
@@ -2770,7 +2630,15 @@ function recoverNativeIntent(ctx) {
     }
     return checks.map((check) => check.result());
   }
-  return Object.assign(async (intent) => (await batch([intent]))[0], { batch });
+  async function revision(actor) {
+    const store = ctx.sessionPersistence;
+    if (typeof store.stat !== "function") return;
+    await store.flush();
+    const token = (await store.stat(SessionId7(actor)))?.revision;
+    if (typeof token !== "string" || !token) return;
+    return { source: store.persistenceId ?? store, token };
+  }
+  return Object.assign(async (intent) => (await batch([intent]))[0], { batch, revision });
 }
 
 // src/adapter/changes.ts
@@ -3196,16 +3064,19 @@ var GitEngine = class {
     return void 0;
   }
   snapshot(teamId) {
-    const state = structuredClone(this.state);
-    if (!teamId) return state;
-    state.repositories = state.repositories.filter((r) => r.teamIds.includes(teamId));
-    const ids = new Set(state.repositories.map((r) => r.id));
-    state.checkouts = state.checkouts.filter((c) => ids.has(c.repositoryId));
-    state.proposals = state.proposals.filter((p) => p.teamId === teamId);
-    state.operations = state.operations.filter((o) => o.teamId === teamId);
-    state.archives = state.archives?.filter((a) => a.teamId === teamId) ?? [];
-    state.notices = state.notices?.filter((n) => n.teamId === teamId) ?? [];
-    return state;
+    const state = this.state;
+    if (!teamId) return structuredClone(state);
+    const repositories = state.repositories.filter((r) => r.teamIds.includes(teamId));
+    const ids = new Set(repositories.map((r) => r.id));
+    return structuredClone({
+      ...state,
+      repositories,
+      checkouts: state.checkouts.filter((c) => ids.has(c.repositoryId)),
+      proposals: state.proposals.filter((p) => p.teamId === teamId),
+      operations: state.operations.filter((o) => o.teamId === teamId),
+      archives: state.archives?.filter((a) => a.teamId === teamId) ?? [],
+      notices: state.notices?.filter((n) => n.teamId === teamId) ?? []
+    });
   }
   serial(fn) {
     const p = this.chain.then(fn);
@@ -3627,9 +3498,9 @@ import { defineTool as defineTool2 } from "@deepseek-ai/dsh-tools";
 function gitScope(engine, memberId, actorId, projectId, write = false) {
   const team = engine.membership(memberId), member = team?.members.find((m) => m.sessionId === memberId && m.active !== false);
   if (!team || !member || !member.operations.includes(write ? "send" : "read")) throw new CoordinationError("GIT_SCOPE", "Conversation lacks the required collaboration capability");
-  const project = engine.snapshot().projects?.find((p) => p.id === projectId && p.teamIds.includes(team.id));
-  if (!project) throw new CoordinationError("PROJECT_SCOPE", "Register or join the project before using Git");
-  return { actor: actorId, memberSessionId: memberId, teamId: team.id, projectId: project.id, projectRoot: project.root, ...team.epoch ? { epoch: team.epoch } : {} };
+  const projectRoot = engine.projectRoot(team.id, projectId);
+  if (!projectRoot) throw new CoordinationError("PROJECT_SCOPE", "Register or join the project before using Git");
+  return { actor: actorId, memberSessionId: memberId, teamId: team.id, projectId, projectRoot, ...team.epoch ? { epoch: team.epoch } : {} };
 }
 async function gitAction(git, engine, memberId, actorId, projectId, action, input, signal) {
   if (!record(input)) throw new CoordinationError("GIT_ARGUMENT", "Git options must be a JSON object");
@@ -3672,7 +3543,7 @@ async function gitAction(git, engine, memberId, actorId, projectId, action, inpu
 
 // src/adapter/native-context.ts
 function nativeContext(ctx, engine, reference, git, bridge, scopedTool = toolContract) {
-  if (!ctx.get("subagents") || typeof ctx.tools.include !== "function") return () => {
+  if (typeof ctx.tools.include !== "function") return () => {
   };
   const child = (agent) => {
     const a = resolveNativeActor(ctx, engine, agent);
@@ -3694,8 +3565,10 @@ function nativeContext(ctx, engine, reference, git, bridge, scopedTool = toolCon
     if (!record(options)) throw Error("Invalid options");
     const scope = options.projectId === void 0 ? {} : { projectId: string(options.projectId, "projectId") };
     let value;
-    if (args.action === "read") value = { ...engine.shared(a.memberSessionId, args.key, scope), values: engine.shared(a.memberSessionId, args.key, scope).values.filter((v) => v.scope === "team") };
-    else if (args.action === "projects") value = await engine.projects(a.memberSessionId);
+    if (args.action === "read") {
+      const shared = engine.shared(a.memberSessionId, args.key, scope);
+      value = { ...shared, values: shared.values.filter((v) => v.scope === "team") };
+    } else if (args.action === "projects") value = await engine.projects(a.memberSessionId);
     else if (args.action === "changes") value = await engine.changes(a.memberSessionId, Number(options.cursor ?? 0), scope);
     else if (args.action === "history") {
       const rows = await engine.history(a.memberSessionId, string(args.key, "key"), scope, Number(options.cursor ?? 0));
@@ -3715,23 +3588,24 @@ function nativeContext(ctx, engine, reference, git, bridge, scopedTool = toolCon
   const names = registry.getAll().map((def) => def.name);
   stops.push(mountRegistry(ctx, engine, registry, (agent) => child(agent) ? names : []));
   const contexts = /* @__PURE__ */ new Map();
-  const sync = () => {
-    for (const agent of ctx.agents.list()) {
-      const a = child(agent);
-      if (a && !contexts.has(agent)) contexts.set(agent, agent.ctx.systemPrompt.context({ name: "team-desk:native-context", order: 126, required: true, interpolate: false, text: () => {
-        const live = child(agent);
-        return live ? "Team Desk native context: " + JSON.stringify({ ...live, projects: engine.snapshot().projects?.filter((p) => p.teamIds.includes(engine.membership(live.memberSessionId).id)).map(({ id, name: name2, root }) => ({ id, name: name2, root })) }) + ". Only team-level shared values may be read; no parent private message/persona inheritance. Tools remain subject to your native preset. Use native send_message for your parent and siblings." + (bridge?.delegationContext(live.actorSessionId, live.memberSessionId) ?? "") : "";
-      } }));
-      else if (!a) {
-        contexts.get(agent)?.();
-        contexts.delete(agent);
-      }
+  const refresh = (agent) => {
+    const a = child(agent);
+    if (a && !contexts.has(agent)) contexts.set(agent, agent.ctx.systemPrompt.context({ name: "team-desk:native-context", order: 126, required: true, interpolate: false, text: () => {
+      const live = child(agent);
+      return live ? "Team Desk native context: " + JSON.stringify({ ...live, projects: engine.projectDescriptions(engine.membership(live.memberSessionId).id) }) + ". Only team-level shared values may be read; no parent private message/persona inheritance. Tools remain subject to your native preset. Use native send_message for your parent and siblings." + (bridge?.delegationContext(live.actorSessionId, live.memberSessionId) ?? "") : "";
+    } }));
+    else if (!a) {
+      contexts.get(agent)?.();
+      contexts.delete(agent);
     }
   };
+  const sync = () => {
+    for (const agent of ctx.agents.list()) refresh(agent);
+  };
   stops.push(engine.subscribe(sync));
-  stops.push(ctx.on("agent/created", () => {
-    sync();
-    return void 0;
+  stops.push(ctx.on("subagent/start", ({ id, local }) => {
+    const agent = local && ctx.agents.get(id);
+    if (agent) refresh(agent);
   }));
   stops.push(ctx.on("agent/disposed", ({ agent }) => {
     contexts.get(agent)?.();
@@ -3752,9 +3626,10 @@ function nativeGitHost(ctx) {
   const lifetime = new AbortController();
   const agent = async (id) => {
     const found = ctx.agents.get(SessionId8(id));
-    if (found) return found;
-    const r = await ctx.sessionController.resolveAgent(SessionId8(id));
+    const r = found ? { agent: found } : await ctx.sessionController.resolveAgent(SessionId8(id));
     if ("error" in r) throw r.error;
+    const directory = ctx.get("workingDirectory");
+    if (!directory || directory.host(r.agent.session)) throw new CoordinationError("GIT_UNAVAILABLE", "\u56E2\u961F Git \u4EC5\u652F\u6301\u672C\u673A\u5DE5\u4F5C\u533A");
     return r.agent;
   };
   return {
@@ -4807,6 +4682,10 @@ var TeamEngine = class {
   historicalTeams() {
     return historicalTeamIds(this.state);
   }
+  legacyTeamIds() {
+    const recorded = new Set(this.membershipHistory().map((p) => p.teamId));
+    return [...this.historicalTeams()].filter((id) => !recorded.has(id));
+  }
   membershipHistory() {
     return this.state.memberships ?? [];
   }
@@ -4850,8 +4729,38 @@ var TeamEngine = class {
       this.listeners.delete(listener);
     };
   }
+  // Writes publish a fresh State only after the durable commit. Index each
+  // published snapshot independently, including commits with a late fsync error.
+  memberTeams = /* @__PURE__ */ new WeakMap();
   membership(id) {
-    return this.state.teams.find((t) => t.members.some((m) => m.sessionId === id));
+    let index = this.memberTeams.get(this.state);
+    if (!index) {
+      index = /* @__PURE__ */ new Map();
+      for (const team of this.state.teams) for (const member of team.members) {
+        if (!index.has(member.sessionId)) index.set(member.sessionId, team);
+      }
+      this.memberTeams.set(this.state, index);
+    }
+    return index.get(id);
+  }
+  /** Only fields used by native session projections, detached from writable state. */
+  nativeRoster(id) {
+    const team = this.state.teams.find((t) => t.id === id);
+    if (!team) return;
+    const members = team.members.map(({ sessionId, label, active, bindingId, boundSince }) => ({
+      sessionId,
+      label,
+      ...active !== void 0 && { active },
+      ...bindingId !== void 0 && { bindingId },
+      ...boundSince !== void 0 && { boundSince }
+    }));
+    return { paused: team.paused, members };
+  }
+  projectRoot(teamId, projectId) {
+    return this.state.projects?.find((p) => p.id === projectId && p.teamIds.includes(teamId))?.root;
+  }
+  projectDescriptions(teamId) {
+    return this.state.projects?.filter((p) => p.teamIds.includes(teamId)).map(({ id, name: name2, root }) => ({ id, name: name2, root }));
   }
   emit() {
     for (const listener of this.listeners) {
@@ -4962,6 +4871,23 @@ var TeamEngine = class {
       const done = new Set(ready.map((r) => r.intent.id));
       s.archiveIntents = s.archiveIntents.filter((i) => !done.has(i.id));
     });
+  }
+  /** Native permanent deletion is independent of archive and includes descendants.
+   * Reserve every affected id before native stop callbacks, without adding team peers.
+   * Never hold the engine queue while the native registry takes its own locks. */
+  async withDeletion(ids, run) {
+    const affected = new Set(ids);
+    await this.serial(async () => {
+      if (ids.some((id) => this.membership(id))) throw Error("\u8BF7\u5148\u5C06\u6210\u5458\u4ECE\u56E2\u961F\u89E3\u7ED1\uFF0C\u5220\u9664\u4E3B\u4F1A\u8BDD\u524D\u8BF7\u5148\u89E3\u6563\u56E2\u961F");
+      if (ids.some((id) => this.archiving.has(id)) || this.state.hostOperations?.some((op) => (op.state === "prepared" || op.state === "uncertain") && op.sessions.some((id) => affected.has(id))))
+        throw Error("\u8BE5\u4F1A\u8BDD\u6B63\u5728\u53D8\u66F4\uFF0C\u8BF7\u7A0D\u540E\u518D\u5220\u9664");
+      for (const id of ids) this.archiving.add(id);
+    });
+    try {
+      return await run();
+    } finally {
+      for (const id of ids) this.archiving.delete(id);
+    }
   }
   async withArchiveBatch(workspace, candidates, run) {
     const members = new Set(workspace);
@@ -5204,7 +5130,7 @@ var TeamEngine = class {
   }
   context(id) {
     const t = this.membership(id), base = teamContext(t, id);
-    return base + (base && t ? "\n\u5DF2\u52A0\u5165\u9879\u76EE\uFF08\u9700\u660E\u786E projectId \u8BFB\u53D6\uFF09\uFF1A" + JSON.stringify((this.state.projects ?? []).filter((p) => p.teamIds.includes(t.id)).map(({ id: id2, name: name2, root }) => ({ id: id2, name: name2, root }))) + "\n\u9884\u8BBE\u4E0E\u63A5\u53E3\u6587\u6863\u53EF\u7528 team_reference \u8BFB\u53D6\u3002team_git directly coordinates Git among these independent Team Desk conversations: select an explicit project_id, inspect status, create an official worktree, commit selected paths, propose pinned commits, review, and integrate. Native Git commands remain available under normal session permissions. team_protocol \u53EF\u8BD5\u7B97\u8DEF\u7531\u3001\u6309\u58F0\u660E\u89E3\u6790\u53D8\u91CF\u3001\u663E\u5F0F\u591A\u76EE\u6807\u53D1\u5E03\uFF1Bteam_task \u652F\u6301\u53EF\u9009\u8BA4\u9886\u548C\u63A5\u6536\u786E\u8BA4\u4EA4\u63A5\uFF1Bteam_resource \u67E5\u8BE2\u5DF2\u914D\u7F6E\u5DE5\u5177\u5B9E\u4F8B\u3001\u5360\u7528\u548C\u7EED\u671F\u3002\u4EFB\u52A1\u8BA4\u9886\u662F\u534F\u4F5C\u58F0\u660E\uFF0C\u4E0D\u4F1A\u53D6\u6D88\u5176\u4ED6\u4F1A\u8BDD\u3002\u5DE5\u5177\u9501\u4EC5\u4FDD\u62A4\u914D\u7F6E\u7684\u8C03\u7528\u5165\u53E3\uFF0C\u79DF\u7EA6\u5230\u671F\u4E0D\u7B49\u4E8E\u8FDC\u7AEF\u64CD\u4F5C\u5DF2\u505C\u6B62\u3002\u53D1\u9001\u8FD4\u56DE queued \u662F\u5DF2\u6301\u4E45\u5316\uFF0C\u4E0D\u5FC5\u91CD\u590D\u53D1\uFF1Bteam_wait options.requestId \u7B49\u5F85\u5BF9\u5E94\u56DE\u590D\uFF1Bteam_shared history/changes \u6309\u6E38\u6807\u8BFB\u53D6\u5386\u53F2\u53CA\u5DEE\u5F02\u3002" : "");
+    return base + (base && t ? "\n\u5DF2\u52A0\u5165\u9879\u76EE\uFF08\u9700\u660E\u786E projectId \u8BFB\u53D6\uFF09\uFF1A" + JSON.stringify(this.projectDescriptions(t.id) ?? []) + "\n\u9884\u8BBE\u4E0E\u63A5\u53E3\u6587\u6863\u53EF\u7528 team_reference \u8BFB\u53D6\u3002team_git directly coordinates Git among these independent Team Desk conversations: select an explicit project_id, inspect status, create an official worktree, commit selected paths, propose pinned commits, review, and integrate. Native Git commands remain available under normal session permissions. team_protocol \u53EF\u8BD5\u7B97\u8DEF\u7531\u3001\u6309\u58F0\u660E\u89E3\u6790\u53D8\u91CF\u3001\u663E\u5F0F\u591A\u76EE\u6807\u53D1\u5E03\uFF1Bteam_task \u652F\u6301\u53EF\u9009\u8BA4\u9886\u548C\u63A5\u6536\u786E\u8BA4\u4EA4\u63A5\uFF1Bteam_resource \u67E5\u8BE2\u5DF2\u914D\u7F6E\u5DE5\u5177\u5B9E\u4F8B\u3001\u5360\u7528\u548C\u7EED\u671F\u3002\u4EFB\u52A1\u8BA4\u9886\u662F\u534F\u4F5C\u58F0\u660E\uFF0C\u4E0D\u4F1A\u53D6\u6D88\u5176\u4ED6\u4F1A\u8BDD\u3002\u5DE5\u5177\u9501\u4EC5\u4FDD\u62A4\u914D\u7F6E\u7684\u8C03\u7528\u5165\u53E3\uFF0C\u79DF\u7EA6\u5230\u671F\u4E0D\u7B49\u4E8E\u8FDC\u7AEF\u64CD\u4F5C\u5DF2\u505C\u6B62\u3002\u53D1\u9001\u8FD4\u56DE queued \u662F\u5DF2\u6301\u4E45\u5316\uFF0C\u4E0D\u5FC5\u91CD\u590D\u53D1\uFF1Bteam_wait options.requestId \u7B49\u5F85\u5BF9\u5E94\u56DE\u590D\uFF1Bteam_shared history/changes \u6309\u6E38\u6807\u8BFB\u53D6\u5386\u53F2\u53CA\u5DEE\u5F02\u3002" : "");
   }
   async savePreset(value, expected) {
     return this.serial(async () => {
@@ -6884,7 +6810,7 @@ var TeamEngine = class {
   }
   async projects(caller) {
     const t = this.authorize(caller, "read");
-    return structuredClone((this.state.projects ?? []).filter((p) => p.teamIds.includes(t.id)).map(({ id, name: name2, root }) => ({ id, name: name2, root })));
+    return this.projectDescriptions(t.id) ?? [];
   }
   async registerProject(caller, name2, root) {
     string(name2, "project name", 120);
@@ -6989,19 +6915,27 @@ function seatHost(ctx) {
         if (!mode) continue;
         const entry = await registry()?.resolve(mode);
         if (!entry || entry.broken) throw Error(label + " \xB7 \u6A21\u5F0F\u4E0D\u53EF\u7528 \xB7 " + mode);
-        if (!sessionId) continue;
-        const agent = await agentFor(sessionId);
-        const boundary = ctx.agents.turnBoundaryOf(agent.session);
-        if (registry().presetForSession(agent.session) !== mode && (boundary.openTurnStartSeq !== null || boundary.lastTurn > 0))
+        const agent = sessionId ? await agentFor(sessionId) : void 0;
+        if (agent && registry().presetForSession(agent.session) === entry.id) continue;
+        const roster = await registry().remoteExportList();
+        if (!roster.presets.some((p) => p.id === entry.id && !p.broken)) throw Error(label + " \xB7 \u6A21\u5F0F\u672A\u542F\u7528 \xB7 " + mode);
+        if (!agent) continue;
+        const selectable = ctx.sessionProjections.snapshot(agent.session, ["agentPresetSelectable"]).values.agentPresetSelectable;
+        if (ctx.agents.turnBoundaryOf(agent.session).openTurnStartSeq !== null || selectable === false)
           throw Error(label + " \xB7 \u4F1A\u8BDD\u5DF2\u5F00\u59CB\uFF0CDSH \u5DF2\u9501\u5B9A\u5BF9\u8BDD\u6A21\u5F0F");
       }
     },
     async applySeat(id, { mode, permission }) {
       const agent = await agentFor(id);
       const modes = registry(), access = permissions();
-      if (mode && modes?.presetForSession(agent.session) !== mode) {
+      if (mode) {
         if (!modes) throw Error("DSH Agent preset service unavailable");
-        await modes.select(agent, mode);
+        const entry = await modes.resolve(mode);
+        if (modes.presetForSession(agent.session) !== entry.id) {
+          const roster = await modes.remoteExportList();
+          if (!roster.presets.some((p) => p.id === entry.id && !p.broken)) throw Error("\u6A21\u5F0F\u672A\u542F\u7528 \xB7 " + mode);
+          await modes.select(agent, entry.id);
+        }
       }
       if (permission) {
         if (!access) throw Error("DSH permission service unavailable");
@@ -7047,6 +6981,28 @@ function workingOnFile(ctx, team, file) {
     });
   }).map((member) => member.sessionId);
 }
+async function memberWorkspace(ctx, parent, cwd) {
+  const registry = ctx.get("workspaceRegistry");
+  if (!registry) throw Error("Workspace registry unavailable");
+  const key = SessionId10(parent), live = ctx.sessions.get(key);
+  let actual;
+  if (live) {
+    const directory = ctx.get("workingDirectory");
+    if (!directory || directory.host(live)) throw Error("\u8BF7\u5728\u672C\u673A\u5DE5\u4F5C\u533A\u521B\u5EFA\u56E2\u961F\u6210\u5458");
+    actual = directory.get(live);
+  } else {
+    const query = ctx.get("sessionQuery");
+    if (!query) throw Error("\u65E0\u6CD5\u6838\u5B9E\u4E3B\u4F1A\u8BDD\u7684\u6267\u884C\u4E3B\u673A");
+    using snapshot = await query.observeSession(key);
+    if (snapshot.projections?.values.workingDirectoryHost !== null) throw Error("\u8BF7\u5148\u5728\u672C\u673A\u6253\u5F00\u4E3B\u4F1A\u8BDD");
+    actual = snapshot.projections.values.workingDirectory ?? snapshot.header.cwd;
+  }
+  const items = registry.list(), owners = items.filter((w) => w.sessionIds.includes(key));
+  if (owners.length === 1) return owners[0];
+  const candidates = owners.length === 0 && actual === cwd && isAbsolute8(cwd) ? items.filter((w) => registry.environments.mainDirectory(w.defaultEnvironmentId) === actual) : [];
+  if (candidates.length !== 1) throw Error("\u4E3B\u4F1A\u8BDD\u6CA1\u6709\u552F\u4E00\u5BF9\u5E94\u7684\u5DE5\u4F5C\u533A\uFF0C\u8BF7\u5148\u6838\u5BF9\u5F52\u5C5E");
+  return candidates[0];
+}
 function nativeHost(ctx) {
   let closed = false;
   return {
@@ -7073,9 +7029,7 @@ function nativeHost(ctx) {
     },
     async create(id, cwd, parent, label, mode) {
       if (closed) throw Error("Team Desk host is stopped");
-      const registry = ctx.get("workspaceRegistry");
-      const workspace = registry?.list().find((w) => w.sessionIds.includes(SessionId10(parent))) ?? registry?.list().find((w) => w.path === cwd);
-      if (!workspace) throw new Error("The anchor conversation must belong to a registered workspace");
+      const workspace = await memberWorkspace(ctx, parent, cwd);
       await ctx.sessionController.create({ sessionId: SessionId10(id), workspaceId: workspace.id, ...mode ? { agentPreset: mode } : {} });
       if (closed) throw Error("Team Desk stopped while creating the conversation");
     },
@@ -7274,7 +7228,7 @@ async function apply(ctx) {
     throw error2;
   }
   installSessionHistory(ctx, engine);
-  const releaseLifecycle = ctx.reflect.provide("teamDeskLifecycle", { withGroup: engine.withArchiveGroup.bind(engine), withBatch: engine.withArchiveBatch.bind(engine) });
+  const releaseLifecycle = ctx.reflect.provide("teamDeskLifecycle", { withGroup: engine.withArchiveGroup.bind(engine), withBatch: engine.withArchiveBatch.bind(engine), withDeletion: engine.withDeletion.bind(engine) });
   ctx.effect(() => () => releaseLifecycle());
   let git, gitError = "";
   const candidate = new GitEngine(join6(process.env.DSH_HOME ?? join6(homedir(), ".dsh"), "team-desk", "git.v1.json"), nativeGitHost(ctx), (fact) => engine.gitFact(fact));
@@ -7325,7 +7279,7 @@ async function apply(ctx) {
     flushing = true;
     if (Date.now() - lastReplay > 3e4) {
       lastReplay = Date.now();
-      void journal.replay().catch((e) => engine.syncFailure(e));
+      void journal.poll().catch((e) => engine.syncFailure(e));
     }
     if (Date.now() - lastMaintenance > 36e5) {
       lastMaintenance = Date.now();
@@ -7383,12 +7337,12 @@ async function apply(ctx) {
     }
   } });
   ctx.connection.fetch.register({ path: "/api/team-desk.seat-options", methods: ["GET"], requestBody: "buffered", fetch: async () => Response.json({
-    modes: (await ctx.get("agentPresets")?.list() ?? []).filter((p) => !p.broken).map((p) => ({ id: p.id, name: p.name ?? p.id })),
+    modes: ((await ctx.get("agentPresets")?.remoteExportList())?.presets ?? []).filter((p) => !p.broken).map((p) => ({ id: p.id, name: p.name ?? p.id })),
     permissions: ctx.get("permissionPresets")?.catalog().options.map((p) => ({ id: p.value, name: p.name })) ?? []
   }) });
   ctx.connection.fetch.register({ path: "/api/team-desk.native-options", methods: ["GET"], requestBody: "buffered", fetch: async () => {
     try {
-      return Response.json({ catalog: await ctx.modelController.catalog(), presets: await ctx.get("agentPresets")?.list() ?? [] });
+      return Response.json({ catalog: await ctx.modelController.catalog(), presets: (await ctx.get("agentPresets")?.remoteExportList())?.presets.filter((p) => !p.broken) ?? [] });
     } catch (e) {
       return Response.json(errorResult(e), { status: 400 });
     }
@@ -7463,7 +7417,7 @@ async function apply(ctx) {
       recipients: globalHealth.recipients.filter((r) => engine.membership(r.target)?.id === teamId),
       lastIssue: syncPending.length ? "\u672C\u56E2\u961F\u6709\u5F85\u6838\u5BF9\u7684\u540C\u6B65\u8BB0\u5F55" : null
     } : globalHealth;
-    const metadata = { ...page === "manage.sessions" && { legacyTeamIds: [...engine.historicalTeams()].filter((id) => !engine.membershipHistory().some((p) => p.teamId === id)) }, archivedIds: ctx.get("workspaceRegistry")?.archivedSessionIds ?? [], titleHints: titleHints(), snapshotTag, revision, statuses, syncPending, preferences: preferences.snapshot(), hostProtocol: 1, ...chat ? { view: "chat" } : { view: "manage", health } };
+    const metadata = { hasPersonas: !!ctx.get("privateSoulBridge"), ...page === "manage.sessions" && { legacyTeamIds: engine.legacyTeamIds() }, archivedIds: ctx.get("workspaceRegistry")?.archivedSessionIds ?? [], titleHints: titleHints(), snapshotTag, revision, statuses, syncPending, preferences: preferences.snapshot(), hostProtocol: 1, ...chat ? { view: "chat" } : { view: "manage", health } };
     if (known === snapshotTag) return Response.json({ ...metadata, unchanged: true });
     if (chat) {
       let current = chatViews.get(snapshotTag);

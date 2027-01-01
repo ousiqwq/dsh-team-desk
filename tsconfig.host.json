@@ -18,14 +18,14 @@
     "types": [
       "node",
       "react"
-    ],
-    "resolveJsonModule": true
+    ]
   },
   "include": [
     "src/domain/**/*.ts",
     "src/adapter/**/*.ts",
     "src/host-support/managed-sessions.ts",
     "src/index.ts",
-    "tests/**/*.ts"
+    "tests/**/*.ts",
+    "scripts/host/**/*.ts"
   ]
 }

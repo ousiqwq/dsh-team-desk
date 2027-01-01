@@ -1,6 +1,3 @@
-const measuredHistorySelector = '.td-history-sized:not([hidden]):not(:focus-within):not([data-chat-motion]):not([data-chat-motion]:not([data-chat-flow]) *):not([data-streaming]):not([data-streaming] *)';
-const foldedHistorySelector = '[data-td-folded-root][hidden="until-found"]:not([data-chat-motion]):not([data-chat-motion="collapse"] *):not([data-chat-motion="reveal"] *)';
-
 /** Team workspace and conversation panes. Settings are owned by editor-style.ts. */
 export const css=`
 /* Reserve the tree gutter inside each row so its native highlight spans the full width. */
@@ -32,7 +29,7 @@ export const css=`
   transform: scaleX(-1);
 }
 .td-blocked-requests{flex:none;max-height:5.5rem;overflow:auto;padding:4px 12px;font-size:12px;line-height:1.5;color:var(--dsw-alias-label-secondary);border-bottom:1px solid var(--dsw-alias-border-l1)}.td-blocked-requests span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.td-header-action{width:28px;padding:0;flex:none;color:var(--dsw-alias-label-secondary)}
+button.td-header-action{width:28px;height:28px;padding:0;flex:none;color:var(--dsw-alias-label-secondary)}
 /* The users glyph has more vertical whitespace than the native sidebar glyph. */
 .td-header-action>svg{width:18px;height:18px}
 .td-root{height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-base)}
@@ -49,21 +46,14 @@ export const css=`
 .td-empty{margin:auto;padding:24px;text-align:center;color:var(--dsw-alias-label-secondary);font-size:14px}.td-empty h3{font-size:16px;color:var(--dsw-alias-label-primary)}.td-error{font-size:13px;padding:8px 12px;color:var(--dsw-alias-state-error-primary,#e38383);overflow-wrap:anywhere}.td-drag-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);border-radius:8px;padding:6px 12px;background:var(--dsw-alias-bg-layer-2,#333);pointer-events:none;font-size:12px;z-index:11}
 
 
-@media screen and (prefers-reduced-motion:no-preference){
- [data-animating]:not([data-dragging]) .td-dock-surface[data-td-sidebar-ready] .td-native ${foldedHistorySelector}{display:none}
-}
 @media screen{
- .td-dock-surface[data-td-history-managed][data-td-sidebar-moving] .td-native ${foldedHistorySelector},
- .td-dock-surface[data-td-restoring] .td-native ${foldedHistorySelector}:not([data-td-restored]){display:none}
- .td-dock-surface[data-td-measured-paused] .td-native ${measuredHistorySelector},
- .td-dock-surface[data-td-restoring] .td-native ${measuredHistorySelector}:not([data-td-restored]){content-visibility:hidden}
- /* The dock allocates each scrolling viewport. Its messages cannot size the outer sidebar grid. */
- .td-dock-surface[data-td-history-managed] .td-native [data-conversation-scroll]{contain:size layout}
- /* Native closed groups have no content height. Their descendants need not contribute intrinsic widths. */
- .td-dock-surface[data-td-history-managed] .td-native ${foldedHistorySelector}{contain:strict}
- .td-dock-surface[data-td-history-managed] .td-native [data-chat-flow-key][data-chat-node-key]:not([hidden]){contain:inline-size}
- .td-dock-pane .td-history-sized:not([hidden]):not([data-chat-motion]):not(:focus-within){content-visibility:auto}
- .td-dock-pane [data-chat-motion]:not([data-chat-flow]) .td-history-sized:not([hidden]):not([data-chat-motion]):not(:focus-within){content-visibility:visible}
+ /* Each native viewport has a fixed allocation. Keep painting and hit testing local
+    to that viewport. Do not change the layout or visibility of individual messages. */
+ .td-dock-surface[data-multiple-panes] .td-native [data-conversation-scroll]{
+   contain:size layout paint;
+   isolation:isolate;
+   transform:translateZ(0);
+ }
 }
 .td-shared-header{display:flex;align-items:center;justify-content:flex-end;flex:none;min-width:0;background:var(--dsw-alias-bg-base)}
 .td-dock-surface{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden;background:var(--dsw-alias-border-l1,#7774)}
@@ -82,7 +72,9 @@ export const css=`
 .td-trash{position:fixed;z-index:10000;isolation:isolate;transform:translateX(-50%);min-height:92px;box-sizing:border-box;padding:20px 28px;border-radius:var(--dsw-radius-xl,20px);display:flex;gap:16px;justify-content:center;align-items:center;background:var(--dsw-alias-bg-layer-2,#282828);border:2px solid var(--dsw-alias-border-l1,#7776);box-shadow:0 12px 42px #0006;color:var(--dsw-alias-label-primary);font-size:15px;pointer-events:auto;transition:transform .16s ease,background-color .16s ease,border-color .16s ease}.td-trash>div{display:flex;flex-direction:column;gap:5px}.td-trash strong{font-weight:600}.td-trash span{font-size:11px;color:var(--dsw-alias-label-secondary)}.td-trash[data-over=true]{transform:translateX(-50%) scale(1.05);background:var(--dsw-alias-bg-layer-2,#282828);border-color:var(--dsw-alias-state-error-primary,#dc6262);color:var(--dsw-alias-state-error-primary,#dc6262)}.td-trash[data-reduced-motion]{transition:none}
 /* Session drags use the actual open sidebar pane as their native chat target.
    Its hit surface follows the pane through the slide and covers embedded frames. */
-html[data-td-session-drag] [data-session-drop-zone]{display:none}
+/* DSH 0.3 shares DropZone between sidebar chat and composer references.
+   Only replace the base sidebar target; the raised input target stays native. */
+html[data-td-session-drag] :is([data-session-drop-zone],[data-drop-zone]:not([data-raised])){display:none}
 html[data-td-session-drag] [data-side="rightbar"]{pointer-events:none}
 html[data-td-session-drag] [data-sidebar-right-open] [data-dockkit-pane]{position:relative}
 html[data-td-session-drag] [data-sidebar-right-open] :where([data-dockkit-pane],[data-dockkit-empty])::after{
@@ -109,7 +101,14 @@ html[data-td-session-drag] [data-sidebar-right-open] [data-td-sidebar-drop]::aft
 .td-dock-pane[data-collapse]{opacity:.3;filter:grayscale(1)}
 
 .td-embedded-conversation{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;min-width:0}
-.td-hero-team{position:absolute;inset-block-start:8px;inset-inline-end:12px;z-index:3;border:0;color:inherit;background:transparent;cursor:pointer}
+/* Use the header's right inset even when the native expand button unmounts. */
+[data-conversation-header-corner]:has(>.td-hero-team){display:grid;grid-template-columns:28px 36px;justify-items:end}
+[data-conversation-header-corner]:has(>.td-hero-team):not(:has([data-sidebar-right-expand])){grid-template-columns:28px 16px}
+.td-hero-team{order:-1;margin-inline-start:auto}
+@media(prefers-reduced-motion:no-preference){
+ [data-conversation-header-corner]:has(>.td-hero-team){transition:grid-template-columns var(--ds-transition-duration-slow) var(--ds-ease-in-out)}
+ .td-root:not([data-reduced-motion]) .td-shared-editor{transition:margin-inline-end var(--ds-transition-duration-slow) var(--ds-ease-in-out)}
+}
 .td-panel-members,.td-panel-members ul{padding:0;list-style:none;margin:0}
 .td-panel-members ul:not(:empty){padding-inline-start:12px;border-inline-start:1px solid var(--border-subtle,currentColor);margin-inline-start:6px}
 .td-panel-members button{cursor:pointer;max-width:100%;color:inherit;background:transparent;border:0;text-align:start;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding:4px}

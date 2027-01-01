@@ -1,0 +1,71 @@
+{
+  "id": "one-way-event",
+  "revision": 1,
+  "name": "单向处理与事件协调",
+  "description": "A 交给 B；B 只能把指定事件报告给 C。",
+  "updatedAt": 0,
+  "entry": "a",
+  "layout": "columns",
+  "members": [
+    {
+      "key": "a",
+      "label": "A",
+      "prompt": "确认目标后向 B 提供必要信息。",
+      "targets": [
+        "b"
+      ],
+      "operations": [
+        "send",
+        "read",
+        "wait"
+      ]
+    },
+    {
+      "key": "b",
+      "label": "B",
+      "prompt": "结合任务独立工作；阻塞时向 C 报告 work.blocked 事件及证据，按需明确 wakeup。",
+      "targets": [
+        "c"
+      ],
+      "operations": [
+        "send",
+        "read",
+        "wait"
+      ]
+    },
+    {
+      "key": "c",
+      "label": "C",
+      "prompt": "收到阻塞信息后结合证据联系 A，协调新的安排。",
+      "targets": [
+        "a"
+      ],
+      "operations": [
+        "send",
+        "read",
+        "wait"
+      ]
+    }
+  ],
+  "coordination": {
+    "eventCodes": [
+      "work.blocked"
+    ],
+    "routes": [
+      {
+        "from": "b",
+        "to": "c",
+        "kinds": [
+          "event"
+        ],
+        "codes": [
+          "work.blocked"
+        ],
+        "priorities": [
+          "high",
+          "critical"
+        ]
+      }
+    ]
+  }
+}

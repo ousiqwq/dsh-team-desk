@@ -19,19 +19,27 @@ export function seatHost(ctx:Context){
     if(!mode)continue;
     const entry=await registry()?.resolve(mode);
     if(!entry||entry.broken)throw Error(label+' · 模式不可用 · '+mode);
-    if(!sessionId)continue;
-    const agent=await agentFor(sessionId);
-    const boundary=ctx.agents.turnBoundaryOf(agent.session);
-    if(registry()!.presetForSession(agent.session)!==mode&&(boundary.openTurnStartSeq!==null||boundary.lastTurn>0))
+    const agent=sessionId?await agentFor(sessionId):undefined;
+    if(agent&&registry()!.presetForSession(agent.session)===entry.id)continue;
+    const roster=await registry()!.remoteExportList();
+    if(!roster.presets.some(p=>p.id===entry.id&&!p.broken))throw Error(label+' · 模式未启用 · '+mode);
+    if(!agent)continue;
+    const selectable=ctx.sessionProjections.snapshot(agent.session,['agentPresetSelectable']).values.agentPresetSelectable;
+    if(ctx.agents.turnBoundaryOf(agent.session).openTurnStartSeq!==null||selectable===false)
      throw Error(label+' · 会话已开始，DSH 已锁定对话模式');
    }
   },
   async applySeat(id:string,{mode,permission}:SeatSettings){
    const agent=await agentFor(id);
    const modes=registry(),access=permissions();
-   if(mode&&modes?.presetForSession(agent.session)!==mode){
+   if(mode){
     if(!modes)throw Error('DSH Agent preset service unavailable');
-    await modes.select(agent,mode);
+    const entry=await modes.resolve(mode);
+    if(modes.presetForSession(agent.session)!==entry.id){
+     const roster=await modes.remoteExportList();
+     if(!roster.presets.some(p=>p.id===entry.id&&!p.broken))throw Error('模式未启用 · '+mode);
+     await modes.select(agent,entry.id);
+    }
    }
    if(permission){
     if(!access)throw Error('DSH permission service unavailable');

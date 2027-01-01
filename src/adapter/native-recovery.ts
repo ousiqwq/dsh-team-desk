@@ -72,5 +72,14 @@ export function recoverNativeIntent(ctx:Context){
   }
   return checks.map(check=>check.result());
  }
- return Object.assign(async(intent:SyncIntent)=>(await batch([intent]))[0]!,{batch});
+ // Probe only durable log identity, never infer a write outcome from a token.
+ async function revision(actor:string){
+  const store=ctx.sessionPersistence;
+  if(typeof store.stat!=='function')return;
+  await store.flush();
+  const token=(await store.stat(SessionId(actor)))?.revision;
+  if(typeof token!=='string'||!token)return;
+  return {source:store.persistenceId??store,token};
+ }
+ return Object.assign(async(intent:SyncIntent)=>(await batch([intent]))[0]!,{batch,revision});
 }

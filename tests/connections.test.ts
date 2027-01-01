@@ -1,4 +1,4 @@
-import {connectionTools} from '../src/adapter/connection-tools.ts';
+import {childOptions,connectionTools} from '../src/adapter/connection-tools.ts';
 import type {Agent} from '@deepseek-ai/dsh-agent';
 import type {ToolDefinition} from '@deepseek-ai/dsh-tools';
 import {test} from 'node:test';
@@ -124,4 +124,23 @@ test('a preset switch retracts delegation until the native registry returns',asy
  assert.deepEqual(nativeDelegationTools(ctx,agent),['subagent']);
  error=new Error('bad registration');
  assert.throws(()=>nativeDelegationTools(ctx,agent),/bad registration/);
+});
+
+
+test('child model overrides never mix routes or efforts with the saved selection',()=>{
+ const schema={provider:{},model:{},reasoning_effort:{},agent_preset:{}};
+ const saved={provider:'provider-a',model:'one',reasoningEffort:'high',agentPreset:'standard'};
+ const options=(args:Record<string,unknown>)=>childOptions('subagent',schema,saved,args);
+ assert.deepEqual(options({}),{provider:'provider-a',model:'one',reasoning_effort:'high',agent_preset:'standard'});
+ assert.deepEqual(options({provider:'',model:''}),options({}));
+ assert.deepEqual(options({provider:'provider-b',model:'two'}),{provider:'provider-b',model:'two',agent_preset:'standard'});
+ // Incomplete requests stay incomplete so the host can reject them.
+ assert.deepEqual(options({provider:'provider-b'}),{provider:'provider-b',agent_preset:'standard'});
+ assert.deepEqual(options({model:'two'}),{model:'two',agent_preset:'standard'});
+ assert.deepEqual(options({reasoning_effort:'low'}),{reasoning_effort:'low',agent_preset:'standard'});
+ assert.deepEqual(childOptions('subagent_fork',schema,saved,{}),{});
+ assert.deepEqual(childOptions('subagent',{},saved,{}),{});
+ assert.throws(()=>options({cwd:'/tmp'}),/Unsupported/);
+ assert.throws(()=>options({prompt:'overwrite'}),/Unsupported/);
+ assert.throws(()=>childOptions('subagent',{},saved,{provider:'provider-b',model:'two'}),/Unsupported/);
 });

@@ -32,6 +32,31 @@ export function workingOnFile(ctx:Context,team:Team,file:string):string[]{
     });
   }).map(member=>member.sessionId);
 }
+// The 0.4 registry stores local environment IDs. A working directory on a
+// remote host can have the same spelling as a local one and cannot be copied.
+export async function memberWorkspace(ctx:Context,parent:string,cwd:string){
+  const registry=ctx.get('workspaceRegistry');
+  if(!registry)throw Error('Workspace registry unavailable');
+  const key=SessionId(parent),live=ctx.sessions.get(key);
+  let actual:string|undefined;
+  if(live){
+    const directory=ctx.get('workingDirectory');
+    if(!directory||directory.host(live))throw Error('请在本机工作区创建团队成员');
+    actual=directory.get(live);
+  }else{
+    const query=ctx.get('sessionQuery');
+    if(!query)throw Error('无法核实主会话的执行主机');
+    using snapshot=await query.observeSession(key);
+    if(snapshot.projections?.values.workingDirectoryHost!==null)throw Error('请先在本机打开主会话');
+    actual=snapshot.projections.values.workingDirectory??snapshot.header.cwd;
+  }
+  const items=registry.list(),owners=items.filter(w=>w.sessionIds.includes(key));
+  if(owners.length===1)return owners[0]!;
+  const candidates=owners.length===0&&actual===cwd&&isAbsolute(cwd)
+    ?items.filter(w=>registry.environments.mainDirectory(w.defaultEnvironmentId)===actual):[];
+  if(candidates.length!==1)throw Error('主会话没有唯一对应的工作区，请先核对归属');
+  return candidates[0]!;
+}
 /** All DSH runtime calls stay here; every member uses native Web composition. */
 export function nativeHost(ctx:Context):NativeHost {
   let closed=false;
@@ -48,9 +73,7 @@ export function nativeHost(ctx:Context):NativeHost {
     async exists(id){return ctx.sessions.get(SessionId(id))!==undefined || (await ctx.get('sessionPersistence')?.stat(SessionId(id)))!==undefined;},
     async create(id,cwd,parent,label,mode){
       if(closed)throw Error('Team Desk host is stopped');
-      const registry=ctx.get('workspaceRegistry');
-      const workspace=registry?.list().find(w=>w.sessionIds.includes(SessionId(parent)))??registry?.list().find(w=>w.path===cwd);
-      if(!workspace)throw new Error('The anchor conversation must belong to a registered workspace');
+      const workspace=await memberWorkspace(ctx,parent,cwd);
       await ctx.sessionController.create({sessionId:SessionId(id),workspaceId:workspace.id,...(mode?{agentPreset:mode}:{})});
       if(closed)throw Error('Team Desk stopped while creating the conversation');
     },

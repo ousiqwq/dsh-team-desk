@@ -1,0 +1,13 @@
+{
+  "id": "free-collaboration",
+  "revision": 1,
+  "name": "自由协作",
+  "description": "两个原生会话直接交换信息，不指定职责或自动启动任务。",
+  "updatedAt": 0,
+  "entry": "a",
+  "layout": "columns",
+  "members": [
+    {"key":"a","label":"A","prompt":"","targets":["b"],"operations":["send","read","wait"]},
+    {"key":"b","label":"B","prompt":"","targets":["a"],"operations":["send","read","wait"]}
+  ]
+}
